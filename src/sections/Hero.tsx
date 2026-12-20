@@ -1,0 +1,166 @@
+// Первый экран в языке heka: заголовок по центру, чёрная кнопка-таблетка, ниже большая панель.
+// В пастельной панели снизу поднимается линейный глобус (Wireframe Dotted Globe из 21st) со странами отделений,
+// поверх белые карточки как у heka. При прокрутке Земля медленно поднимается.
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, GraduationCap, UsersThree } from "@phosphor-icons/react";
+import { WireGlobe } from "@/components/ui/wire-globe";
+import type { GlobeTheme } from "@/components/ui/wire-globe";
+import { NumberTicker } from "@/components/ui/number-ticker";
+
+export const CHAPTERS = [
+  { code: "kz", leader: "Leila", iso: "398", name: "Kazakhstan", lat: 51.17, lng: 71.45 },
+  { code: "kg", leader: "Sofiia", iso: "417", name: "Kyrgyzstan", lat: 42.87, lng: 74.59 },
+  { code: "uz", leader: "Makhsuma", iso: "860", name: "Uzbekistan", lat: 41.3, lng: 69.24 },
+  { code: "tj", leader: "Dilnoza", iso: "762", name: "Tajikistan", lat: 38.56, lng: 68.79 },
+  { code: "af", leader: "Sora", iso: "004", name: "Afghanistan", lat: 34.53, lng: 69.17 },
+  { code: "az", leader: "Ayla", iso: "031", name: "Azerbaijan", lat: 40.41, lng: 49.87 },
+  { code: "ua", leader: "Sofiya", iso: "804", name: "Ukraine", lat: 50.45, lng: 30.52 },
+  { code: "nl", leader: "Vazhma", iso: "528", name: "Netherlands", lat: 52.37, lng: 4.9 },
+  { code: "fr", leader: "Ishani", iso: "250", name: "France", lat: 48.86, lng: 2.35 },
+  { code: "tw", leader: "Adisa", iso: "158", name: "Taiwan", lat: 25.03, lng: 121.57 },
+] as const;
+
+export const MARKERS = CHAPTERS.map((c) => ({ id: c.iso, lat: c.lat, lng: c.lng, label: c.name }));
+export const HIGHLIGHT = CHAPTERS.map((c) => c.iso as string);
+
+// Светлая версия глобуса: чернильные линии на пастельном небе
+const LIGHT: GlobeTheme = {
+  sphere: "rgb(255 255 255 / .6)",
+  line: "#111113",
+  grid: "rgb(17 17 19 / .12)",
+  dot: "rgb(17 17 19 / .32)",
+  brand: "#E21880",
+  label: "#111113",
+  labelText: "#FFFFFF",
+};
+
+const ease = [0.16, 1, 0.3, 1] as const;
+
+function useWidth() {
+  const [w, setW] = useState(() => (typeof window === "undefined" ? 1280 : window.innerWidth));
+  useEffect(() => {
+    const on = () => setW(window.innerWidth);
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+  return w;
+}
+
+export function Hero() {
+  const reduce = useReducedMotion();
+  const panel = useRef<HTMLDivElement>(null);
+  const width = useWidth();
+  const earth = width < 640 ? 520 : width < 1024 ? 720 : 860;
+  const { scrollYProgress } = useScroll({ target: panel, offset: ["start end", "end start"] });
+  const earthY = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 90, reduce ? 0 : -90]);
+
+  const rise = (d: number) =>
+    reduce
+      ? {}
+      : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: d, ease } };
+
+  return (
+    <>
+      <section className="px-4 pt-28 md:pt-32">
+        <div className="mx-auto max-w-3xl text-center">
+          <motion.a
+            {...rise(0)}
+            href="https://womenwhoai.space/"
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Redesign concept, not the official site
+            <ArrowRight size={12} weight="bold" />
+          </motion.a>
+          <motion.h1 {...rise(0.04)} className="font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
+            Talent is universal.
+            <br />
+            <span className="text-muted-foreground">Opportunity is not.</span>
+          </motion.h1>
+          <motion.p {...rise(0.08)} className="mx-auto mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+            A global nonprofit giving women and girls free access to AI education, mentors, founder support and funding.
+          </motion.p>
+          <motion.div {...rise(0.16)} className="mt-8 flex flex-wrap justify-center gap-3">
+            <a
+              href="#involved"
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 font-medium text-background transition-transform active:scale-[0.98]"
+            >
+              Get involved
+              <ArrowRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a href="#programs" className="inline-flex h-12 items-center rounded-full bg-muted px-6 font-medium transition-colors hover:bg-[#EAEAE7]">
+              Our programs
+            </a>
+          </motion.div>
+        </div>
+
+        <motion.div
+          ref={panel}
+          initial={reduce ? false : { opacity: 0, y: 40, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1, delay: 0.25, ease }}
+          className="panel-pastel relative mx-auto mt-14 h-[460px] max-w-6xl overflow-hidden rounded-[28px] sm:h-[540px] lg:h-[600px]"
+        >
+          <motion.div style={{ y: earthY }} className="absolute left-1/2 -translate-x-1/2" initial={false}>
+            <div style={{ marginTop: width < 640 ? 150 : 120 }}>
+              <WireGlobe size={earth} theme={LIGHT} markers={MARKERS} highlight={HIGHLIGHT} start={[50, 40]} tilt={42} spin={5} drag={false} />
+            </div>
+          </motion.div>
+
+          {/* Белые карточки поверх неба, как в hero у heka */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.9, ease }}
+            className="absolute left-5 top-5 w-[250px] rounded-2xl bg-white/90 p-4 shadow-[0_10px_40px_rgb(45_40_96/.18)] backdrop-blur max-sm:hidden md:left-8 md:top-8"
+          >
+            <p className="flex items-center gap-2 text-sm font-medium">
+              <GraduationCap size={18} weight="fill" className="text-brand" />
+              Women Who AI Academy
+            </p>
+            <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
+              <li>AI foundations</li>
+              <li>Free learning tracks</li>
+              <li>Building AI products</li>
+            </ul>
+          </motion.div>
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1.1, ease }}
+            className="absolute right-4 top-4 flex items-center gap-3 rounded-2xl bg-white/90 py-3 pl-3 pr-5 shadow-[0_10px_40px_rgb(45_40_96/.18)] backdrop-blur md:right-8 md:top-8"
+          >
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white">
+              <UsersThree size={20} weight="fill" />
+            </span>
+            <span className="leading-tight">
+              <span className="block text-sm font-medium">Mentor Network</span>
+              <span className="block text-xs text-muted-foreground">One mentor, one mentee</span>
+            </span>
+          </motion.div>
+        </motion.div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-5 py-20 text-center md:py-28">
+        <dl className="grid gap-10 sm:grid-cols-3">
+          <div className="flex flex-col-reverse">
+            <dt className="mt-2 text-muted-foreground">Country chapters</dt>
+            <dd className="font-display text-6xl font-semibold tracking-[-0.05em] md:text-7xl">
+              <NumberTicker value={10} />
+            </dd>
+          </div>
+          <div className="flex flex-col-reverse">
+            <dt className="mt-2 text-muted-foreground">Followers</dt>
+            <dd className="font-display text-6xl font-semibold tracking-[-0.05em] md:text-7xl">
+              <NumberTicker value={10} delay={0.1} />K+
+            </dd>
+          </div>
+          <div className="flex flex-col-reverse">
+            <dt className="mt-2 text-muted-foreground">AI partnerships</dt>
+            <dd className="font-display text-6xl font-semibold tracking-[-0.05em] md:text-7xl">Global</dd>
+          </div>
+        </dl>
+      </section>
+    </>
+  );
+}

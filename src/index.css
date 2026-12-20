@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Токены редизайна WWAI, версия 3. Язык heka: светлая страница, чёрный текст и чёрные кнопки-таблетки,
+   серые панели #F4F4F2, пастельные градиенты с белыми карточками. Небо со звёздами из tryengage.
+   Бренд: малиновый #E21880 остаётся единственным цветом акцента (логотип, выделения, отметки). */
+@theme {
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-background: #FFFFFF;
+  --color-foreground: #111113;
+  --color-muted: #F4F4F2;
+  --color-muted-foreground: #66656C;
+  --color-border: rgb(17 17 19 / 0.09);
+  --color-accent: rgb(17 17 19 / 0.05);
+  --color-primary: #111113;
+  --color-primary-foreground: #FFFFFF;
+  --color-ring: #E21880;
+  --color-card: #FFFFFF;
+  --color-brand: #E21880;
+  --color-brand-soft: #F7C4DC;
+}
+
+html { scroll-behavior: smooth; color-scheme: light; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--color-background); color: var(--color-foreground); -webkit-font-smoothing: antialiased; }
+
+/* Сумерки: розовый и сиреневый сверху, глубокий индиго снизу, где поднимается Земля */
+.panel-dusk {
+  background:
+    radial-gradient(70% 55% at 12% 0%, #F9D3E5 0%, transparent 70%),
+    radial-gradient(60% 50% at 92% 8%, #FFD9C4 0%, transparent 70%),
+    linear-gradient(180deg, #F3D9EC 0%, #D7C6F3 28%, #8C7BD8 56%, #2D2860 82%, #1A1838 100%);
+}
+/* Пастель для панелей программ, как картинки у heka */
+.panel-pastel {
+  background:
+    radial-gradient(80% 70% at 0% 0%, #F9C9DF 0%, transparent 65%),
+    radial-gradient(70% 70% at 100% 20%, #CFC2F7 0%, transparent 65%),
+    radial-gradient(80% 80% at 60% 100%, #FFD3BE 0%, transparent 65%),
+    #EEDDF1;
+}
+/* Ночное небо из tryengage */
+.panel-night {
+  background: radial-gradient(90% 70% at 70% 60%, #3A2F78 0%, transparent 70%), linear-gradient(180deg, #121130 0%, #1C1A45 60%, #2A2160 100%);
+}
+.stars {
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, #fff 60%, transparent 61%),
+    radial-gradient(1px 1px at 28% 62%, rgb(255 255 255 / .8) 60%, transparent 61%),
+    radial-gradient(1.4px 1.4px at 46% 12%, #fff 60%, transparent 61%),
+    radial-gradient(1px 1px at 63% 38%, rgb(255 255 255 / .7) 60%, transparent 61%),
+    radial-gradient(1.2px 1.2px at 79% 22%, #fff 60%, transparent 61%),
+    radial-gradient(1px 1px at 88% 70%, rgb(255 255 255 / .8) 60%, transparent 61%),
+    radial-gradient(1px 1px at 7% 80%, rgb(255 255 255 / .7) 60%, transparent 61%),
+    radial-gradient(1.2px 1.2px at 36% 88%, #fff 60%, transparent 61%);
+  background-size: 420px 300px;
+}
