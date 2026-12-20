@@ -19,7 +19,7 @@ function Select({ label, value, onChange, options, all }: { label: string; value
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-11 appearance-none rounded-full border border-border bg-white pl-4 pr-10 text-sm font-medium outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ring"
+        className="h-11 appearance-none rounded-full border border-border bg-card pl-4 pr-10 text-sm font-medium outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ring"
       >
         <option value="">{all}</option>
         {options.map((o) => (
@@ -51,7 +51,7 @@ export function Events() {
         : "Past events will be listed here.";
 
   return (
-    <section id="events" className="bg-muted px-4 py-24 md:py-32">
+    <section id="events" className="px-4 pb-24 pt-32 md:pb-32 md:pt-40">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <h2 className="font-display text-4xl font-semibold tracking-[-0.04em] md:text-6xl">Events</h2>
@@ -59,12 +59,12 @@ export function Events() {
 
         <div className="mt-10 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
           <Reveal className="flex">
-            <div className="flex w-full flex-col rounded-[28px] bg-white p-5 md:p-7">
+            <div className="flex w-full flex-col rounded-[28px] bg-card p-5 md:p-7">
               <div className="flex flex-wrap items-center gap-2">
                 <div role="tablist" aria-label="When" className="flex rounded-full bg-muted p-1">
                   {(["Upcoming", "Past"] as const).map((w) => (
                     <button key={w} role="tab" aria-selected={w === when} onClick={() => setWhen(w)} className={cn("relative rounded-full px-4 py-2 text-sm font-medium transition-colors", w === when ? "text-foreground" : "text-muted-foreground")}>
-                      {w === when && <motion.span layoutId="events-when" className="absolute inset-0 rounded-full bg-white shadow-[0_1px_3px_rgb(17_17_19/.12)]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+                      {w === when && <motion.span layoutId="events-when" className="absolute inset-0 rounded-full bg-brand" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
                       <span className="relative">{w}</span>
                     </button>
                   ))}
@@ -85,7 +85,7 @@ export function Events() {
                         { href: SOCIALS.telegram, icon: TelegramLogo, label: "Telegram" },
                         { href: SOCIALS.linkedin, icon: LinkedinLogo, label: "LinkedIn" },
                       ].map((s) => (
-                        <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="grid h-10 w-10 place-items-center rounded-full bg-muted transition-colors hover:bg-foreground hover:text-background">
+                        <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="grid h-10 w-10 place-items-center rounded-full bg-muted transition-colors hover:bg-brand hover:text-white">
                           <s.icon size={18} />
                         </a>
                       ))}
@@ -101,7 +101,7 @@ export function Events() {
               <div className="panel-night relative w-full overflow-hidden rounded-[28px] p-7 text-white md:p-8">
                 <div aria-hidden className="stars absolute inset-0 opacity-70" />
                 <div className="relative">
-                  <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-medium">Annual flagship</span>
+                  <span className="inline-flex rounded-full bg-brand px-3 py-1 text-xs font-medium">Annual flagship</span>
                   <Microphone size={28} className="mt-8 text-brand" />
                   <h3 className="mt-3 text-3xl font-semibold tracking-[-0.03em]">Global Summit</h3>
                   <p className="mt-3 max-w-sm text-white/70">Keynotes, founder panels, live pitches and awards. The whole movement in one room.</p>
@@ -109,7 +109,7 @@ export function Events() {
               </div>
             </Reveal>
             <Reveal delay={0.12} className="flex">
-              <div className="w-full rounded-[28px] bg-white p-7 md:p-8">
+              <div className="w-full rounded-[28px] bg-card p-7 md:p-8">
                 <p className="flex items-center gap-2 font-semibold">
                   <GlobeHemisphereEast size={20} className="text-brand" />
                   Regional forums

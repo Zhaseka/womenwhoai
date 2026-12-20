@@ -54,7 +54,7 @@ function Journey() {
           <span
             className={cn(
               "relative grid h-11 w-11 shrink-0 place-items-center rounded-full border text-sm font-semibold",
-              k === JOURNEY.length - 1 ? "border-brand bg-brand text-white" : "border-border bg-white",
+              k === JOURNEY.length - 1 ? "border-brand bg-brand text-white" : "border-border bg-card",
             )}
           >
             {k + 1}
@@ -93,7 +93,7 @@ function Values() {
                 aria-pressed={k === i}
                 className={cn(
                   "relative rounded-full px-4 py-2 text-left font-medium transition-colors lg:px-0 lg:py-1.5 lg:text-3xl lg:tracking-[-0.03em]",
-                  k === i ? "bg-foreground text-background lg:bg-transparent lg:text-foreground" : "bg-muted text-muted-foreground hover:text-foreground lg:bg-transparent lg:text-foreground/25",
+                  k === i ? "bg-brand text-white lg:bg-transparent lg:text-brand-soft" : "bg-muted text-muted-foreground hover:text-foreground lg:bg-transparent lg:text-foreground/25",
                 )}
               >
                 {v.name}
@@ -117,7 +117,7 @@ function Values() {
         </AnimatePresence>
         <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-1.5" aria-hidden>
           {VALUES.map((v, k) => (
-            <span key={v.name} className={cn("h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none", k === i ? "w-6 bg-foreground" : "w-1.5 bg-foreground/20")} />
+            <span key={v.name} className={cn("h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none", k === i ? "w-6 bg-white" : "w-1.5 bg-white/30")} />
           ))}
         </div>
       </div>
@@ -138,16 +138,16 @@ function Team() {
       <h3 className="font-display text-3xl font-semibold tracking-[-0.04em] md:text-5xl">The people building it</h3>
       <div className="mt-8 grid gap-3 lg:grid-cols-[1fr_2fr]">
         <Reveal className="flex">
-          <div className="flex w-full flex-col justify-between gap-10 rounded-[28px] bg-foreground p-7 text-background md:p-8">
-            <span className="grid h-20 w-20 place-items-center rounded-full bg-brand text-2xl font-semibold text-white">ZM</span>
+          <div className="flex w-full flex-col justify-between gap-10 rounded-[28px] panel-magenta p-7 text-white md:p-8">
+            <span className="grid h-20 w-20 place-items-center rounded-full bg-white text-2xl font-semibold text-brand">ZM</span>
             <div>
-              <p className="text-sm text-white/55">Founder</p>
+              <p className="text-sm text-white/75">Founder</p>
               <p className="mt-1 text-2xl font-semibold tracking-[-0.03em]">Zere Mushekbayeva</p>
               <a
                 href="https://www.linkedin.com/in/zere-mushekbayeva-b08299275"
                 target="_blank"
                 rel="noreferrer"
-                className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-white/10 px-4 text-sm font-medium transition-colors hover:bg-white/15"
+                className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-medium transition-colors hover:bg-white/25"
               >
                 <LinkedinLogo size={18} weight="fill" /> LinkedIn
               </a>
@@ -164,7 +164,7 @@ function Team() {
               transition={{ delay: (k % 4) * 0.05, duration: 0.6, ease }}
               className="flex items-center gap-3 rounded-2xl bg-muted p-3 pr-4"
             >
-                <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-sm font-semibold">
+                <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-card text-sm font-semibold">
                   {p.name[0]}
                   {p.code && (
                     <img src={`https://flagcdn.com/w40/${p.code}.png`} alt="" className="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full object-cover ring-2 ring-muted" loading="lazy" />
@@ -184,7 +184,7 @@ function Team() {
 
 export function About() {
   return (
-    <section id="about" className="px-4 py-24 md:py-32">
+    <section id="about" className="px-4 pb-24 pt-32 md:pb-32 md:pt-40">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <h2 className="font-display text-4xl font-semibold tracking-[-0.04em] md:text-6xl">Who we are</h2>
@@ -201,7 +201,7 @@ export function About() {
             { icon: Target, title: "Mission", text: "To make AI opportunity accessible to women and girls globally through free education, mentorship, entrepreneurship support, funding, community, and leadership opportunities." },
           ].map((c, k) => (
             <Reveal key={c.title} delay={k * 0.06} className="flex">
-              <div className={cn("w-full rounded-[28px] p-7 md:p-8", k === 0 ? "bg-[linear-gradient(160deg,#FCE4EF_0%,#F7C4DC_100%)]" : "bg-muted")}>
+              <div className={cn("w-full rounded-[28px] p-7 md:p-8", k === 0 ? "panel-rose" : "bg-muted")}>
                 <c.icon size={26} className="text-brand" />
                 <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em]">{c.title}</h3>
                 <p className={cn("mt-3 leading-relaxed", k === 0 ? "text-foreground/75" : "text-muted-foreground")}>{c.text}</p>

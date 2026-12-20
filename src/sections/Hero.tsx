@@ -24,15 +24,15 @@ export const CHAPTERS = [
 export const MARKERS = CHAPTERS.map((c) => ({ id: c.iso, lat: c.lat, lng: c.lng, label: c.name }));
 export const HIGHLIGHT = CHAPTERS.map((c) => c.iso as string);
 
-// Светлая версия глобуса: чернильные линии на пастельном небе
+// Тёмная версия глобуса для первого экрана: розовые линии на сливовом небе
 const LIGHT: GlobeTheme = {
-  sphere: "rgb(255 255 255 / .6)",
-  line: "#111113",
-  grid: "rgb(17 17 19 / .12)",
-  dot: "rgb(17 17 19 / .32)",
-  brand: "#E21880",
-  label: "#111113",
-  labelText: "#FFFFFF",
+  sphere: "rgb(20 8 16 / .85)",
+  line: "#F7A8CF",
+  grid: "rgb(247 168 207 / .16)",
+  dot: "rgb(247 168 207 / .4)",
+  brand: "#FF4FA3",
+  label: "#FFFFFF",
+  labelText: "#0A090B",
 };
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -62,8 +62,9 @@ export function Hero() {
 
   return (
     <>
-      <section className="px-4 pt-28 md:pt-32">
-        <div className="mx-auto max-w-3xl text-center">
+      <section className="relative px-4 pt-28 md:pt-32">
+        <div aria-hidden className="glow-pink pointer-events-none absolute inset-x-0 top-0 h-[620px]" />
+        <div className="relative mx-auto max-w-3xl text-center">
           <motion.a
             {...rise(0)}
             href="https://womenwhoai.space/"
@@ -75,20 +76,20 @@ export function Hero() {
           <motion.h1 {...rise(0.04)} className="font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
             Talent is universal.
             <br />
-            <span className="text-muted-foreground">Opportunity is not.</span>
+            <span className="text-brand">Opportunity is not.</span>
           </motion.h1>
           <motion.p {...rise(0.08)} className="mx-auto mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
             A global nonprofit giving women and girls free access to AI education, mentors, founder support and funding.
           </motion.p>
           <motion.div {...rise(0.16)} className="mt-8 flex flex-wrap justify-center gap-3">
             <a
-              href="#involved"
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 font-medium text-background transition-transform active:scale-[0.98]"
+              href="/get-involved"
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 font-medium text-white shadow-[0_8px_30px_rgb(226_24_128/.35)] transition-transform active:scale-[0.98]"
             >
               Get involved
               <ArrowRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
             </a>
-            <a href="#programs" className="inline-flex h-12 items-center rounded-full bg-muted px-6 font-medium transition-colors hover:bg-[#EAEAE7]">
+            <a href="/programs" className="inline-flex h-12 items-center rounded-full border border-brand/70 px-6 font-medium transition-colors hover:bg-brand/10">
               Our programs
             </a>
           </motion.div>
@@ -112,7 +113,7 @@ export function Hero() {
             initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.9, ease }}
-            className="absolute left-5 top-5 w-[250px] rounded-2xl bg-white/90 p-4 shadow-[0_10px_40px_rgb(45_40_96/.18)] backdrop-blur max-sm:hidden md:left-8 md:top-8"
+            className="absolute left-5 top-5 w-[250px] rounded-2xl bg-card/90 p-4 shadow-[0_10px_40px_rgb(0_0_0/.5)] backdrop-blur max-sm:hidden md:left-8 md:top-8"
           >
             <p className="flex items-center gap-2 text-sm font-medium">
               <GraduationCap size={18} weight="fill" className="text-brand" />
@@ -128,7 +129,7 @@ export function Hero() {
             initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 1.1, ease }}
-            className="absolute right-4 top-4 flex items-center gap-3 rounded-2xl bg-white/90 py-3 pl-3 pr-5 shadow-[0_10px_40px_rgb(45_40_96/.18)] backdrop-blur md:right-8 md:top-8"
+            className="absolute right-4 top-4 flex items-center gap-3 rounded-2xl bg-card/90 py-3 pl-3 pr-5 shadow-[0_10px_40px_rgb(0_0_0/.5)] backdrop-blur md:right-8 md:top-8"
           >
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white">
               <UsersThree size={20} weight="fill" />

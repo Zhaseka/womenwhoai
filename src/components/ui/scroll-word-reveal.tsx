@@ -30,7 +30,7 @@ export function ScrollWordReveal({ text, accent = [], caption, className }: { te
   const clean = (w: string) => w.replace(/[^\p{L}]/gu, "").toLowerCase();
 
   return (
-    <section ref={ref} className={cn("relative", reduce ? "" : "h-[220vh]", className)}>
+    <section ref={ref} className={cn("relative", reduce ? "" : "h-[160vh]", className)}>
       <div className={cn("flex items-center px-5", reduce ? "py-28" : "sticky top-0 h-[100dvh]")}>
         <div className="mx-auto flex w-full max-w-5xl gap-6 md:gap-10">
           <div aria-hidden className="relative w-px shrink-0 bg-foreground/10">

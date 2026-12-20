@@ -8,5 +8,5 @@ export const SOCIALS = {
   telegram: "https://t.me/womenwhoaiglobally",
 } as const;
 
-// Ссылка открывает нужную вкладку в блоке «Get involved» (см. Involved в Rest.tsx)
-export const join = (tab: "chapter" | "club" | "mentor" | "mentee" | "partner" | "contact") => `#join-${tab}`;
+// Ссылка открывает страницу Get involved на нужной вкладке (см. Involved в Rest.tsx)
+export const join = (tab: "chapter" | "club" | "mentor" | "mentee" | "partner" | "contact") => `/get-involved#join-${tab}`;

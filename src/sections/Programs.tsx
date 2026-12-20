@@ -42,7 +42,7 @@ function MatchVisual() {
   const c = i % CLINICS.length;
 
   return (
-    <div className="w-full rounded-2xl bg-white/90 p-5 shadow-[0_10px_40px_rgb(90_60_140/.15)] backdrop-blur md:p-7">
+    <div className="w-full rounded-2xl bg-card/90 p-5 shadow-[0_10px_40px_rgb(0_0_0/.45)] backdrop-blur md:p-7">
       <div className="grid grid-cols-[1fr_auto_auto] items-center gap-3 sm:gap-5">
         <ul className="space-y-1.5">
           {MENTORS.map((r, k) => (
@@ -50,7 +50,7 @@ function MatchVisual() {
               key={r}
               className={cn(
                 "rounded-full px-3.5 py-1.5 text-sm transition-colors duration-300 motion-reduce:transition-none",
-                k === m ? "bg-foreground text-background" : "text-muted-foreground",
+                k === m ? "bg-brand text-white" : "text-muted-foreground",
               )}
             >
               {r}
@@ -97,7 +97,7 @@ function Featured() {
     <Reveal>
       <div className="panel-pastel grid gap-10 overflow-hidden rounded-[28px] p-6 md:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <div>
-          <span className="inline-flex rounded-full bg-white/80 px-3 py-1 text-xs font-medium">Featured program</span>
+          <span className="inline-flex rounded-full bg-card/80 px-3 py-1 text-xs font-medium">Featured program</span>
           <h3 className="mt-5 font-display text-4xl font-semibold tracking-[-0.04em] md:text-5xl">Mentor Network</h3>
           <p className="mt-4 max-w-md text-lg text-foreground/70">
             A global network connecting women and girls with founders, AI engineers, researchers, investors and executives.
@@ -112,10 +112,10 @@ function Featured() {
             ))}
           </ul>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href={join("mentee")} className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 font-medium text-background transition-transform active:scale-[0.98]">
+            <a href={join("mentee")} className="group inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 font-medium text-white shadow-[0_8px_30px_rgb(226_24_128/.35)] transition-transform active:scale-[0.98]">
               Find a mentor <ArrowRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
             </a>
-            <a href={join("mentor")} className="inline-flex h-12 items-center rounded-full bg-white px-6 font-medium transition-transform active:scale-[0.98]">
+            <a href={join("mentor")} className="inline-flex h-12 items-center rounded-full border border-white/20 bg-card/60 px-6 font-medium transition-transform active:scale-[0.98]">
               Become a mentor
             </a>
           </div>
@@ -133,9 +133,9 @@ function Featured() {
 type Tone = "muted" | "dark" | "pastel" | "pink";
 const TONE: Record<Tone, string> = {
   muted: "bg-muted",
-  dark: "bg-foreground text-background",
+  dark: "panel-magenta text-white",
   pastel: "panel-pastel",
-  pink: "bg-[linear-gradient(160deg,#FCE4EF_0%,#F7C4DC_100%)]",
+  pink: "panel-rose",
 };
 
 function Tile({ className, icon: I, title, text, tag, tone = "muted", children, delay = 0 }: { className?: string; icon: Icon; title: string; text: string; tag?: string; tone?: Tone; children?: React.ReactNode; delay?: number }) {
@@ -145,13 +145,13 @@ function Tile({ className, icon: I, title, text, tag, tone = "muted", children, 
       <article className={cn("group flex w-full flex-col justify-between gap-8 overflow-hidden rounded-[28px] p-7 md:p-8", TONE[tone])}>
         <div>
           <div className="flex items-center justify-between">
-            <span className={cn("grid h-11 w-11 place-items-center rounded-xl transition-transform duration-300 group-hover:-rotate-6 motion-reduce:transition-none", dark ? "bg-white/10" : "bg-white")}>
-              <I size={22} className="text-brand" />
+            <span className={cn("grid h-11 w-11 place-items-center rounded-xl transition-transform duration-300 group-hover:-rotate-6 motion-reduce:transition-none", dark ? "bg-white/15" : "bg-card")}>
+              <I size={22} className={dark ? "text-white" : "text-brand"} />
             </span>
-            {tag && <span className="rounded-full bg-brand px-3 py-1 text-xs font-medium text-white">{tag}</span>}
+            {tag && <span className={cn("rounded-full px-3 py-1 text-xs font-medium", dark ? "bg-white text-brand" : "bg-brand text-white")}>{tag}</span>}
           </div>
           <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">{title}</h3>
-          <p className={cn("mt-2 max-w-sm", dark ? "text-white/65" : tone === "muted" ? "text-muted-foreground" : "text-foreground/70")}>{text}</p>
+          <p className={cn("mt-2 max-w-sm", dark ? "text-white/80" : tone === "muted" ? "text-muted-foreground" : "text-foreground/70")}>{text}</p>
         </div>
         {children}
       </article>
@@ -171,15 +171,15 @@ function Weeks() {
             whileInView={{ scaleY: 1, opacity: 1 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ delay: 0.2 + k * 0.07, duration: 0.5, ease }}
-            className={cn("h-16 origin-bottom rounded-md", k < 8 ? "bg-brand" : "bg-white/15")}
+            className={cn("h-16 origin-bottom rounded-md", k < 8 ? "bg-white" : "bg-white/20")}
           />
         ))}
       </div>
-      <div className="mt-3 flex items-center justify-between gap-2 font-mono text-xs text-white/50">
+      <div className="mt-3 flex items-center justify-between gap-2 font-mono text-xs text-white/70">
         <span>week 1</span>
         <span className="max-sm:hidden">week 8</span>
         <span className="flex items-center gap-1.5 text-white">
-          <Flag size={14} weight="fill" className="text-brand" />
+          <Flag size={14} weight="fill" className="text-white" />
           Global Demo Day
         </span>
       </div>
@@ -199,7 +199,7 @@ function Track() {
   return (
     <ol className="space-y-2">
       {steps.map((s, k) => (
-        <motion.li key={s} {...item(k)} className="flex items-center gap-2.5 rounded-xl bg-white px-3.5 py-2.5 text-sm">
+        <motion.li key={s} {...item(k)} className="flex items-center gap-2.5 rounded-xl bg-card px-3.5 py-2.5 text-sm">
           <CheckCircle size={18} weight="fill" className="text-brand" />
           {s}
         </motion.li>
@@ -223,7 +223,7 @@ function Places() {
           whileInView={{ opacity: 1, y: 0, rotate: k % 2 ? 2 : -2 }}
           viewport={{ once: true, amount: 0.8 }}
           transition={{ delay: 0.15 + k * 0.12, type: "spring", stiffness: 200, damping: 18 }}
-          className="rounded-full bg-white px-5 py-2.5 text-sm font-medium shadow-[0_6px_20px_rgb(90_60_140/.12)]"
+          className="rounded-full bg-card px-5 py-2.5 text-sm font-medium shadow-[0_6px_20px_rgb(0_0_0/.45)]"
         >
           {p}
         </motion.span>
@@ -244,7 +244,7 @@ function Bracket() {
     <div className="flex items-center gap-2 sm:gap-3">
       <div className="grid gap-2">
         {["Regional", "Regional", "Regional", "Regional"].map((r, k) => (
-          <span key={k} className="rounded-full border border-border bg-white px-3 py-1.5 text-xs text-muted-foreground sm:px-4">
+          <span key={k} className="rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground sm:px-4">
             {r}
           </span>
         ))}
@@ -252,7 +252,7 @@ function Bracket() {
       <motion.span {...line(0.1)} className="h-px w-5 origin-left bg-brand sm:w-10" />
       <div className="grid gap-10">
         {[0, 1].map((k) => (
-          <span key={k} className="h-8 w-12 rounded-full border border-brand/40 bg-white sm:w-20" />
+          <span key={k} className="h-8 w-12 rounded-full border border-brand/40 bg-card sm:w-20" />
         ))}
       </div>
       <motion.span {...line(0.5)} className="h-px w-5 origin-left bg-brand sm:w-10" />
@@ -261,9 +261,9 @@ function Bracket() {
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, amount: 0.8 }}
         transition={{ delay: 0.9, type: "spring", stiffness: 220, damping: 18 }}
-        className="rounded-2xl bg-foreground px-4 py-4 text-center text-background sm:px-6"
+        className="rounded-2xl bg-brand px-4 py-4 text-center text-white sm:px-6"
       >
-        <Trophy size={26} weight="fill" className="mx-auto text-brand" />
+        <Trophy size={26} weight="fill" className="mx-auto text-white" />
         <p className="mt-1.5 whitespace-nowrap text-sm font-semibold">Global finals</p>
       </motion.div>
     </div>
@@ -272,7 +272,7 @@ function Bracket() {
 
 export function Programs() {
   return (
-    <section id="programs" className="px-4 py-24 md:py-32">
+    <section id="programs" className="px-4 pb-24 pt-32 md:pb-32 md:pt-40">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <h2 className="font-display text-4xl font-semibold tracking-[-0.04em] md:text-6xl">What we do</h2>

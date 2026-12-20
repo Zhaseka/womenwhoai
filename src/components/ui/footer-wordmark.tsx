@@ -65,13 +65,13 @@ export function Wordmark({ text }: { text: string }) {
         )}
       >
         <div className="relative">
-          <span className={cn(letters, "bg-clip-text text-transparent")} style={{ backgroundImage: "linear-gradient(to bottom, rgb(17 17 19 / .14), rgb(17 17 19 / .03) 85%)" }}>
+          <span className={cn(letters, "bg-clip-text text-transparent")} style={{ backgroundImage: "linear-gradient(to bottom, rgb(255 255 255 / .13), rgb(255 255 255 / .02) 85%)" }}>
             {text}
           </span>
           <span
             className={cn(letters, "absolute inset-0 bg-clip-text text-transparent opacity-0 transition-opacity duration-500 group-hover/wm:opacity-100 motion-reduce:hidden")}
             style={{
-              backgroundImage: "linear-gradient(to bottom, rgb(17 17 19 / .55), rgb(226 24 128 / .45) 90%)",
+              backgroundImage: "linear-gradient(to bottom, rgb(255 255 255 / .6), rgb(226 24 128 / .75) 90%)",
               WebkitMaskImage: "radial-gradient(240px circle at var(--wx) var(--wy), #000, transparent 70%)",
               maskImage: "radial-gradient(240px circle at var(--wx) var(--wy), #000, transparent 70%)",
             }}
