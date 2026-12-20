@@ -5,6 +5,8 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Moon, Sun } from "@phosphor-icons/react";
+import { toggleTheme, useTheme } from "@/lib/theme";
 
 export interface NavItem {
   label: string;
@@ -48,6 +50,20 @@ const SPRING = { type: "spring", stiffness: 420, damping: 34, mass: 0.8 } as con
 
 function cn(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(" ");
+}
+
+function ThemeToggle() {
+  const dark = useTheme() === "dark";
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+      className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-foreground outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {dark ? <Sun size={18} weight="bold" /> : <Moon size={18} weight="bold" />}
+    </button>
+  );
 }
 
 function NavLinks({ items, active, hovered, layoutId, vertical = false, reduceMotion, onHover, onSelect }: NavLinksProps) {
@@ -219,9 +235,11 @@ export function Component({
             <NavLinks items={navItems} active={active} hovered={hovered} layoutId={`nav-pill-${desktopId}`} reduceMotion={reduceMotion} onHover={setHovered} onSelect={handleSelect} />
           </div>
 
-          <button type="button" onClick={onCtaClick} className={cn(ctaClasses.replace("inline-flex ", ""), "hidden md:inline-flex")}>
-            {ctaLabel}
-          </button>
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <button type="button" onClick={onCtaClick} className={cn(ctaClasses.replace("inline-flex ", ""), "hidden md:inline-flex")}>
+              {ctaLabel}
+            </button>
 
           <button
             ref={toggleRef}
@@ -238,6 +256,7 @@ export function Component({
               <span className={cn("absolute left-0 block h-0.5 w-5 rounded-full bg-current transition-all duration-300 motion-reduce:transition-none", open ? "top-1.5 -rotate-45" : "top-3")} />
             </span>
           </button>
+          </div>
         </nav>
 
         <AnimatePresence>

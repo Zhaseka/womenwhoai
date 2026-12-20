@@ -1,38 +1,51 @@
 import { Component as FloatingNavbar } from "@/components/ui/floating-navbar";
 import { Hero } from "@/sections/Hero";
+import { Explore } from "@/sections/Explore";
 import { Programs } from "@/sections/Programs";
 import { About } from "@/sections/About";
 import { Events } from "@/sections/Events";
 import { Quote, Chapters, Involved, Footer } from "@/sections/Rest";
+import { href, useRoute } from "@/lib/router";
+import type { Page } from "@/lib/router";
 
 const NAV = [
-  { label: "About", href: "#about" },
-  { label: "Programs", href: "#programs" },
-  { label: "Events", href: "#events" },
-  { label: "Chapters", href: "#chapters" },
+  { label: "About", href: href("about") },
+  { label: "Programs", href: href("programs") },
+  { label: "Events", href: href("events") },
+  { label: "Chapters", href: href("chapters") },
 ];
 
+// Каждая страница короткая: один-два раздела, отступ сверху под плавающую навигацию
+const PAGES: Record<Page, () => React.ReactNode> = {
+  home: () => (
+    <>
+      <Hero />
+      <Quote />
+      <Explore />
+    </>
+  ),
+  about: () => <About />,
+  programs: () => <Programs />,
+  events: () => <Events />,
+  chapters: () => <Chapters />,
+  join: () => <Involved />,
+};
+
 export default function App() {
+  const { page } = useRoute();
   return (
     <>
       <FloatingNavbar
         brandName="WWAI"
-        brandHref="/"
+        brandHref={href("home")}
         brandIcon={<span className="text-[13px] font-semibold">W</span>}
         navItems={NAV}
-        defaultActiveHref=""
+        activeHref={page === "home" ? "" : href(page)}
         ctaLabel="Get involved"
-        onCtaClick={() => (window.location.href = "#involved")}
-        trackSections
+        onCtaClick={() => (window.location.hash = "/join")}
       />
-      <main>
-        <Hero />
-        <Programs />
-        <Quote />
-        <About />
-        <Events />
-        <Chapters />
-        <Involved />
+      <main key={page} className={page === "home" ? undefined : "pt-16"}>
+        {PAGES[page]()}
       </main>
       <Footer />
     </>

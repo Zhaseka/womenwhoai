@@ -6,25 +6,56 @@
 @theme {
   --font-display: "Geist", system-ui, sans-serif;
   --font-sans: "Geist", system-ui, sans-serif;
+  /* Широкий тяжёлый гротеск только для большой надписи WWAI на главной */
+  --font-wide: "Archivo", "Geist", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 
   --color-background: #FFFFFF;
   --color-foreground: #111113;
-  --color-muted: #F4F4F2;
+  --color-muted: #FCEEF5;
   --color-muted-foreground: #66656C;
   --color-border: rgb(17 17 19 / 0.09);
   --color-accent: rgb(17 17 19 / 0.05);
-  --color-primary: #111113;
+  --color-primary: #E21880;
   --color-primary-foreground: #FFFFFF;
   --color-ring: #E21880;
   --color-card: #FFFFFF;
   --color-brand: #E21880;
   --color-brand-soft: #F7C4DC;
+  --color-muted-hover: #F8DDEA;
+  /* Сплошной малиновый для кнопок: белый текст читается в обеих темах */
+  --color-pink: #E21880;
+  /* Тёмная плашка, которая остаётся тёмной в обеих темах */
+  --color-ink: #111113;
 }
 
+/* Тёмная тема: почти чёрный фон, светлый текст, малиновый чуть ярче для контраста */
+@custom-variant dark (&:where(.dark, .dark *));
+.dark {
+  --color-background: #0A0A0C;
+  --color-foreground: #F4F4F2;
+  --color-muted: #1C1218;
+  --color-muted-foreground: #9C9BA3;
+  --color-border: rgb(255 255 255 / 0.1);
+  --color-accent: rgb(255 255 255 / 0.07);
+  --color-primary: #E21880;
+  --color-primary-foreground: #FFFFFF;
+  --color-ring: #FF4FA3;
+  --color-card: #22161D;
+  --color-brand: #FF4FA3;
+  --color-brand-soft: #5A1E3E;
+  --color-muted-hover: #2A1822;
+  --color-ink: #1C1C21;
+  color-scheme: dark;
+}
+
+::selection { background: #E21880; color: #fff; }
 html { scroll-behavior: smooth; color-scheme: light; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: var(--color-background); color: var(--color-foreground); -webkit-font-smoothing: antialiased; }
+/* Подпись Women Who AI в подвале: видна сразу, малиновым; под курсором загорается ярче */
+:root { --wm-a: rgb(226 24 128 / .85); --wm-b: rgb(226 24 128 / .18); --wm-hover: #111113; }
+:root.dark { --wm-a: rgb(255 79 163 / .9); --wm-b: rgb(255 79 163 / .14); --wm-hover: #FFFFFF; }
+body { transition: background-color .3s, color .3s; background: var(--color-background); color: var(--color-foreground); -webkit-font-smoothing: antialiased; }
 
 /* Сумерки: розовый и сиреневый сверху, глубокий индиго снизу, где поднимается Земля */
 .panel-dusk {
@@ -41,6 +72,25 @@ body { background: var(--color-background); color: var(--color-foreground); -web
     radial-gradient(80% 80% at 60% 100%, #FFD3BE 0%, transparent 65%),
     #EEDDF1;
 }
+.dark .panel-pastel {
+  background:
+    radial-gradient(80% 70% at 0% 0%, #5A1D44 0%, transparent 65%),
+    radial-gradient(70% 70% at 100% 20%, #2F2766 0%, transparent 65%),
+    radial-gradient(80% 80% at 60% 100%, #4A2630 0%, transparent 65%),
+    #1B1528;
+}
+/* Розовая карточка */
+.panel-pink { background: linear-gradient(160deg, #FCE4EF 0%, #F7C4DC 100%); }
+.dark .panel-pink { background: linear-gradient(160deg, #2A1320 0%, #4A1A35 100%); }
+
+/* Тёмно-сливовая панель под розовую планету на главной */
+.panel-plum {
+  background:
+    radial-gradient(55% 45% at 0% 0%, #5E1A44 0%, transparent 70%),
+    radial-gradient(45% 55% at 100% 25%, #4A1838 0%, transparent 70%),
+    linear-gradient(180deg, #1E0F19 0%, #130910 100%);
+}
+
 /* Ночное небо из tryengage */
 .panel-night {
   background: radial-gradient(90% 70% at 70% 60%, #3A2F78 0%, transparent 70%), linear-gradient(180deg, #121130 0%, #1C1A45 60%, #2A2160 100%);

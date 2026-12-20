@@ -25,19 +25,11 @@ import { Reveal, ease } from "@/components/ui/reveal";
 import { ScrollWordReveal } from "@/components/ui/scroll-word-reveal";
 import { Wordmark } from "@/components/ui/footer-wordmark";
 import { WireGlobe } from "@/components/ui/wire-globe";
-import type { GlobeTheme } from "@/components/ui/wire-globe";
-import { CHAPTERS, HIGHLIGHT, MARKERS } from "@/sections/Hero";
+import { CHAPTERS, HIGHLIGHT, MARKERS, PLUM } from "@/sections/Hero";
 
-// Тёмная версия глобуса, как блок с Землёй у trytetsu: белые линии на почти чёрном
-const DARK: GlobeTheme = {
-  sphere: "#0C0C0E",
-  line: "#FFFFFF",
-  grid: "rgb(255 255 255 / .14)",
-  dot: "rgb(255 255 255 / .42)",
-  brand: "#FF4FA3",
-  label: "#FFFFFF",
-  labelText: "#111113",
-};
+// Та же розовая планета, что на главной, сфера темнее под чёрную панель
+const CHAPTERS_GLOBE = { ...PLUM, sphere: "#140A10" };
+
 
 export function Quote() {
   return (
@@ -88,7 +80,7 @@ export function Chapters() {
   return (
     <section id="chapters" className="px-4 py-24 md:py-32">
       <Reveal>
-        <div ref={ref} className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-[28px] bg-[#0C0C0E] px-6 py-12 text-white md:px-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div ref={ref} className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-[28px] bg-[#0C0C0E] px-6 ring-1 ring-border py-12 text-white md:px-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="relative">
             <h2 className="font-display text-4xl font-semibold tracking-[-0.04em] md:text-6xl">One global movement</h2>
             <p className="mt-4 max-w-sm text-lg text-white/65">Local chapters around the world. Pick a country to meet its leader.</p>
@@ -116,7 +108,7 @@ export function Chapters() {
           </div>
 
           <div className="relative mx-auto">
-            <WireGlobe size={size} theme={DARK} markers={MARKERS} highlight={HIGHLIGHT} active={active} onPick={pick} start={[40, 30]} />
+            <WireGlobe size={size} theme={CHAPTERS_GLOBE} markers={MARKERS} highlight={HIGHLIGHT} active={active} onPick={pick} start={[40, 30]} />
             <div className="absolute -bottom-4 left-1/2 h-16 -translate-x-1/2">
               <AnimatePresence mode="wait">
                 {c && (
@@ -126,17 +118,17 @@ export function Chapters() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.3 }}
-                    className="flex items-center gap-3 whitespace-nowrap rounded-full bg-white py-2 pl-2 pr-2 text-foreground shadow-[0_10px_40px_rgb(0_0_0/.35)]"
+                    className="flex items-center gap-3 whitespace-nowrap rounded-full bg-white py-2 pl-2 pr-2 text-[#111113] shadow-[0_10px_40px_rgb(0_0_0/.35)]"
                   >
                     <img src={`https://flagcdn.com/w80/${c.code}.png`} alt="" className="h-9 w-9 rounded-full object-cover" />
                     <span className="pr-2 leading-tight">
-                      <span className="block text-xs text-muted-foreground">{c.name} chapter</span>
+                      <span className="block text-xs text-[#66656C]">{c.name} chapter</span>
                       <span className="block text-sm font-medium">{c.leader}, Chapter Leader</span>
                     </span>
                     <a
                       href={mailto(`Women Who AI ${c.name} chapter`)}
                       aria-label={`Contact the ${c.name} chapter`}
-                      className="grid h-9 w-9 place-items-center rounded-full bg-foreground text-background transition-transform active:scale-95"
+                      className="grid h-9 w-9 place-items-center rounded-full bg-[#111113] text-white transition-transform active:scale-95"
                     >
                       <EnvelopeSimple size={16} />
                     </a>
@@ -154,7 +146,7 @@ export function Chapters() {
             <Buildings size={28} className="text-brand" />
             <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">Your country isn't here?</h3>
             <p className="mt-3 max-w-md text-muted-foreground">Lead Women Who AI locally with our playbooks, curriculum and global speakers.</p>
-            <a href={join("chapter")} className="group mt-10 inline-flex h-12 w-fit items-center gap-2 rounded-full bg-foreground px-6 font-medium text-background transition-transform active:scale-[0.98]">
+            <a href={join("chapter")} className="group mt-10 inline-flex h-12 w-fit items-center gap-2 rounded-full bg-pink px-6 font-medium text-white shadow-[0_8px_24px_rgb(226_24_128/.28)] transition-transform active:scale-[0.98]">
               Open a chapter <ArrowRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
             </a>
           </div>
@@ -164,7 +156,7 @@ export function Chapters() {
             <Student size={28} className="text-brand" />
             <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">Open a club at your school or university</h3>
             <p className="mt-3 text-foreground/70">Bring AI education to your campus. Run by students, for students.</p>
-            <a href={join("club")} className="group mt-10 inline-flex h-12 w-fit items-center gap-2 rounded-full bg-white px-6 font-medium transition-transform active:scale-[0.98]">
+            <a href={join("club")} className="group mt-10 inline-flex h-12 w-fit items-center gap-2 rounded-full bg-card px-6 font-medium transition-transform active:scale-[0.98]">
               Open a club <ArrowRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
             </a>
           </div>
@@ -225,26 +217,23 @@ const TABS: Tab[] = [
 export function Involved() {
   const reduce = useReducedMotion();
   const [id, setId] = useState<TabId>("chapter");
-  const section = useRef<HTMLElement>(null);
 
-  // Ссылки #join-<вкладка> со всей страницы открывают нужную вкладку и прокручивают сюда
+  // Ссылки #/join/<вкладка> со всего сайта открывают нужную вкладку
   useEffect(() => {
     const open = () => {
-      const m = window.location.hash.match(/^#join-(\w+)$/);
+      const m = window.location.hash.match(/^#\/join\/(\w+)$/);
       const tab = m && TABS.find((t) => t.id === m[1]);
-      if (!tab) return;
-      setId(tab.id);
-      section.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      if (tab) setId(tab.id);
     };
     open();
     window.addEventListener("hashchange", open);
     return () => window.removeEventListener("hashchange", open);
-  }, [reduce]);
+  }, []);
 
   const tab = TABS.find((t) => t.id === id)!;
 
   return (
-    <section ref={section} id="involved" className="scroll-mt-4 bg-muted px-4 py-24 md:py-32">
+    <section id="involved" className="bg-muted px-4 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <h2 className="max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.045em] md:text-6xl">
@@ -266,7 +255,7 @@ export function Involved() {
                   onClick={() => setId(t.id)}
                   className={cn("relative flex shrink-0 items-center gap-3 rounded-full px-4 py-3 text-left text-sm font-medium transition-colors lg:rounded-2xl lg:text-base", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
                 >
-                  {on && <motion.span layoutId="involved-tab" className="absolute inset-0 rounded-full bg-white shadow-[0_1px_3px_rgb(17_17_19/.08)] lg:rounded-2xl" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+                  {on && <motion.span layoutId="involved-tab" className="absolute inset-0 rounded-full bg-card shadow-[0_1px_3px_rgb(17_17_19/.08)] lg:rounded-2xl" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
                   <t.icon size={20} className={cn("relative", on && "text-brand")} />
                   <span className="relative whitespace-nowrap">{t.label}</span>
                 </button>
@@ -274,7 +263,7 @@ export function Involved() {
             })}
           </div>
 
-          <div id="involved-panel" role="tabpanel" aria-labelledby={`tab-${id}`} className="min-h-[420px] rounded-[28px] bg-white p-6 md:p-10">
+          <div id="involved-panel" role="tabpanel" aria-labelledby={`tab-${id}`} className="min-h-[420px] rounded-[28px] bg-card p-6 md:p-10">
             <AnimatePresence mode="wait">
               <motion.div key={id} initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease }}>
                 <h3 className="text-3xl font-semibold tracking-[-0.035em] md:text-4xl">{tab.title}</h3>
@@ -315,7 +304,7 @@ export function Involved() {
                 )}
 
                 <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <a href={mailto(`Women Who AI: ${tab.label}`)} className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 font-medium text-background transition-transform active:scale-[0.98]">
+                  <a href={mailto(`Women Who AI: ${tab.label}`)} className="group inline-flex h-12 items-center gap-2 rounded-full bg-pink px-6 font-medium text-white shadow-[0_8px_24px_rgb(226_24_128/.28)] transition-transform active:scale-[0.98]">
                     {tab.cta} <ArrowUpRight weight="bold" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                   <span className="text-sm text-muted-foreground">Opens an email to {EMAIL}</span>
@@ -334,10 +323,10 @@ const FOOTER_GROUPS = [
   {
     title: "Explore",
     links: [
-      { label: "About", href: "#about" },
-      { label: "Programs", href: "#programs" },
-      { label: "Events", href: "#events" },
-      { label: "Chapters", href: "#chapters" },
+      { label: "About", href: "#/about" },
+      { label: "Programs", href: "#/programs" },
+      { label: "Events", href: "#/events" },
+      { label: "Chapters", href: "#/chapters" },
     ],
   },
   {
@@ -376,7 +365,7 @@ export function Footer() {
                 { href: SOCIALS.telegram, icon: TelegramLogo, label: "Telegram" },
                 { href: `mailto:${EMAIL}`, icon: EnvelopeSimple, label: "Email" },
               ].map((s) => (
-                <a key={s.label} href={s.href} target={s.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={s.label} className="grid h-10 w-10 place-items-center rounded-full bg-muted transition-colors hover:bg-foreground hover:text-background">
+                <a key={s.label} href={s.href} target={s.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={s.label} className="grid h-10 w-10 place-items-center rounded-full bg-muted transition-colors hover:bg-pink hover:text-white">
                   <s.icon size={18} />
                 </a>
               ))}
@@ -407,13 +396,6 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col gap-4 border-t border-border py-5 text-[13px] text-foreground/55 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Women Who AI. Global nonprofit.</p>
-          <p className="sm:text-center">
-            Redesign concept made for a design tutorial. Not the official site: visit{" "}
-            <a href="https://womenwhoai.space/" className="underline underline-offset-2 hover:text-foreground">
-              womenwhoai.space
-            </a>
-            .
-          </p>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })}
