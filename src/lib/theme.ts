@@ -30,5 +30,5 @@ function subscribe(l: () => void) {
 }
 
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, current, () => "light");
+  return useSyncExternalStore(subscribe, current, () => "dark");
 }
