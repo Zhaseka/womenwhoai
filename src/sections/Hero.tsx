@@ -1,5 +1,5 @@
 // Первый экран как у bluehour.vip: название по центру, одна фраза, переливающаяся кнопка.
-// Название целиком курсивом Montserrat: «Women who» светлым, «AI» малиновым, по обоим медленно проходит блик.
+// Название широким Archivo заглавными в две строки (как в фирменном знаке): «Women who» светлым, «AI» малиновым, по обоим медленно проходит блик.
 // Сразу под ним отделения: большой глобус, который при прокрутке уменьшается и показывает все страны с флагами.
 import { motion, useReducedMotion } from "framer-motion";
 import { PillLink } from "@/components/ui/pill-link";
@@ -44,10 +44,13 @@ export function Hero() {
           </motion.p>
           <motion.h1
             {...rise(0.04)}
-            className="hero-glow mt-6 text-balance font-hero text-[clamp(3rem,10vw,8.75rem)] font-semibold italic leading-[0.95] tracking-[-0.04em]"
+            aria-label="Women Who AI"
+            className="hero-glow mx-auto mt-6 flex w-fit flex-col items-center font-wide text-[clamp(3.2rem,13vw,11rem)] font-black uppercase leading-[0.88] tracking-[-0.01em] [font-stretch:125%]"
           >
-            <span className="hero-shine -mx-[0.15em] inline-block px-[0.15em] py-[0.06em]">Women who</span>{" "}
-            <span className="hero-who -mx-[0.15em] inline-block px-[0.15em] py-[0.06em]">AI</span>
+            <span aria-hidden className="hero-shine inline-block px-[0.04em]">Women</span>
+            <span aria-hidden className="inline-block">
+              <span className="hero-shine inline-block px-[0.04em]">Who</span> <span className="hero-who inline-block px-[0.04em]">AI</span>
+            </span>
           </motion.h1>
           <motion.p {...rise(0.1)} className="mx-auto mt-8 max-w-xl text-balance text-xl leading-snug text-muted-foreground md:text-2xl">
             Talent is universal. <span className="text-foreground">Opportunity is not.</span> Free AI education, mentors, founder
