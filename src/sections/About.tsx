@@ -139,7 +139,7 @@ function Team() {
       <div className="mt-8 grid gap-3 lg:grid-cols-[1fr_2fr]">
         <Reveal className="flex">
           <div className="flex w-full flex-col justify-between gap-10 rounded-2xl bg-ink p-7 text-white md:p-8">
-            <span className="grid h-20 w-20 place-items-center rounded-full bg-brand text-2xl font-semibold text-white">ZM</span>
+            <img src="/founder-zere.webp" alt="Zere Mushekbayeva" width={80} height={80} className="h-20 w-20 rounded-full object-cover object-top" />
             <div>
               <p className="text-sm text-white/55">Founder</p>
               <p className="mt-1 text-2xl font-semibold tracking-[-0.03em]">Zere Mushekbayeva</p>
