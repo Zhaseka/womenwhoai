@@ -3,7 +3,7 @@
 // семь ценностей (переключаются сами, пока блок на экране) и команда. Все тексты и имена с их сайта.
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { Eye, LinkedinLogo, Target, WarningCircle } from "@phosphor-icons/react";
+import { LinkedinLogo } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { Reveal, ease } from "@/components/ui/reveal";
 import { CHAPTERS } from "@/sections/Hero";
@@ -102,7 +102,7 @@ function Values() {
           ))}
         </ul>
       </div>
-      <div className="panel-pastel relative grid min-h-[300px] place-items-center overflow-hidden rounded-[28px] p-8 md:p-14">
+      <div className="panel-pastel relative grid min-h-[300px] place-items-center overflow-hidden rounded-2xl p-8 md:p-14">
         <AnimatePresence mode="wait">
           <motion.p
             key={i}
@@ -138,7 +138,7 @@ function Team() {
       <h3 className="font-display text-3xl font-semibold tracking-[-0.04em] md:text-5xl">The people building it</h3>
       <div className="mt-8 grid gap-3 lg:grid-cols-[1fr_2fr]">
         <Reveal className="flex">
-          <div className="flex w-full flex-col justify-between gap-10 rounded-[28px] bg-ink p-7 text-white md:p-8">
+          <div className="flex w-full flex-col justify-between gap-10 rounded-2xl bg-ink p-7 text-white md:p-8">
             <span className="grid h-20 w-20 place-items-center rounded-full bg-brand text-2xl font-semibold text-white">ZM</span>
             <div>
               <p className="text-sm text-white/55">Founder</p>
@@ -194,18 +194,16 @@ export function About() {
         </Reveal>
         <Journey />
 
-        <div className="mt-16 grid gap-3 md:grid-cols-3">
+        {/* Проблема, видение, миссия: текстом в колонках с тонкой линией сверху, без карточек и иконок */}
+        <div className="mt-16 grid gap-10 border-t border-border pt-10 md:grid-cols-[1.4fr_1fr_1fr] md:gap-12">
           {[
-            { icon: WarningCircle, title: "The problem: an access gap", text: "Women remain underrepresented among those building, funding and leading AI. Barriers start early: no exposure, few role models, no mentors, no networks, no capital." },
-            { icon: Eye, title: "Vision", text: "A world where women have equal power to shape the future of artificial intelligence." },
-            { icon: Target, title: "Mission", text: "To make AI opportunity accessible to women and girls globally through free education, mentorship, entrepreneurship support, funding, community, and leadership opportunities." },
+            { title: "The problem: an access gap", text: "Women remain underrepresented among those building, funding and leading AI. Barriers start early: no exposure, few role models, no mentors, no networks, no capital." },
+            { title: "Vision", text: "A world where women have equal power to shape the future of artificial intelligence." },
+            { title: "Mission", text: "To make AI opportunity accessible to women and girls globally through free education, mentorship, entrepreneurship support, funding, community, and leadership opportunities." },
           ].map((c, k) => (
-            <Reveal key={c.title} delay={k * 0.06} className="flex">
-              <div className={cn("w-full rounded-[28px] p-7 md:p-8", k === 0 ? "panel-pink" : "bg-muted")}>
-                <c.icon size={26} className="text-brand" />
-                <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em]">{c.title}</h3>
-                <p className={cn("mt-3 leading-relaxed", k === 0 ? "text-foreground/75" : "text-muted-foreground")}>{c.text}</p>
-              </div>
+            <Reveal key={c.title} delay={k * 0.06}>
+              <h3 className={cn("font-semibold tracking-[-0.02em]", k === 0 ? "text-2xl text-brand md:text-3xl" : "text-xl")}>{c.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{c.text}</p>
             </Reveal>
           ))}
         </div>
