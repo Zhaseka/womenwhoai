@@ -2,11 +2,11 @@
 // Сверху главная программа (Mentor Network) в пастельной панели с живой схемой подбора наставника,
 // ниже бенто из шести программ разного размера и фона, в каждой своя маленькая живая схема.
 // Все тексты взяты с их сайта, ничего не придумано.
+import { PillLink } from "@/components/ui/pill-link";
 import { SplitHeading } from "@/components/ui/split-heading";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  ArrowRight,
   ArrowUpRight,
   Briefcase,
   Certificate,
@@ -113,12 +113,8 @@ function Featured() {
             ))}
           </ul>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href={join("mentee")} className="group inline-flex h-12 items-center gap-2 rounded-full bg-pink px-6 font-medium text-white shadow-[0_8px_24px_rgb(226_24_128/.28)] transition-transform active:scale-[0.98]">
-              Find a mentor <ArrowRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
-            </a>
-            <a href={join("mentor")} className="inline-flex h-12 items-center rounded-full bg-card px-6 font-medium transition-transform active:scale-[0.98]">
-              Become a mentor
-            </a>
+            <PillLink href={join("mentee")}>Find a mentor</PillLink>
+            <PillLink href={join("mentor")}>Become a mentor</PillLink>
           </div>
           <p className="mt-6 flex items-start gap-2 text-sm text-foreground/60">
             <ShieldCheck size={18} className="mt-px shrink-0" />

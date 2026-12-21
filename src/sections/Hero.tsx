@@ -1,16 +1,31 @@
 // Первый экран как у bluehour.vip: название по центру, одна фраза, переливающаяся кнопка.
 // В названии «who» набрано курсивом с засечками и залито розовым, чтобы заголовок не выглядел шаблонным гротеском.
-// Сразу под ним карта отделений: глобус и все страны списком, чтобы было видно, где работает WWAI.
+// Сразу под ним отделения: большой глобус, который при прокрутке уменьшается и показывает все страны с флагами.
 import { motion, useReducedMotion } from "framer-motion";
 import { PillLink } from "@/components/ui/pill-link";
-import { ChapterMap } from "@/components/ui/chapter-map";
+import { ChapterCtas, ChapterMap, ChapterScroll } from "@/components/ui/chapter-map";
+import { useEffect, useState } from "react";
 import { ScrollStats } from "@/components/ui/scroll-stats";
 import { COUNTRIES } from "@/lib/chapters";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
+// Глобус с прокруткой только на широком экране: на телефоне список стран не помещается рядом с глобусом
+function useWide() {
+  const q = "(min-width: 1024px)";
+  const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
+  useEffect(() => {
+    const m = window.matchMedia(q);
+    const on = () => setWide(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return wide;
+}
+
 export function Hero() {
   const reduce = useReducedMotion();
+  const wide = useWide();
   const rise = (d: number) =>
     reduce
       ? {}
@@ -46,14 +61,18 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.3, ease }}
-          className="mt-24 md:mt-32"
-        >
-          <ChapterMap countries={COUNTRIES} />
-        </motion.div>
+      </section>
+
+      {/* Отделения: на компьютере глобус с прокруткой, на телефоне обычный блок */}
+      {wide ? (
+        <ChapterScroll />
+      ) : (
+        <section className="px-4 pt-24">
+          <ChapterMap />
+        </section>
+      )}
+      <section className="px-4 pb-8">
+        <ChapterCtas />
       </section>
 
       <ScrollStats />

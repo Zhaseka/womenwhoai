@@ -1,105 +1,238 @@
-// Карта отделений для первого экрана: слева глобус, справа все страны списком, без панели и градиента.
-// Пока никто ничего не выбрал, Земля сама облетает страны по очереди; клик по стране в списке
-// или по точке на глобусе поворачивает Землю к ней и показывает лидера отделения.
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "@phosphor-icons/react";
+// Отделения на глобусе. Два вида:
+// ChapterScroll — главная на компьютере: сначала большой глобус, поднимающийся снизу экрана, как раньше в панели
+//   «Where WWAI has local chapters». При прокрутке он уменьшается и уезжает вправо, страны загораются по одной
+//   (Земля поворачивается к каждой новой), слева проявляется список с флагами. Потом Земля сама облетает страны.
+// ChapterMap — то же без прокрутки: для телефона и страницы Chapters.
+// Клик по стране в списке или по точке на глобусе поворачивает Землю к ней и показывает карточку с лидером.
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { EnvelopeSimple } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { WireGlobe } from "@/components/ui/wire-globe";
-import { ALL_CHAPTERS as CHAPTERS, HIGHLIGHT, MARKERS, PLUM } from "@/lib/chapters";
-import { join } from "@/lib/site";
+import { PillLink } from "@/components/ui/pill-link";
+import { ALL_CHAPTERS, COUNTRIES, MARKERS, PLUM } from "@/lib/chapters";
+import type { Chapter } from "@/lib/chapters";
+import { join, mailto } from "@/lib/site";
 
 const GLOBE = { ...PLUM, sphere: "#120A0F" };
+const flag = (code: string) => `https://flagcdn.com/w80/${code}.png`;
 
-function useGlobeSize() {
-  const [s, setS] = useState(520);
+// Порядок, в котором страны загораются при прокрутке: с запада на восток, чтобы Земля крутилась в одну сторону
+const REVEAL = ALL_CHAPTERS.map((_, i) => i).sort((a, b) => ALL_CHAPTERS[a].lng - ALL_CHAPTERS[b].lng);
+
+function useWidth() {
+  const [w, setW] = useState(() => (typeof window === "undefined" ? 1280 : window.innerWidth));
   useEffect(() => {
-    const on = () => setS(window.innerWidth < 640 ? Math.min(window.innerWidth - 40, 380) : window.innerWidth < 1024 ? 500 : 560);
-    on();
+    const on = () => setW(window.innerWidth);
     window.addEventListener("resize", on);
     return () => window.removeEventListener("resize", on);
   }, []);
-  return s;
+  return w;
 }
 
-export function ChapterMap({ countries }: { countries: number }) {
+// Облёт стран по очереди, пока никто не выбрал страну сам
+function useTour(on: boolean, set: React.Dispatch<React.SetStateAction<number | null>>) {
+  useEffect(() => {
+    if (!on) return;
+    const t = setInterval(() => set((v) => ((v ?? -1) + 1) % ALL_CHAPTERS.length), 3200);
+    return () => clearInterval(t);
+  }, [on, set]);
+}
+
+function LeaderCard({ c, className }: { c: Chapter | null; className?: string }) {
   const reduce = useReducedMotion();
+  return (
+    <div className={cn("absolute left-1/2 h-16 -translate-x-1/2", className)}>
+      <AnimatePresence mode="wait">
+        {c && (
+          <motion.div
+            key={c.code}
+            initial={reduce ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.3 }}
+            className="flex items-center gap-3 whitespace-nowrap rounded-full bg-white py-2 pl-2 pr-2 text-[#111113] shadow-[0_10px_40px_rgb(0_0_0/.35)]"
+          >
+            <img src={flag(c.code)} alt="" className="size-10 rounded-full object-cover" />
+            <span className="pr-2 leading-tight">
+              <span className="block text-xs text-[#66656C]">{c.name} chapter</span>
+              <span className="block text-sm font-medium">{c.leader ? `${c.leader}, Chapter Leader` : `Women Who AI ${c.name}`}</span>
+            </span>
+            <a
+              href={mailto(`Women Who AI ${c.name} chapter`)}
+              aria-label={`Contact the ${c.name} chapter`}
+              className="grid size-10 place-items-center rounded-full bg-[#111113] text-white transition-transform active:scale-95"
+            >
+              <EnvelopeSimple size={17} />
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function CountryList({ active, onPick }: { active: number | null; onPick: (i: number) => void }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-2 gap-y-0.5 sm:grid-cols-3">
+      {ALL_CHAPTERS.map((ch, k) => (
+        <li key={ch.code}>
+          <button
+            type="button"
+            onClick={() => onPick(k)}
+            aria-pressed={k === active}
+            className={cn(
+              "relative flex w-full items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-3 text-left text-[13px] transition-colors duration-200",
+              k === active ? "text-white" : "text-white/55 hover:text-white",
+            )}
+          >
+            {k === active && (
+              <motion.span layoutId="chapter-pill" className="absolute inset-0 rounded-full bg-white/10 ring-1 ring-white/10" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+            )}
+            <img src={flag(ch.code)} alt="" width={22} height={22} loading="lazy" className="relative size-[22px] shrink-0 rounded-full object-cover" />
+            <span className="relative truncate">{ch.name}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Heading() {
+  return (
+    <>
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">Local chapters</p>
+      <h2 className="mt-4 text-balance text-4xl font-semibold leading-[0.98] tracking-[-0.045em] md:text-6xl">One global movement</h2>
+      <p className="mt-4 max-w-sm text-lg leading-snug text-white/60">
+        {COUNTRIES} countries and counting. Pick a country to meet its chapter.
+      </p>
+    </>
+  );
+}
+
+// Без прокрутки: телефон и страница Chapters
+export function ChapterMap() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
+  const reduce = useReducedMotion();
   const [active, setActive] = useState<number | null>(null);
   const [tour, setTour] = useState(true);
-  const size = useGlobeSize();
-
-  useEffect(() => {
-    if (!tour || !inView || reduce) return;
-    const first = setTimeout(() => setActive((v) => (v === null ? 0 : v)), 900);
-    const t = setInterval(() => setActive((v) => ((v ?? -1) + 1) % CHAPTERS.length), 3200);
-    return () => {
-      clearTimeout(first);
-      clearInterval(t);
-    };
-  }, [tour, inView, reduce]);
-
+  const w = useWidth();
+  const size = w < 640 ? Math.min(w - 40, 380) : w < 1024 ? 500 : 560;
+  useTour(tour && inView && !reduce, setActive);
   const pick = (i: number) => {
     setActive(i);
     setTour(false);
   };
-  const c = active === null ? null : CHAPTERS[active];
+  const c = active === null ? null : ALL_CHAPTERS[active];
 
   return (
-    <div ref={ref} className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
-      <div className="relative mx-auto">
-        <WireGlobe size={size} theme={GLOBE} markers={MARKERS} highlight={HIGHLIGHT} active={active} onPick={pick} start={[50, 38]} />
-        <div className="absolute -bottom-2 left-1/2 h-14 -translate-x-1/2">
-          <AnimatePresence mode="wait">
-            {c && (
-              <motion.p
-                key={c.code}
-                initial={reduce ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.25 }}
-                className="flex items-center gap-2.5 whitespace-nowrap rounded-full border border-white/10 bg-black/60 py-1.5 pl-1.5 pr-4 text-sm text-white backdrop-blur"
-              >
-                <img src={`https://flagcdn.com/w80/${c.code}.png`} alt="" className="size-7 rounded-full object-cover" />
-                <span>
-                  {c.name}
-                  {c.leader && <span className="text-white/50"> · {c.leader}, Chapter Leader</span>}
-                </span>
-              </motion.p>
-            )}
-          </AnimatePresence>
+    <div ref={ref} className="mx-auto grid max-w-6xl items-center gap-12 text-white lg:grid-cols-[minmax(0,1fr)_auto]">
+      <div>
+        <Heading />
+        <div className="mt-8">
+          <CountryList active={active} onPick={pick} />
         </div>
       </div>
-
-      <div>
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">Local chapters</p>
-        <h2 className="mt-4 text-balance text-4xl font-semibold leading-[1] tracking-[-0.045em] md:text-5xl">
-          {countries} countries. <span className="text-muted-foreground">Find yours.</span>
-        </h2>
-        <ul className="mt-8 grid grid-cols-2 border-t border-border sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
-          {CHAPTERS.map((ch, k) => (
-            <li key={ch.code} className="border-b border-border">
-              <button
-                type="button"
-                onClick={() => pick(k)}
-                aria-pressed={k === active}
-                className={cn(
-                  "group flex w-full items-center gap-3 py-3 text-left text-[15px] transition-colors duration-200",
-                  k === active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                <span className={cn("size-1.5 shrink-0 rounded-full transition-colors duration-200", k === active ? "bg-brand" : "bg-white/15 group-hover:bg-white/40")} />
-                {ch.name}
-              </button>
-            </li>
-          ))}
-        </ul>
-        <a href={join("chapter")} className="group mt-6 inline-flex items-center gap-2 text-[15px] text-muted-foreground transition-colors hover:text-foreground">
-          Your country isn't here? Open a chapter
-          <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
-        </a>
+      <div className="relative mx-auto">
+        <WireGlobe size={size} theme={GLOBE} markers={MARKERS} highlight={ALL_CHAPTERS.map((x) => x.iso)} active={active} onPick={pick} start={[50, 38]} />
+        <LeaderCard c={c} className="-bottom-6" />
       </div>
+    </div>
+  );
+}
+
+// С прокруткой: главная на компьютере
+export function ChapterScroll() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const w = useWidth();
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const size = Math.min(1040, Math.round(w * 0.72));
+
+  // Большой глобус снизу экрана → маленький справа
+  const scale = useTransform(p, [0, 0.4], [1, 0.54]);
+  const x = useTransform(p, [0, 0.4], ["0vw", "21vw"]);
+  const y = useTransform(p, [0, 0.4], ["46vh", "0vh"]);
+  const introOpacity = useTransform(p, [0, 0.18], [1, 0]);
+  const listOpacity = useTransform(p, [0.3, 0.5], [0, 1]);
+  const listX = useTransform(p, [0.3, 0.5], [-40, 0]);
+
+  // Сколько стран уже загорелось
+  const [n, setN] = useState(reduce ? ALL_CHAPTERS.length : 0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [tourAt, setTourAt] = useState<number | null>(null);
+  const [listOn, setListOn] = useState(false);
+  useMotionValueEvent(p, "change", (v) => {
+    if (reduce) return;
+    const k = Math.max(0, Math.min(ALL_CHAPTERS.length, Math.round(((v - 0.2) / 0.45) * ALL_CHAPTERS.length)));
+    setN(k);
+    setListOn(v > 0.32);
+  });
+  const done = n >= ALL_CHAPTERS.length;
+  useTour(done && picked === null && !reduce, setTourAt);
+
+  // Пока страны загораются, Земля смотрит на последнюю; потом облёт или выбранная страна
+  const shown = useMemo(() => REVEAL.slice(0, n), [n]);
+  const markers = useMemo(() => shown.map((i) => MARKERS[i]), [shown]);
+  const highlight = useMemo(() => shown.map((i) => ALL_CHAPTERS[i].iso), [shown]);
+  const current = picked ?? (done ? tourAt : n > 0 ? REVEAL[n - 1] : null);
+  const active = current === null ? null : shown.indexOf(current);
+  const pick = (i: number) => setPicked(i);
+  const pickMarker = (m: number) => setPicked(shown[m]);
+
+  return (
+    <section ref={ref} aria-label="Women Who AI chapters" className="relative h-[340vh]">
+      <div className="sticky top-0 h-screen overflow-hidden text-white">
+        <motion.p
+          style={{ opacity: introOpacity }}
+          className="absolute left-[max(2rem,calc(50%-36rem))] top-24 text-2xl font-semibold tracking-[-0.02em] md:text-3xl"
+        >
+          Where WWAI has <span className="text-brand">local chapters:</span>
+        </motion.p>
+
+        <motion.div
+          style={{ x, y, scale, width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2 }}
+          className="absolute left-1/2 top-1/2 will-change-transform"
+        >
+          <WireGlobe size={size} theme={GLOBE} markers={markers} highlight={highlight} active={active === -1 ? null : active} onPick={pickMarker} start={[20, 48]} tilt={40} drag={false} />
+        </motion.div>
+
+        <motion.div
+          style={{ opacity: listOpacity, x: listX }}
+          className={cn("absolute left-[max(2rem,calc(50%-36rem))] top-1/2 w-[min(34rem,42vw)] -translate-y-1/2", !listOn && "pointer-events-none")}
+        >
+          <Heading />
+          <div className="mt-8">
+            <CountryList active={current} onPick={pick} />
+          </div>
+        </motion.div>
+
+        {/* Карточка лидера под маленьким глобусом: центр глобуса на 50% + 21vw, радиус size * 0.54 / 2 */}
+        <motion.div style={{ opacity: listOpacity, left: "calc(50% + 21vw)", top: `calc(50% + ${Math.round(size * 0.27)}px)` }} className="absolute">
+          <LeaderCard c={listOn && current !== null ? ALL_CHAPTERS[current] : null} className="-top-4" />
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+// Под глобусом: открыть отделение или клуб
+export function ChapterCtas() {
+  return (
+    <div className="mx-auto mt-16 grid max-w-6xl gap-4 md:grid-cols-2">
+      {[
+        { title: "Your country isn't here?", text: "Lead Women Who AI locally with our playbooks, curriculum and global speakers.", cta: "Open a chapter", href: join("chapter") },
+        { title: "Open a club at your school or university", text: "Bring AI education to your campus. Run by students, for students.", cta: "Open a club", href: join("club") },
+      ].map((b) => (
+        <div key={b.cta} className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm md:p-10">
+          <h3 className="text-2xl font-semibold tracking-[-0.03em] text-white">{b.title}</h3>
+          <p className="mt-3 max-w-md text-white/60">{b.text}</p>
+          <PillLink href={b.href} className="mt-10 w-fit">
+            {b.cta}
+          </PillLink>
+        </div>
+      ))}
     </div>
   );
 }
