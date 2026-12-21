@@ -1,6 +1,6 @@
 // Events: в том же языке, что Programs и About. Сверху крупный заголовок и строка статуса с мигающей точкой:
 // объявленных событий на womenwhoai.space пока нет, поэтому честно «скоро» и ссылки, где их объявят.
-// Дальше Global Summit как постер на фото (четыре части саммита внизу), региональные форумы крупным списком,
+// Дальше прошедшие события, Global Summit как постер на фото (четыре части саммита внизу), региональные форумы крупным списком,
 // где строка под курсором загорается розовым, и форматы событий в отделениях. Фильтры убраны: фильтровать нечего.
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "@phosphor-icons/react";
@@ -8,6 +8,20 @@ import { Reveal, ease } from "@/components/ui/reveal";
 import { PillLink } from "@/components/ui/pill-link";
 import { SOCIALS, join } from "@/lib/site";
 import { COUNTRIES } from "@/lib/chapters";
+
+// Прошедшие события, тексты со страницы события на womenwhoai.space
+const PAST = [
+  {
+    type: "Buildathon",
+    title: "Women Who AI Buildathon",
+    date: "15 November 2026",
+    place: "Narxoz University, Almaty",
+    text: "A one-day event where teams went from idea to a working product using AI. No coding experience needed.",
+    facts: ["$346,000 in prizes and grants", "3 workshops by industry speakers", "3 hours of building with mentors", "Pitches in front of judges"],
+    image: "/events/buildathon-almaty-2026.jpg",
+    href: "https://womenwhoai.space/events/buildathon-almaty-2026",
+  },
+];
 
 const SUMMIT = ["Keynotes", "Founder panels", "Live pitches", "Awards"];
 const FORUMS = ["Central Asia", "South Asia", "Southeast Asia", "East Asia", "MENA", "Europe", "Africa", "North America", "Latin America", "Oceania"];
@@ -50,6 +64,49 @@ export function Events() {
             ))}
           </p>
         </Reveal>
+
+        {/* Прошедшие события с womenwhoai.space/events (вкладка Past) */}
+        <div className="mt-16 grid gap-10 md:mt-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+          <Reveal>
+            <h2 className="text-3xl font-semibold tracking-[-0.04em] md:text-5xl">Past events</h2>
+            <p className="mt-4 max-w-sm text-lg text-muted-foreground">What we have already built together.</p>
+          </Reveal>
+          <ul className="border-t border-border">
+            {PAST.map((e) => (
+              <motion.li
+                key={e.href}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.6, ease }}
+                className="grid gap-6 border-b border-border py-8 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] sm:gap-8"
+              >
+                  <a href={e.href} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-xl">
+                    <img src={e.image} alt={`${e.title} poster`} loading="lazy" className="aspect-square w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
+                  </a>
+                  <div>
+                    <p className="text-[15px] text-brand">
+                      {e.type} · {e.date} · {e.place}
+                    </p>
+                    <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{e.title}</h3>
+                    <p className="mt-3 max-w-lg text-lg leading-snug text-muted-foreground">{e.text}</p>
+                    <ul className="mt-5 grid gap-x-8 gap-y-1.5 text-[15px] sm:grid-cols-2">
+                      {e.facts.map((f) => (
+                        <li key={f} className="flex gap-2">
+                          <span className="mt-2 size-1 shrink-0 rounded-full bg-brand" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                    <a href={e.href} target="_blank" rel="noreferrer" className="group mt-6 inline-flex items-center gap-1 text-[15px] underline-offset-4 hover:underline">
+                      Event details
+                      <ArrowUpRight size={14} className="text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  </div>
+              </motion.li>
+            ))}
+          </ul>
+        </div>
 
         {/* Global Summit как постер */}
         <Reveal className="mt-16 md:mt-24">
