@@ -12,7 +12,8 @@ import { PhotoSlot } from "@/components/ui/photo-slot";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-type Item = { id: string; year: string; month?: string; content: string; slug?: string; label?: string; highlight?: boolean };
+// pos: какая часть фото видна в миниатюре (по умолчанию верх, чтобы на портретах были лица)
+type Item = { id: string; year: string; month?: string; content: string; slug?: string; label?: string; pos?: string; highlight?: boolean };
 
 // Сюжет: сначала у женщин нет прав, потом они их получают, потом строят технологии, сегодня основывают AI-компании.
 const ITEMS: Item[] = [
@@ -21,7 +22,7 @@ const ITEMS: Item[] = [
   { id: "y1913", year: "1913", month: "March", content: "Thousands of women march on Washington for the right to vote.", slug: "suffrage-1913", label: "Suffrage procession, 1913" },
   { id: "y1946", year: "1946", month: "February", content: "Six women program ENIAC, the first electronic computer. Nobody credits them for forty years.", slug: "eniac-1946", label: "Women programming ENIAC" },
   { id: "y1963", year: "1963", month: "June", content: "Valentina Tereshkova becomes the first woman in space.", slug: "valentina-tereshkova", label: "Valentina Tereshkova" },
-  { id: "y1969", year: "1969", month: "July", content: "Margaret Hamilton's code lands Apollo 11 on the Moon.", slug: "apollo-code", label: "Margaret Hamilton with the Apollo code" },
+  { id: "y1969", year: "1969", month: "July", content: "Margaret Hamilton's code lands Apollo 11 on the Moon.", slug: "apollo-code", label: "Margaret Hamilton with the Apollo code", pos: "50% 8%" },
   { id: "y1974", year: "1974", month: "October", content: "In the US, a woman can finally get a credit card without a man's signature.", slug: "rights-1970", label: "Women's liberation march, 1970" },
   { id: "y2009", year: "2009", month: "June", content: "Fei-Fei Li releases ImageNet. Computers learn to see, and modern AI takes off.", slug: "fei-fei-li", label: "Fei-Fei Li" },
   { id: "y2020", year: "2020", month: "October", content: "Jennifer Doudna and Emmanuelle Charpentier win the Nobel Prize for CRISPR.", slug: "jennifer-doudna", label: "Jennifer Doudna" },
@@ -46,7 +47,7 @@ function Thumb({ it }: { it: Item }) {
   if (!it.slug) return null;
   return (
     <div className={`ji-img-${it.id} h-[6vw] w-[9vw] overflow-hidden rounded-[.4vw] max-[600px]:h-[30vw] max-[600px]:w-[46vw] max-[600px]:rounded-[2vw]`}>
-      <PhotoSlot slug={it.slug} label={it.label ?? it.year} className="h-full w-full" />
+      <PhotoSlot slug={it.slug} label={it.label ?? it.year} position={it.pos ?? "50% 18%"} className="h-full w-full" />
     </div>
   );
 }

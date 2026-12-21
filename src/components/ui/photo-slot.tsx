@@ -10,7 +10,7 @@ export const initials = (n: string) =>
     .join("")
     .slice(0, 2);
 
-export function PhotoSlot({ slug, label, className, gray = true }: { slug: string; label: string; className?: string; gray?: boolean }) {
+export function PhotoSlot({ slug, label, className, gray = true, position }: { slug: string; label: string; className?: string; gray?: boolean; position?: string }) {
   const [ok, setOk] = useState(true);
   return (
     <div className={cn("relative overflow-hidden bg-[#141416]", className)}>
@@ -20,6 +20,7 @@ export function PhotoSlot({ slug, label, className, gray = true }: { slug: strin
           alt={label}
           loading="lazy"
           onError={() => setOk(false)}
+          style={position ? { objectPosition: position } : undefined}
           className={cn("h-full w-full object-cover", gray && "grayscale")}
         />
       ) : (
