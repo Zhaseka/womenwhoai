@@ -232,3 +232,6 @@ body { transition: background-color .3s, color .3s; background: var(--color-back
   filter: blur(40px);
   pointer-events: none;
 }
+
+/* Цифры под главным экраном: мягкое розовое свечение, слабее, чем у заголовка */
+.dark .stat-glow { filter: drop-shadow(0 0 8px rgb(255 79 163 / 0.35)) drop-shadow(0 0 28px rgb(226 24 128 / 0.25)); }

@@ -219,18 +219,23 @@ export function ChapterScroll() {
   );
 }
 
-// Под глобусом: открыть отделение или клуб
+// Под глобусом: открыть отделение или клуб. Одна полоса с тонкими линиями, две половины, маленькие кнопки
 export function ChapterCtas() {
   return (
-    <div className="mx-auto mt-16 grid max-w-6xl gap-4 md:grid-cols-2">
+    <div className="mx-auto mt-16 grid max-w-6xl border-y border-border md:grid-cols-2">
       {[
         { title: "Your country isn't here?", text: "Lead Women Who AI locally with our playbooks, curriculum and global speakers.", cta: "Open a chapter", href: join("chapter") },
-        { title: "Open a club at your school or university", text: "Bring AI education to your campus. Run by students, for students.", cta: "Open a club", href: join("club") },
-      ].map((b) => (
-        <div key={b.cta} className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm md:p-10">
-          <h3 className="text-2xl font-semibold tracking-[-0.03em] text-white">{b.title}</h3>
-          <p className="mt-3 max-w-md text-white/60">{b.text}</p>
-          <PillLink href={b.href} className="mt-10 w-fit">
+        { title: "Start a club at your school", text: "Bring AI education to your campus. Run by students, for students.", cta: "Open a club", href: join("club") },
+      ].map((b, k) => (
+        <div
+          key={b.cta}
+          className={cn("flex flex-col gap-6 py-10 sm:flex-row sm:items-end sm:justify-between md:py-12", k === 0 ? "md:pr-10" : "border-t border-border md:border-l md:border-t-0 md:pl-10")}
+        >
+          <div>
+            <h3 className="text-2xl font-semibold tracking-[-0.03em]">{b.title}</h3>
+            <p className="mt-2 max-w-sm text-[15px] leading-snug text-muted-foreground">{b.text}</p>
+          </div>
+          <PillLink href={b.href} small className="shrink-0">
             {b.cta}
           </PillLink>
         </div>

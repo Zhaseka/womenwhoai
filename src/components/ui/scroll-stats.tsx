@@ -1,9 +1,13 @@
 // Цифры, привязанные к прокрутке: пока блок въезжает в экран, числа растут от нуля,
 // а слово «Global» собирается по буквам. Прокрутишь назад, и числа отмотаются.
-// 40 стран по словам основательницы (их Instagram), 10K+ подписчиков в Instagram.
+// 40 стран и 11K+ подписчиков по профилю @womenwhoaiglobally. Цифры тем же курсивом, что заголовок,
+// светлые с медленным бликом и мягким розовым свечением; между колонками тонкие линии.
 import { useRef } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { MotionValue } from "framer-motion";
+
+const NUM = "stat-glow font-serif text-7xl font-normal italic leading-none tracking-[-0.02em] md:text-8xl";
+const DL = "grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0";
 
 const fmt = (n: number) => Intl.NumberFormat("en-US").format(Math.round(n));
 
@@ -35,9 +39,11 @@ function Stat({ progress, label, children, k }: { progress: MotionValue<number>;
   const opacity = useTransform(progress, [0.05 * k, 0.35 + 0.05 * k], [0, 1]);
   const y = useTransform(progress, [0.05 * k, 0.45 + 0.05 * k], [40, 0]);
   return (
-    <motion.div style={{ opacity, y }} className="flex flex-col-reverse">
-      <dt className="mt-2 text-muted-foreground">{label}</dt>
-      <dd className="font-display text-6xl font-semibold tracking-[-0.05em] text-brand md:text-7xl">{children}</dd>
+    <motion.div style={{ opacity, y }} className="flex flex-col-reverse py-6 sm:px-6">
+      <dt className="mt-3 text-[15px] text-muted-foreground">{label}</dt>
+      <dd className={NUM}>
+        <span className="hero-shine -mx-[0.12em] inline-block px-[0.12em] py-[0.04em]">{children}</span>
+      </dd>
     </motion.div>
   );
 }
@@ -50,15 +56,15 @@ export function ScrollStats() {
   if (reduce) {
     return (
       <section ref={ref} className="mx-auto max-w-5xl px-5 py-20 text-center md:py-28">
-        <dl className="grid gap-10 sm:grid-cols-3">
+        <dl className={DL}>
           {[
             ["40", "Country chapters"],
-            ["10K+", "Followers"],
+            ["11K+", "Followers"],
             ["Global", "AI partnerships"],
           ].map(([v, l]) => (
-            <div key={l} className="flex flex-col-reverse">
-              <dt className="mt-2 text-muted-foreground">{l}</dt>
-              <dd className="font-display text-6xl font-semibold tracking-[-0.05em] text-brand md:text-7xl">{v}</dd>
+            <div key={l} className="flex flex-col-reverse py-6 sm:px-6">
+              <dt className="mt-3 text-[15px] text-muted-foreground">{l}</dt>
+              <dd className={NUM}>{v}</dd>
             </div>
           ))}
         </dl>
@@ -69,12 +75,12 @@ export function ScrollStats() {
   const word = "Global";
   return (
     <section ref={ref} className="mx-auto max-w-5xl px-5 py-20 text-center md:py-28">
-      <dl className="grid gap-10 sm:grid-cols-3">
+      <dl className={DL}>
         <Stat progress={scrollYProgress} label="Country chapters" k={0}>
           <Count progress={scrollYProgress} to={40} />
         </Stat>
         <Stat progress={scrollYProgress} label="Followers" k={1}>
-          <Count progress={scrollYProgress} to={10} suffix="K+" />
+          <Count progress={scrollYProgress} to={11} suffix="K+" />
         </Stat>
         <Stat progress={scrollYProgress} label="AI partnerships" k={2}>
           <span aria-label={word}>
