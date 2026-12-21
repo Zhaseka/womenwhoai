@@ -3,8 +3,11 @@
 // семь ценностей (переключаются сами, пока блок на экране) и команда. Все тексты и имена с их сайта.
 import { SplitHeading } from "@/components/ui/split-heading";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { Eye, LinkedinLogo, Target, WarningCircle } from "@phosphor-icons/react";
+import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import type { MotionValue } from "framer-motion";
+import { PillLink } from "@/components/ui/pill-link";
+import { join } from "@/lib/site";
+import { LinkedinLogo } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { Reveal, ease } from "@/components/ui/reveal";
 import { CHAPTERS } from "@/lib/chapters";
@@ -19,7 +22,7 @@ const JOURNEY = [
   "Become a mentor, founder, investor or leader",
 ];
 
-const SERVE = ["Girls 13-18", "University students", "Early-career women", "Aspiring founders", "Existing founders", "Women from underserved communities"];
+const SERVE = ["Girls 13 to 18", "University students", "Early-career women", "Aspiring founders", "Existing founders", "Women from underserved communities"];
 
 const VALUES = [
   { name: "Access", text: "Opportunity should never depend on where you were born." },
@@ -31,39 +34,136 @@ const VALUES = [
   { name: "Pay It Forward", text: "Every woman who succeeds opens the door for the next." },
 ];
 
+// Путь участницы: шаги крупным текстом друг под другом. Пока прокручиваешь, розовая линия слева растёт,
+// а шаги по очереди загораются из серого в белый; последний шаг загорается розовым.
+function Step({ s, k, progress }: { s: string; k: number; progress: MotionValue<number> }) {
+  const n = JOURNEY.length;
+  const at = k / n;
+  const color = useTransform(progress, [at - 0.04, at + 0.06], ["var(--color-muted-foreground)", k === n - 1 ? "var(--color-brand)" : "var(--color-foreground)"]);
+  const opacity = useTransform(progress, [at - 0.04, at + 0.06], [0.35, 1]);
+  return (
+    <motion.li style={{ color, opacity }} className="flex items-baseline gap-5 py-3 md:py-4">
+      <span className="w-6 shrink-0 text-right text-sm tabular-nums text-muted-foreground">{k + 1}</span>
+      <span className="text-balance text-[clamp(1.6rem,3.6vw,3rem)] font-semibold leading-[1.05] tracking-[-0.04em]">{s}</span>
+    </motion.li>
+  );
+}
+
 function Journey() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.7", "end 0.55"] });
+  const still = useMotionValue(1);
+  const progress = reduce ? still : scrollYProgress;
+  return (
+    <div ref={ref} className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <h3 className="text-3xl font-semibold tracking-[-0.04em] md:text-5xl">Her path with us</h3>
+        <p className="mt-4 max-w-sm text-lg text-muted-foreground">Seven steps, from the first time she meets AI to the day she opens the door for someone else.</p>
+        <img src="/women/eniac-1946.jpg" alt="Two women programming the ENIAC computer, 1946" loading="lazy" className="mt-8 hidden aspect-[4/3] w-full rounded-2xl object-cover grayscale lg:block" />
+      </div>
+      <div className="relative pl-6">
+        <span aria-hidden className="absolute bottom-3 left-0 top-3 w-px bg-border" />
+        <motion.span aria-hidden style={{ scaleY: progress }} className="absolute bottom-3 left-0 top-3 w-px origin-top bg-brand" />
+        <ol>
+          {JOURNEY.map((s, k) => (
+            <Step key={s} s={s} k={k} progress={progress} />
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+// Видение крупной фразой рядом с фото (как блок миссии у whop.com), ниже проблема: пять барьеров,
+// которые по очереди перечёркиваются розовой линией, и миссия одним абзацем.
+const BARRIERS = ["No exposure", "Few role models", "No mentors", "No networks", "No capital"];
+
+function Barrier({ b, k }: { b: string; k: number }) {
   const reduce = useReducedMotion();
   return (
-    <ol className="relative mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-7 lg:gap-2">
+    <li className="relative w-fit text-[clamp(1.75rem,4vw,3.25rem)] font-semibold leading-[1.15] tracking-[-0.04em] text-muted-foreground">
+      {b}
       <motion.span
         aria-hidden
         initial={reduce ? false : { scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, amount: 0.6 }}
-        transition={{ duration: 1.6, ease }}
-        className="absolute left-0 right-0 top-[22px] hidden h-px origin-left bg-brand lg:block"
+        viewport={{ once: true, amount: 1 }}
+        transition={{ duration: 0.6, delay: 0.2 + k * 0.15, ease }}
+        className="absolute left-0 right-0 top-[55%] h-[3px] origin-left rounded-full bg-brand"
       />
-      {JOURNEY.map((s, k) => (
-        <motion.li
-          key={s}
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.6 }}
-          transition={{ delay: 0.1 + k * 0.16, duration: 0.6, ease }}
-          className="relative flex items-center gap-4 lg:flex-col lg:items-start lg:gap-5"
-        >
-          <span
-            className={cn(
-              "relative grid h-11 w-11 shrink-0 place-items-center rounded-full border text-sm font-semibold",
-              k === JOURNEY.length - 1 ? "border-brand bg-brand text-white" : "border-border bg-card",
-            )}
+    </li>
+  );
+}
+
+function Why() {
+  return (
+    <div className="space-y-24 md:space-y-32">
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
+        <Reveal>
+          <p className="text-[15px] text-brand">Our vision</p>
+          <p className="mt-5 text-balance text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
+            A world where women have equal power to shape the future of AI.
+          </p>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <img src="/women/rights-1970.jpg" alt="Women's liberation march in Washington, 1970" loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover grayscale" />
+          <p className="mt-3 text-sm text-muted-foreground">Women's liberation march, Washington, 1970.</p>
+        </Reveal>
+      </div>
+
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+        <Reveal>
+          <p className="text-[15px] text-brand">The problem</p>
+          <p className="mt-5 max-w-sm text-xl leading-snug">
+            Women remain underrepresented among those building, funding and leading AI. The barriers start early.
+          </p>
+        </Reveal>
+        <ul className="space-y-1">
+          {BARRIERS.map((b, k) => (
+            <Barrier key={b} b={b} k={k} />
+          ))}
+        </ul>
+      </div>
+
+      <Reveal className="grid gap-10 border-t border-border pt-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+        <p className="text-[15px] text-brand">Our mission</p>
+        <div>
+          <p className="max-w-2xl text-2xl leading-snug tracking-[-0.02em] md:text-3xl">
+            Make AI opportunity accessible to women and girls everywhere: free education, mentorship, founder support, funding, community and leadership.
+          </p>
+          <PillLink href={join("chapter")} className="mt-10">
+            Get involved
+          </PillLink>
+        </div>
+      </Reveal>
+    </div>
+  );
+}
+
+// Для кого: шесть групп крупным текстом в сетке с тонкими линиями вместо таблеток
+function Audience() {
+  return (
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+      <Reveal>
+        <h3 className="text-3xl font-semibold tracking-[-0.04em] md:text-5xl">Built for every stage</h3>
+        <p className="mt-4 max-w-sm text-lg text-muted-foreground">Wherever she is right now, there is a place to start.</p>
+      </Reveal>
+      <ul className="grid border-t border-border sm:grid-cols-2">
+        {SERVE.map((s, k) => (
+          <motion.li
+            key={s}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.6, delay: (k % 2) * 0.08, ease }}
+            className="border-b border-border py-6 text-2xl font-medium tracking-[-0.03em] sm:odd:pr-8 sm:even:border-l sm:even:pl-8 md:text-[1.75rem]"
           >
-            {k + 1}
-          </span>
-          <span className="text-[15px] font-medium leading-snug lg:pr-2">{s}</span>
-        </motion.li>
-      ))}
-    </ol>
+            {s}
+          </motion.li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -193,34 +293,17 @@ export function About() {
             A global nonprofit creating an ecosystem where a girl can go all the way from her first contact with AI to leading in it.
           </p>
         </Reveal>
-        <Journey />
-
-        <div className="mt-16 grid gap-3 md:grid-cols-3">
-          {[
-            { icon: WarningCircle, title: "The problem: an access gap", text: "Women remain underrepresented among those building, funding and leading AI. Barriers start early: no exposure, few role models, no mentors, no networks, no capital." },
-            { icon: Eye, title: "Vision", text: "A world where women have equal power to shape the future of artificial intelligence." },
-            { icon: Target, title: "Mission", text: "To make AI opportunity accessible to women and girls globally through free education, mentorship, entrepreneurship support, funding, community, and leadership opportunities." },
-          ].map((c, k) => (
-            <Reveal key={c.title} delay={k * 0.06} className="flex">
-              <div className={cn("w-full rounded-2xl p-7 md:p-8", k === 0 ? "panel-pink" : "bg-muted")}>
-                <c.icon size={26} className="text-brand" />
-                <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em]">{c.title}</h3>
-                <p className={cn("mt-3 leading-relaxed", k === 0 ? "text-foreground/75" : "text-muted-foreground")}>{c.text}</p>
-              </div>
-            </Reveal>
-          ))}
+        <div className="mt-20 md:mt-28">
+          <Why />
         </div>
 
-        <Reveal className="mt-16">
-          <h3 className="text-xl font-semibold tracking-[-0.02em]">Every stage of the journey</h3>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {SERVE.map((s) => (
-              <li key={s} className="rounded-full border border-border px-5 py-2.5 text-[15px]">
-                {s}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        <div className="mt-28 md:mt-40">
+          <Journey />
+        </div>
+
+        <div className="mt-28 md:mt-40">
+          <Audience />
+        </div>
 
         <div className="mt-24">
           <Values />

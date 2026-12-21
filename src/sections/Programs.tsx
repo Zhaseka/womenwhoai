@@ -1,306 +1,213 @@
-// «What we do»: все семь программ со страницы womenwhoai.space/programs.
-// Сверху главная программа (Mentor Network) в пастельной панели с живой схемой подбора наставника,
-// ниже бенто из шести программ разного размера и фона, в каждой своя маленькая живая схема.
-// Все тексты взяты с их сайта, ничего не придумано.
-import { PillLink } from "@/components/ui/pill-link";
-import { SplitHeading } from "@/components/ui/split-heading";
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Briefcase,
-  Certificate,
-  CheckCircle,
-  Clock,
-  Coins,
-  Flag,
-  GraduationCap,
-  Lightning,
-  RocketLaunch,
-  ShieldCheck,
-  Stethoscope,
-  Trophy,
-  UserFocus,
-  UsersThree,
-} from "@phosphor-icons/react";
-import type { Icon } from "@phosphor-icons/react";
+// Programs: все семь программ с womenwhoai.space/programs, по схеме блока «How to put Novo to work» (novo.co):
+// слева большое фото, справа раскрывающийся список. Открыта одна программа: этап пути, описание, факт и кнопка.
+// Фото слева меняется вместе с программой (плавная смена с лёгким увеличением). Порядок программ — путь участницы.
+// На телефоне фото стоит над списком. Тексты с их сайта; фото исторические и подписаны, чтобы не выдавать их за участниц.
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Plus } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { join } from "@/lib/site";
 import { Reveal, ease } from "@/components/ui/reveal";
+import { PillLink } from "@/components/ui/pill-link";
 
-const MENTORS = ["Founders", "AI engineers", "Researchers", "Investors", "Executives"];
-const CLINICS = ["Product", "Fundraising", "Marketing", "Legal", "Growth"];
-
-function MatchVisual() {
-  const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reduce) return;
-    const t = setInterval(() => setI((v) => v + 1), 1600);
-    return () => clearInterval(t);
-  }, [reduce]);
-  const m = i % MENTORS.length;
-  const c = i % CLINICS.length;
-
-  return (
-    <div className="w-full rounded-2xl bg-card/90 p-5 shadow-[0_10px_40px_rgb(90_60_140/.15)] backdrop-blur md:p-7">
-      <div className="grid grid-cols-[1fr_auto_auto] items-center gap-3 sm:gap-5">
-        <ul className="space-y-1.5">
-          {MENTORS.map((r, k) => (
-            <li
-              key={r}
-              className={cn(
-                "rounded-full px-3.5 py-1.5 text-sm transition-colors duration-300 motion-reduce:transition-none",
-                k === m ? "bg-pink text-white" : "text-muted-foreground",
-              )}
-            >
-              {r}
-            </li>
-          ))}
-        </ul>
-        <motion.span key={m} initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.5, ease }} className="h-px w-8 origin-left bg-brand sm:w-14" />
-        <div className="rounded-2xl border border-border bg-background px-4 py-5 text-center sm:px-6">
-          <UserFocus size={26} className="mx-auto text-brand" />
-          <p className="mt-2 font-semibold">You</p>
-          <p className="text-xs text-muted-foreground">mentee</p>
-        </div>
-      </div>
-      <div className="mt-6 border-t border-border pt-5">
-        <p className="flex items-center gap-2 text-sm font-medium">
-          <Stethoscope size={16} className="text-brand" />
-          Founder clinics
-        </p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {CLINICS.map((t, k) => (
-            <span
-              key={t}
-              className={cn(
-                "rounded-full border px-3 py-1 text-xs transition-colors duration-300 motion-reduce:transition-none",
-                k === c ? "border-brand bg-brand/10 text-foreground" : "border-border text-muted-foreground",
-              )}
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Featured() {
-  const points: { icon: Icon; title: string; text: string }[] = [
-    { icon: UsersThree, title: "One mentor, one mentee", text: "Personal one-to-one guidance matched to your goals." },
-    { icon: Clock, title: "Office hours", text: "Drop-in sessions with experts." },
-    { icon: Stethoscope, title: "Founder clinics", text: "Product, fundraising, marketing, legal, growth." },
-  ];
-  return (
-    <Reveal>
-      <div className="panel-pastel grid gap-10 overflow-hidden rounded-2xl p-6 md:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-        <div>
-          <span className="inline-flex rounded-full bg-card/80 px-3 py-1 text-xs font-medium">Featured program</span>
-          <h3 className="mt-5 font-display text-4xl font-semibold tracking-[-0.04em] md:text-5xl">Mentor Network</h3>
-          <p className="mt-4 max-w-md text-lg text-foreground/70">
-            A global network connecting women and girls with founders, AI engineers, researchers, investors and executives.
-          </p>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-3">
-            {points.map((p) => (
-              <li key={p.title}>
-                <p.icon size={22} className="text-brand" />
-                <p className="mt-2 font-medium">{p.title}</p>
-                <p className="mt-1 text-sm text-foreground/65">{p.text}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <PillLink href={join("mentee")}>Find a mentor</PillLink>
-            <PillLink href={join("mentor")}>Become a mentor</PillLink>
-          </div>
-          <p className="mt-6 flex items-start gap-2 text-sm text-foreground/60">
-            <ShieldCheck size={18} className="mt-px shrink-0" />
-            All mentorship follows clear safeguarding and professional conduct standards.
-          </p>
-        </div>
-        <MatchVisual />
-      </div>
-    </Reveal>
-  );
-}
-
-type Tone = "muted" | "dark" | "pastel" | "pink";
-const TONE: Record<Tone, string> = {
-  muted: "bg-muted",
-  dark: "bg-ink text-white",
-  pastel: "panel-pastel",
-  pink: "panel-pink",
+type Program = {
+  name: string;
+  stage: string;
+  text: string;
+  facts: string[];
+  cta: { label: string; href: string }[];
+  photo: string;
+  caption: string;
 };
 
-function Tile({ className, icon: I, title, text, tag, tone = "muted", children, delay = 0 }: { className?: string; icon: Icon; title: string; text: string; tag?: string; tone?: Tone; children?: React.ReactNode; delay?: number }) {
-  const dark = tone === "dark";
-  return (
-    <Reveal delay={delay} className={cn("flex min-w-0", className)}>
-      <article className={cn("group flex w-full flex-col justify-between gap-8 overflow-hidden rounded-2xl p-7 md:p-8", TONE[tone])}>
-        <div>
-          <div className="flex items-center justify-between">
-            <I size={26} className="text-brand" />
-            {tag && <span className="rounded-full bg-brand px-3 py-1 text-xs font-medium text-white">{tag}</span>}
-          </div>
-          <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">{title}</h3>
-          <p className={cn("mt-2 max-w-sm", dark ? "text-white/65" : tone === "muted" ? "text-muted-foreground" : "text-foreground/70")}>{text}</p>
-        </div>
-        {children}
-      </article>
-    </Reveal>
-  );
-}
+const PROGRAMS: Program[] = [
+  {
+    name: "Access Days",
+    stage: "First contact",
+    text: "Free, hands-on intro AI events in schools, universities and hubs.",
+    facts: ["Schools", "Universities", "Hubs"],
+    cta: [{ label: "Bring one to your school", href: join("club") }],
+    photo: "women-in-tech",
+    caption: "Women in tech, working session.",
+  },
+  {
+    name: "Academy",
+    stage: "Learn",
+    text: "Free learning tracks from AI foundations to building AI products.",
+    facts: ["AI foundations", "Learning tracks", "Certificate on completion"],
+    cta: [{ label: "Join the Academy", href: join("mentee") }],
+    photo: "timeline-cover",
+    caption: "Human computers at NASA, 1949.",
+  },
+  {
+    name: "Mentor Network",
+    stage: "Get guidance",
+    text: "A global network connecting women and girls with founders, AI engineers, researchers, investors and executives.",
+    facts: ["One mentor, one mentee", "Office hours", "Founder clinics"],
+    cta: [
+      { label: "Find a mentor", href: join("mentee") },
+      { label: "Become a mentor", href: join("mentor") },
+    ],
+    photo: "eniac-1946",
+    caption: "Two women programming ENIAC, 1946.",
+  },
+  {
+    name: "Career Accelerator",
+    stage: "Get hired",
+    text: "Support to get hired in AI and tech.",
+    facts: ["AI and tech roles"],
+    cta: [{ label: "Ask about it", href: join("contact") }],
+    photo: "rights-1970",
+    caption: "Women's liberation march, Washington, 1970.",
+  },
+  {
+    name: "Global Challenge",
+    stage: "Compete",
+    text: "An annual competition from regional selection to global finals.",
+    facts: ["Regional selection", "Global finals", "Every year"],
+    cta: [{ label: "Get notified", href: join("contact") }],
+    photo: "womencourage",
+    caption: "womENcourage conference, 2017.",
+  },
+  {
+    name: "Founder Fellowship",
+    stage: "Build a company",
+    text: "For women building AI ventures, ending at Global Demo Day.",
+    facts: ["8 to 12 weeks", "Global Demo Day"],
+    cta: [{ label: "Apply", href: join("contact") }],
+    photo: "apollo-code",
+    caption: "Margaret Hamilton with the Apollo code, 1969.",
+  },
+  {
+    name: "Catalyst Grants",
+    stage: "Get funded",
+    text: "Non-dilutive grants at every stage.",
+    facts: ["0% equity taken", "Every stage"],
+    cta: [{ label: "Ask about grants", href: join("contact") }],
+    photo: "katherine-1966",
+    caption: "Katherine Johnson at NASA, 1966.",
+  },
+];
 
-function Weeks() {
+function Photo({ p }: { p: Program }) {
   const reduce = useReducedMotion();
   return (
-    <div>
-      <div className="grid grid-cols-12 gap-1.5">
-        {Array.from({ length: 12 }, (_, k) => (
-          <motion.span
-            key={k}
-            initial={reduce ? false : { scaleY: 0.15, opacity: 0.3 }}
-            whileInView={{ scaleY: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ delay: 0.2 + k * 0.07, duration: 0.5, ease }}
-            className={cn("h-16 origin-bottom rounded-md", k < 8 ? "bg-brand" : "bg-white/15")}
+    <figure>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#141416] lg:aspect-auto lg:h-[min(78vh,720px)]">
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={p.photo}
+            src={`/women/${p.photo}.jpg`}
+            alt={p.caption}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7, ease }}
+            className="absolute inset-0 h-full w-full object-cover grayscale"
           />
-        ))}
+        </AnimatePresence>
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={p.name}
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.35, ease }}
+            className="absolute bottom-6 left-6 right-6 text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-none tracking-[-0.045em] text-white"
+          >
+            {p.name}
+          </motion.p>
+        </AnimatePresence>
       </div>
-      <div className="mt-3 flex items-center justify-between gap-2 font-mono text-xs text-white/50">
-        <span>week 1</span>
-        <span className="max-sm:hidden">week 8</span>
-        <span className="flex items-center gap-1.5 text-white">
-          <Flag size={14} weight="fill" className="text-brand" />
-          Global Demo Day
-        </span>
-      </div>
-    </div>
+      <figcaption className="mt-3 text-sm text-muted-foreground">{p.caption}</figcaption>
+    </figure>
   );
 }
 
-function Track() {
-  const reduce = useReducedMotion();
-  const steps = ["AI foundations", "Learning tracks", "Building AI products"];
-  const item = (k: number) => ({
-    initial: reduce ? false : { opacity: 0, x: -10 },
-    whileInView: { opacity: 1, x: 0 },
-    viewport: { once: true, amount: 0.8 },
-    transition: { delay: 0.15 + k * 0.15, ease },
-  });
-  return (
-    <ol className="space-y-2">
-      {steps.map((s, k) => (
-        <motion.li key={s} {...item(k)} className="flex items-center gap-2.5 rounded-xl bg-card px-3.5 py-2.5 text-sm">
-          <CheckCircle size={18} weight="fill" className="text-brand" />
-          {s}
-        </motion.li>
-      ))}
-      <motion.li {...item(3)} className="flex items-center gap-2.5 rounded-xl border border-dashed border-brand/50 px-3.5 py-2.5 text-sm font-medium">
-        <Certificate size={18} className="text-brand" />
-        Certificate on completion
-      </motion.li>
-    </ol>
-  );
-}
-
-function Places() {
+function Accordion({ open, setOpen }: { open: number; setOpen: (k: number) => void }) {
   const reduce = useReducedMotion();
   return (
-    <div className="flex flex-wrap gap-2">
-      {["Schools", "Universities", "Hubs"].map((p, k) => (
-        <motion.span
-          key={p}
-          initial={reduce ? false : { opacity: 0, y: 14, rotate: k % 2 ? 4 : -4 }}
-          whileInView={{ opacity: 1, y: 0, rotate: k % 2 ? 2 : -2 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ delay: 0.15 + k * 0.12, type: "spring", stiffness: 200, damping: 18 }}
-          className="rounded-full bg-card px-5 py-2.5 text-sm font-medium shadow-[0_6px_20px_rgb(90_60_140/.12)]"
-        >
-          {p}
-        </motion.span>
-      ))}
-    </div>
-  );
-}
-
-function Bracket() {
-  const reduce = useReducedMotion();
-  const line = (d: number) => ({
-    initial: reduce ? false : { scaleX: 0 },
-    whileInView: { scaleX: 1 },
-    viewport: { once: true, amount: 0.8 },
-    transition: { delay: d, duration: 0.5, ease },
-  });
-  return (
-    <div className="flex items-center gap-2 sm:gap-3">
-      <div className="grid gap-2">
-        {["Regional", "Regional", "Regional", "Regional"].map((r, k) => (
-          <span key={k} className="rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground sm:px-4">
-            {r}
-          </span>
-        ))}
-      </div>
-      <motion.span {...line(0.1)} className="h-px w-5 origin-left bg-brand sm:w-10" />
-      <div className="grid gap-10">
-        {[0, 1].map((k) => (
-          <span key={k} className="h-8 w-12 rounded-full border border-brand/40 bg-card sm:w-20" />
-        ))}
-      </div>
-      <motion.span {...line(0.5)} className="h-px w-5 origin-left bg-brand sm:w-10" />
-      <motion.div
-        initial={reduce ? false : { opacity: 0, scale: 0.8 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.8 }}
-        transition={{ delay: 0.9, type: "spring", stiffness: 220, damping: 18 }}
-        className="rounded-2xl bg-pink px-4 py-4 text-center text-white sm:px-6"
-      >
-        <Trophy size={26} weight="fill" className="mx-auto text-brand" />
-        <p className="mt-1.5 whitespace-nowrap text-sm font-semibold">Global finals</p>
-      </motion.div>
-    </div>
+    <ul className="border-t border-border">
+      {PROGRAMS.map((p, k) => {
+        const on = k === open;
+        return (
+          <li key={p.name} className="border-b border-border">
+            <button
+              type="button"
+              onClick={() => setOpen(k)}
+              aria-expanded={on}
+              className="group flex w-full items-center gap-4 py-5 text-left outline-none focus-visible:bg-accent"
+            >
+              <span className="min-w-0 flex-1">
+                <span className={cn("block text-sm transition-colors duration-300", on ? "text-brand" : "text-muted-foreground")}>{p.stage}</span>
+                <span
+                  className={cn(
+                    "mt-1 block text-2xl font-semibold tracking-[-0.035em] transition-colors duration-300 md:text-[1.9rem]",
+                    on ? "text-foreground" : "text-foreground/45 group-hover:text-foreground/80",
+                  )}
+                >
+                  {p.name}
+                </span>
+              </span>
+              <span
+                className={cn(
+                  "grid size-9 shrink-0 place-items-center rounded-full border transition-[transform,background-color,border-color,color] duration-300",
+                  on ? "rotate-45 border-brand bg-brand text-white" : "border-border text-muted-foreground group-hover:text-foreground",
+                )}
+              >
+                <Plus size={16} weight="bold" />
+              </span>
+            </button>
+            <AnimatePresence initial={false}>
+              {on && (
+                <motion.div
+                  initial={reduce ? false : { height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.4, ease }}
+                  className="overflow-hidden"
+                >
+                  <div className="pb-7">
+                    <p className="max-w-md text-lg leading-snug text-muted-foreground">{p.text}</p>
+                    <p className="mt-4 text-[15px]">{p.facts.join(" · ")}</p>
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      {p.cta.map((c) => (
+                        <PillLink key={c.label} href={c.href} small>
+                          {c.label}
+                        </PillLink>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
 export function Programs() {
+  const [open, setOpen] = useState(2);
   return (
-    <section id="programs" className="px-4 py-24 md:py-32">
+    <section id="programs" className="px-5 pb-24 pt-20 md:pb-32 md:pt-28">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <SplitHeading text="What we do" className="text-4xl tracking-[-0.04em] md:text-6xl" />
-          <p className="mt-4 max-w-lg text-lg text-muted-foreground">Seven programs for every stage, from a first AI lesson to your own AI company.</p>
+          <h1 className="max-w-4xl text-balance text-[clamp(2.75rem,7vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
+            Seven programs, <span className="text-muted-foreground">one path.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-balance text-xl leading-snug text-muted-foreground">
+            From a first AI lesson to your own AI company. Pick the step you are at.
+          </p>
         </Reveal>
 
-        <div className="mt-12">
-          <Featured />
-        </div>
-
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-6">
-          <Tile className="md:col-span-4" tone="dark" icon={RocketLaunch} tag="Flagship" title="Founder Fellowship" text="8-12 weeks for women building AI ventures, ending at Global Demo Day.">
-            <Weeks />
-          </Tile>
-          <Tile className="md:col-span-2" delay={0.06} icon={GraduationCap} title="Women Who AI Academy" text="Free learning tracks with certificates on completion.">
-            <Track />
-          </Tile>
-          <Tile className="md:col-span-3" tone="pastel" icon={Lightning} title="Access Days" text="Free, hands-on intro AI events in schools, universities and hubs.">
-            <Places />
-          </Tile>
-          <Tile className="md:col-span-3" delay={0.06} icon={Coins} title="Catalyst Grants" text="Non-dilutive grants at every stage.">
-            <p className="font-display text-7xl font-semibold tracking-[-0.05em]">
-              0%<span className="ml-3 align-middle text-base font-normal tracking-normal text-muted-foreground">equity taken</span>
-            </p>
-          </Tile>
-          <Tile className="md:col-span-2" tone="pink" icon={Briefcase} title="Career Accelerator" text="Get hired in AI and tech.">
-            <a href={join("contact")} className="group inline-flex w-fit items-center gap-1.5 font-medium">
-              Ask about it <ArrowUpRight weight="bold" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          </Tile>
-          <Tile className="md:col-span-4" delay={0.06} icon={Trophy} title="Global Challenge" text="An annual competition from regional selection to global finals.">
-            <Bracket />
-          </Tile>
+        <div className="mt-14 grid gap-8 lg:mt-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
+          <div className="lg:sticky lg:top-24 lg:self-start">
+            <Photo p={PROGRAMS[open]} />
+          </div>
+          <Accordion open={open} setOpen={setOpen} />
         </div>
       </div>
     </section>
