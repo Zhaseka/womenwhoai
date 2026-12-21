@@ -1,28 +1,21 @@
 # Фото для карусели и истории
 
-Положи картинки в папку `public/women/` с такими именами (формат .jpg). Как только файл появится, он встанет на сайт сам. Пока файла нет, на его месте тёмная плашка с инициалами.
+Все фото лежат в `public/women/<slug>.jpg`. Если файла нет, на его месте тёмная плашка с инициалами.
 
-Берите только фото, которые можно использовать: свои, от Зере, или с открытой лицензией (например, Wikimedia Commons с пометкой public domain / CC, NASA). Лучше вертикальные, примерно 600×720.
+Сейчас стоят фото с Wikimedia Commons (главные фото статей Википедии): public domain (NASA, US Navy, старые снимки) или CC BY / CC BY-SA. Для CC-фото нужна подпись автора, если сайт выходит публично: автор указан на странице файла в Commons. Свои фото (например, с мероприятий WWAI) можно положить с тем же именем, и они заменят эти.
 
-## Карусель «Next could be you»
-- ada-lovelace.jpg
-- marie-curie.jpg
-- hedy-lamarr.jpg
-- grace-hopper.jpg
-- katherine-johnson.jpg
-- valentina-tereshkova.jpg
-- margaret-hamilton.jpg
-- sally-ride.jpg
-- mae-jemison.jpg
-- maryam-mirzakhani.jpg
-- jennifer-doudna.jpg
-- fei-fei-li.jpg
-- daphne-koller.jpg
-- joy-buolamwini.jpg
+## Карусель «There are women born to build»
+ada-lovelace, sally-ride, fei-fei-li, marie-curie, mae-jemison, grace-hopper, joy-buolamwini, katherine-johnson, lisa-su,
+valentina-tereshkova, daphne-koller, rosalind-franklin, margaret-hamilton, timnit-gebru, christina-koch, tu-youyou,
+hedy-lamarr, jennifer-doudna, peggy-whitson, radia-perlman, frances-arnold, emmanuelle-charpentier
 
-## История (дополнительно к именам выше)
-- timeline-cover.jpg — большое фото слева, например женщины за ранним компьютером
-- suffrage-1893.jpg — 1893, право голоса в Новой Зеландии
-- suffrage-1920.jpg — 1920, суфражистки в США
-- eniac-1946.jpg — 1946, программистки ENIAC
-- women-who-ai.jpg — Today, фото с мероприятия Women Who AI
+## История «From no vote to AI founders»
+- timeline-cover.jpg — «Human computers - Dryden.jpg», NASA, public domain
+- kate-sheppard.jpg — 1893, лидер движения за право голоса в Новой Зеландии
+- suffrage-1913.jpg — «Official program - Woman suffrage procession March 3, 1913.jpg», public domain
+- eniac-1946.jpg — «Two women operating ENIAC (full resolution).jpg», US Army, public domain
+- katherine-1966.jpg — «Katherine Johnson at NASA, in 1966.jpg», NASA, public domain (сейчас не используется)
+- apollo-code.jpg — «Margaret Hamilton - restoration.jpg», Draper Lab / NASA
+- остальные события берут фото из карусели
+
+Фото Мириам Мирзахани и Миры Мурати не взяты: у первой в Википедии несвободное фото, у второй нет подходящего портрета.

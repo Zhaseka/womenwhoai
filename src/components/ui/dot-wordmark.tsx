@@ -37,6 +37,8 @@ export function DotWordmark({ text }: { text: string }) {
       octx.font = font(100);
       const size = (w / octx.measureText(text).width) * 100 * 0.98;
       h = Math.ceil(size * 0.95);
+      // Пока блок скрыт или ещё не разложен, ширина 0, и getImageData падает
+      if (!(w > 0 && h > 0)) return;
       off.width = w;
       off.height = h;
       octx.font = font(size);

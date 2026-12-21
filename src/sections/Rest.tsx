@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 import { EMAIL, SOCIALS, join, mailto } from "@/lib/site";
 import { Reveal, ease } from "@/components/ui/reveal";
 import { ScrollWordReveal } from "@/components/ui/scroll-word-reveal";
-import { DotWordmark } from "@/components/ui/dot-wordmark";
+import { AsciiWordmark } from "@/components/ui/ascii-wordmark";
 import { WireGlobe } from "@/components/ui/wire-globe";
 import { CHAPTERS, HIGHLIGHT, MARKERS, PLUM } from "@/sections/Hero";
 
@@ -35,8 +35,8 @@ const CHAPTERS_GLOBE = { ...PLUM, sphere: "#140A10" };
 export function Quote() {
   return (
     <ScrollWordReveal
-      text="Women should not only use the technologies shaping the future. They should build them, lead them, fund them, and decide how they affect society."
-      accent={["build", "lead", "fund"]}
+      text="For most of history we couldn't vote, open a bank account or study at a university. Now we write the code, lead the labs and found the companies."
+      accent={["code", "labs", "companies"]}
       caption="Women Who AI"
     />
   );
@@ -405,7 +405,7 @@ export function Footer() {
         </div>
       </div>
       <div className="px-2 pb-10 sm:px-4 md:pb-6">
-        <DotWordmark text="Women Who AI" />
+        <AsciiWordmark text="Women Who AI" />
       </div>
     </footer>
   );

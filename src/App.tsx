@@ -4,7 +4,7 @@ import { Hero } from "@/sections/Hero";
 import { Explore } from "@/sections/Explore";
 import { Timeline } from "@/sections/Timeline";
 import { Pioneers } from "@/sections/Pioneers";
-import { CursorField } from "@/components/ui/cursor-field";
+import { AsciiFluid } from "@/components/ui/ascii-fluid";
 import { Programs } from "@/sections/Programs";
 import { About } from "@/sections/About";
 import { Events } from "@/sections/Events";
@@ -47,7 +47,7 @@ export default function App() {
   const { page } = useRoute();
   return (
     <>
-      <CursorField />
+      <AsciiFluid />
       <ScrollBar />
       <SiteHeader
         items={NAV}

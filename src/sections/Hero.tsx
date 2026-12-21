@@ -1,9 +1,9 @@
-// Первый экран в языке heka: заголовок по центру, чёрная кнопка-таблетка, ниже большая панель.
+// Первый экран как у bluehour.vip: название по центру, одна фраза, белая кнопка-таблетка, ниже большая панель.
 // В пастельной панели снизу поднимается линейный глобус (Wireframe Dotted Globe из 21st) со странами отделений,
 // поверх белые карточки как у heka. При прокрутке Земля медленно поднимается.
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight } from "@phosphor-icons/react";
+import { PillLink } from "@/components/ui/pill-link";
 import { WireGlobe } from "@/components/ui/wire-globe";
 import type { GlobeTheme } from "@/components/ui/wire-globe";
 import { ScrollStats } from "@/components/ui/scroll-stats";
@@ -62,46 +62,25 @@ export function Hero() {
 
   return (
     <>
-      <section className="bg-[radial-gradient(70%_45%_at_50%_0%,rgb(226_24_128/.14),transparent)] px-4 pt-28 md:pt-32">
-        {/* Название крупно: широкий Archivo Expanded. WWAI контуром, WOMEN WHO сплошным, AI малиновым */}
-        <motion.h1
-          {...rise(0)}
-          aria-label="WWAI Women Who AI"
-          className="relative isolate mx-auto flex max-w-6xl flex-col items-center text-center font-wide font-black uppercase leading-[0.86] [font-stretch:125%] [text-shadow:0_0_48px_rgb(226_24_128/.28)] dark:[text-shadow:0_0_56px_rgb(255_79_163/.45)]"
-        >
-          {/* Розовое свечение за надписью */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[125%] w-[105%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(226_24_128/.32),rgb(226_24_128/.1)_55%,transparent)] blur-2xl dark:bg-[radial-gradient(closest-side,rgb(226_24_128/.6),rgb(140_20_90/.25)_55%,transparent)]"
-          />
-          <span aria-hidden="true" className="text-[clamp(3.2rem,13vw,9.5rem)] tracking-[0.02em] text-transparent [-webkit-text-stroke:1.5px_var(--color-brand)] md:[-webkit-text-stroke:2px_var(--color-brand)]">
-            WWAI
-          </span>
-          <span aria-hidden="true" className="mt-[0.18em] text-[clamp(3.4rem,15.5vw,12rem)] tracking-[-0.045em]">
-            Women
-          </span>
-          <span aria-hidden="true" className="text-[clamp(3.4rem,15.5vw,12rem)] tracking-[-0.045em]">
-            Who <span className="text-brand">AI</span>
-          </span>
-        </motion.h1>
-        <div className="mx-auto mt-12 max-w-3xl text-center">
-          <motion.h2 {...rise(0.04)} className="font-display text-[1.6rem] font-semibold leading-[1.1] tracking-[-0.035em] sm:text-4xl">
-            Talent is universal.
-            <br />
-            <span className="text-brand">Opportunity is not.</span>
-          </motion.h2>
-          <motion.p {...rise(0.08)} className="mx-auto mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-            A global nonprofit giving women and girls free access to AI education, mentors, founder support and funding.
+      <section className="px-4 pt-32 md:pt-40">
+        {/* Как у bluehour: крупное название по центру, одна фраза, одна белая кнопка. Без свечения и контура */}
+        <div className="mx-auto max-w-5xl text-center">
+          <motion.p {...rise(0)} className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+            Global nonprofit · 13 countries
           </motion.p>
-          <motion.div {...rise(0.16)} className="mt-8 flex flex-wrap justify-center gap-3">
-            <a
-              href="#/join"
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-pink px-6 font-medium text-white shadow-[0_8px_24px_rgb(226_24_128/.28)] transition-transform active:scale-[0.98]"
-            >
-              Get involved
-              <ArrowRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
-            </a>
-            <a href="#/programs" className="inline-flex h-12 items-center rounded-full bg-muted px-6 font-medium transition-colors hover:bg-muted-hover">
+          <motion.h1
+            {...rise(0.04)}
+            className="mt-6 text-balance text-[clamp(3.4rem,12vw,10rem)] font-semibold leading-[0.88] tracking-[-0.055em]"
+          >
+            Women Who AI
+          </motion.h1>
+          <motion.p {...rise(0.1)} className="mx-auto mt-8 max-w-xl text-balance text-xl leading-snug text-muted-foreground md:text-2xl">
+            Talent is universal. <span className="text-foreground">Opportunity is not.</span> Free AI education, mentors, founder
+            support and funding for women and girls.
+          </motion.p>
+          <motion.div {...rise(0.16)} className="mt-10 flex flex-wrap items-center justify-center gap-6">
+            <PillLink href="#/join">Join us</PillLink>
+            <a href="#/programs" className="text-[15px] text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
               Our programs
             </a>
           </motion.div>
@@ -112,7 +91,7 @@ export function Hero() {
           initial={reduce ? false : { opacity: 0, y: 40, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, delay: 0.25, ease }}
-          className="panel-plum relative mx-auto mt-14 h-[460px] max-w-6xl overflow-hidden rounded-2xl sm:h-[540px] lg:h-[600px]"
+          className="panel-plum relative mx-auto mt-20 h-[460px] max-w-6xl overflow-hidden rounded-2xl sm:h-[540px] lg:h-[600px]"
         >
           <motion.div style={{ y: earthY }} className="absolute left-1/2 -translate-x-1/2" initial={false}>
             <div style={{ marginTop: width < 640 ? 150 : 120 }}>
