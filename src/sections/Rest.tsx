@@ -3,8 +3,8 @@
 // клик по стране поворачивает Землю к ней, пока никто не кликал, Земля сама облетает страны по очереди.
 // Get involved: шесть вкладок как на womenwhoai.space/get-involved; ссылки вида #join-club открывают нужную вкладку.
 import { SplitHeading } from "@/components/ui/split-heading";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUp,
@@ -25,11 +25,9 @@ import { EMAIL, SOCIALS, join, mailto } from "@/lib/site";
 import { Reveal, ease } from "@/components/ui/reveal";
 import { ScrollWordReveal } from "@/components/ui/scroll-word-reveal";
 import { AsciiWordmark } from "@/components/ui/ascii-wordmark";
-import { WireGlobe } from "@/components/ui/wire-globe";
-import { CHAPTERS, HIGHLIGHT, MARKERS, PLUM } from "@/sections/Hero";
+import { ChapterMap } from "@/components/ui/chapter-map";
+import { COUNTRIES } from "@/lib/chapters";
 
-// Та же розовая планета, что на главной, сфера темнее под чёрную панель
-const CHAPTERS_GLOBE = { ...PLUM, sphere: "#140A10" };
 
 
 export function Quote() {
@@ -42,104 +40,10 @@ export function Quote() {
   );
 }
 
-function useEarthSize() {
-  const [s, setS] = useState(520);
-  useEffect(() => {
-    const on = () => setS(window.innerWidth < 640 ? Math.min(window.innerWidth - 56, 360) : window.innerWidth < 1024 ? 480 : 540);
-    on();
-    window.addEventListener("resize", on);
-    return () => window.removeEventListener("resize", on);
-  }, []);
-  return s;
-}
-
 export function Chapters() {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.4 });
-  const [active, setActive] = useState<number | null>(null);
-  const [tour, setTour] = useState(true);
-  const size = useEarthSize();
-
-  // Облёт стран по очереди, пока блок на экране и никто не выбрал страну сам
-  useEffect(() => {
-    if (!tour || !inView || reduce) return;
-    const first = setTimeout(() => setActive((v) => (v === null ? 0 : v)), 900);
-    const t = setInterval(() => setActive((v) => ((v ?? -1) + 1) % CHAPTERS.length), 3600);
-    return () => {
-      clearTimeout(first);
-      clearInterval(t);
-    };
-  }, [tour, inView, reduce]);
-
-  const pick = (i: number) => {
-    setActive(i);
-    setTour(false);
-  };
-  const c = active === null ? null : CHAPTERS[active];
-
   return (
     <section id="chapters" className="px-4 py-24 md:py-32">
-      <Reveal>
-        <div ref={ref} className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-2xl bg-[#0C0C0E] px-6 ring-1 ring-border py-12 text-white md:px-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_auto]">
-          <div className="relative">
-            <SplitHeading text="One global movement" className="text-4xl tracking-[-0.04em] md:text-6xl" />
-            <p className="mt-4 max-w-sm text-lg text-white/65">Local chapters around the world. Pick a country to meet its leader.</p>
-
-            <ul className="mt-10 grid max-w-md grid-cols-2 gap-1">
-              {CHAPTERS.map((ch, k) => (
-                <li key={ch.code}>
-                  <button
-                    onClick={() => pick(k)}
-                    aria-pressed={k === active}
-                    className={cn(
-                      "relative flex w-full items-center gap-3 rounded-full py-2 pl-2 pr-4 text-left text-sm transition-colors",
-                      k === active ? "text-white" : "text-white/60 hover:text-white",
-                    )}
-                  >
-                    {k === active && (
-                      <motion.span layoutId="chapter-pill" className="absolute inset-0 rounded-full bg-white/12 ring-1 ring-white/15" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
-                    )}
-                    <img src={`https://flagcdn.com/w80/${ch.code}.png`} alt="" width={26} height={26} className="relative h-[26px] w-[26px] rounded-full object-cover" loading="lazy" />
-                    <span className="relative">{ch.name}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="relative mx-auto">
-            <WireGlobe size={size} theme={CHAPTERS_GLOBE} markers={MARKERS} highlight={HIGHLIGHT} active={active} onPick={pick} start={[40, 30]} />
-            <div className="absolute -bottom-4 left-1/2 h-16 -translate-x-1/2">
-              <AnimatePresence mode="wait">
-                {c && (
-                  <motion.div
-                    key={c.code}
-                    initial={reduce ? false : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.3 }}
-                    className="flex items-center gap-3 whitespace-nowrap rounded-full bg-white py-2 pl-2 pr-2 text-[#111113] shadow-[0_10px_40px_rgb(0_0_0/.35)]"
-                  >
-                    <img src={`https://flagcdn.com/w80/${c.code}.png`} alt="" className="h-9 w-9 rounded-full object-cover" />
-                    <span className="pr-2 leading-tight">
-                      <span className="block text-xs text-[#66656C]">{c.name} chapter</span>
-                      <span className="block text-sm font-medium">{c.leader}, Chapter Leader</span>
-                    </span>
-                    <a
-                      href={mailto(`Women Who AI ${c.name} chapter`)}
-                      aria-label={`Contact the ${c.name} chapter`}
-                      className="grid h-9 w-9 place-items-center rounded-full bg-[#111113] text-white transition-transform active:scale-95"
-                    >
-                      <EnvelopeSimple size={16} />
-                    </a>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
-      </Reveal>
+      <ChapterMap countries={COUNTRIES} />
 
       <div className="mx-auto mt-4 grid max-w-6xl gap-4 md:grid-cols-[1.25fr_1fr]">
         <Reveal className="flex">

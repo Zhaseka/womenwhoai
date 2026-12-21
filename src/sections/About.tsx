@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-mot
 import { Eye, LinkedinLogo, Target, WarningCircle } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { Reveal, ease } from "@/components/ui/reveal";
-import { CHAPTERS } from "@/sections/Hero";
+import { CHAPTERS } from "@/lib/chapters";
 
 const JOURNEY = [
   "Discover AI for the first time",

@@ -8,7 +8,7 @@ import { CalendarBlank, CaretDown, GlobeHemisphereEast, InstagramLogo, LinkedinL
 import { cn } from "@/lib/utils";
 import { SOCIALS } from "@/lib/site";
 import { Reveal, ease } from "@/components/ui/reveal";
-import { CHAPTERS } from "@/sections/Hero";
+import { CHAPTERS } from "@/lib/chapters";
 
 const TYPES = ["Access Day", "Workshop", "Buildathon", "Forum", "Webinar", "Summit"];
 const FORUMS = ["Central Asia", "Europe", "MENA", "Southeast Asia", "Africa", "Latin America"];

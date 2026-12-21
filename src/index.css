@@ -9,6 +9,8 @@
   /* Широкий тяжёлый гротеск только для большой надписи WWAI на главной */
   --font-wide: "Archivo", "Geist", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
+  /* Курсив с засечками для одного акцентного слова в заголовке */
+  --font-serif: "Instrument Serif", Georgia, serif;
 
   --color-background: #FFFFFF;
   --color-foreground: #111113;
@@ -189,3 +191,16 @@ body { transition: background-color .3s, color .3s; background: var(--color-back
 @media (prefers-reduced-motion: reduce) {
   .shiny-cta, .shiny-cta::before, .shiny-cta::after, .shiny-cta span::before { animation: none; }
 }
+
+/* «who» в заголовке: малиновый курсив, по нему медленно проходит светлый блик */
+.hero-who {
+  padding-right: 0.06em;
+  background: linear-gradient(100deg, #E21880 0%, #FF4FA3 35%, #FFD1E6 50%, #FF4FA3 65%, #E21880 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: who-shine 6s ease-in-out infinite;
+}
+@keyframes who-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-who { animation: none; background-position: 50% 0; } }
