@@ -25,7 +25,6 @@ import { EMAIL, SOCIALS, join, mailto } from "@/lib/site";
 import { Reveal, ease } from "@/components/ui/reveal";
 import { ScrollWordReveal } from "@/components/ui/scroll-word-reveal";
 import { AsciiWordmark } from "@/components/ui/ascii-wordmark";
-import { ChapterCtas, ChapterMap } from "@/components/ui/chapter-map";
 
 
 
@@ -36,15 +35,6 @@ export function Quote() {
       accent={["build", "lead", "fund"]}
       caption="Women Who AI"
     />
-  );
-}
-
-export function Chapters() {
-  return (
-    <section id="chapters" className="px-4 py-24 md:py-32">
-      <ChapterMap />
-      <ChapterCtas />
-    </section>
   );
 }
 

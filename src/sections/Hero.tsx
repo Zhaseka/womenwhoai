@@ -67,7 +67,7 @@ export function Hero() {
       {wide ? (
         <ChapterScroll />
       ) : (
-        <section className="px-4 pt-24">
+        <section id="chapters" className="scroll-mt-16 px-4 pt-24">
           <ChapterMap />
         </section>
       )}

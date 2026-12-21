@@ -2,7 +2,7 @@
 // ChapterScroll — главная на компьютере: сначала большой глобус, поднимающийся снизу экрана, как раньше в панели
 //   «Where WWAI has local chapters». При прокрутке он уменьшается и уезжает вправо, страны загораются по одной
 //   (Земля поворачивается к каждой новой), слева проявляется список с флагами. Потом Земля сама облетает страны.
-// ChapterMap — то же без прокрутки: для телефона и страницы Chapters.
+// ChapterMap — то же без прокрутки, для телефона.
 // Клик по стране в списке или по точке на глобусе поворачивает Землю к ней и показывает карточку с лидером.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
@@ -182,7 +182,7 @@ export function ChapterScroll() {
   const pickMarker = (m: number) => setPicked(shown[m]);
 
   return (
-    <section ref={ref} aria-label="Women Who AI chapters" className="relative h-[340vh]">
+    <section ref={ref} id="chapters" aria-label="Women Who AI chapters" className="relative h-[340vh]">
       <div className="sticky top-0 h-screen overflow-hidden text-white">
         <motion.p
           style={{ opacity: introOpacity }}

@@ -10,7 +10,6 @@ import type { Page } from "@/lib/router";
 const ROWS: { page: Page; title: string; text: string; photo: string }[] = [
   { page: "programs", title: "Programs", text: "Seven programs for every stage, from a first AI lesson to your own AI company.", photo: "women-in-tech" },
   { page: "about", title: "About", text: "A global nonprofit closing the gender gap in AI.", photo: "rights-1970" },
-  { page: "chapters", title: "Chapters", text: "Local chapters around the world. Find yours or open one.", photo: "suffrage-1913" },
   { page: "events", title: "Events", text: "Global Summit and regional forums: keynotes, founder panels, live pitches and awards.", photo: "timeline-cover" },
   { page: "join", title: "Get involved", text: "Every woman who succeeds should open the door for someone else.", photo: "eniac-1946" },
 ];

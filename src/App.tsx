@@ -8,15 +8,15 @@ import { AsciiFluid } from "@/components/ui/ascii-fluid";
 import { Programs } from "@/sections/Programs";
 import { About } from "@/sections/About";
 import { Events } from "@/sections/Events";
-import { Quote, Chapters, Involved, Footer } from "@/sections/Rest";
-import { href, useRoute } from "@/lib/router";
+import { Quote, Involved, Footer } from "@/sections/Rest";
+import { CHAPTERS_HREF, href, useRoute } from "@/lib/router";
 import type { Page } from "@/lib/router";
 
 const NAV = [
   { label: "About", href: href("about") },
   { label: "Programs", href: href("programs") },
   { label: "Events", href: href("events") },
-  { label: "Chapters", href: href("chapters") },
+  { label: "Chapters", href: CHAPTERS_HREF },
 ];
 
 // Каждая страница короткая: один-два раздела, отступ сверху под плавающую навигацию
@@ -33,7 +33,6 @@ const PAGES: Record<Page, () => React.ReactNode> = {
   about: () => <About />,
   programs: () => <Programs />,
   events: () => <Events />,
-  chapters: () => <Chapters />,
   join: () => <Involved />,
 };
 
