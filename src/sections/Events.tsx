@@ -10,7 +10,7 @@ import { SOCIALS, join } from "@/lib/site";
 import { COUNTRIES } from "@/lib/chapters";
 
 const SUMMIT = ["Keynotes", "Founder panels", "Live pitches", "Awards"];
-const FORUMS = ["Central Asia", "Europe", "MENA", "Southeast Asia", "Africa", "Latin America"];
+const FORUMS = ["Central Asia", "South Asia", "Southeast Asia", "East Asia", "MENA", "Europe", "Africa", "North America", "Latin America", "Oceania"];
 const FORMATS = ["Access Days", "Workshops", "Buildathons", "Hackathons", "Webinars"];
 const CHANNELS = [
   { label: "Instagram", href: SOCIALS.instagram },
@@ -85,7 +85,7 @@ export function Events() {
         <div className="mt-24 grid gap-10 md:mt-32 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
           <Reveal>
             <h2 className="text-3xl font-semibold tracking-[-0.04em] md:text-5xl">Regional forums</h2>
-            <p className="mt-4 max-w-sm text-lg text-muted-foreground">Smaller gatherings that bring chapters of one region together.</p>
+            <p className="mt-4 max-w-sm text-lg text-muted-foreground">Smaller gatherings that bring chapters of one region together, on every continent.</p>
           </Reveal>
           <ul className="border-t border-border">
             {FORUMS.map((f, k) => (

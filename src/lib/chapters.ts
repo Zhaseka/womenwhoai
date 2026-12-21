@@ -8,7 +8,7 @@ export const CHAPTERS = [
   { code: "uz", leader: "Makhsuma", iso: "860", name: "Uzbekistan", lat: 41.3, lng: 69.24 },
   { code: "tj", leader: "Dilnoza", iso: "762", name: "Tajikistan", lat: 38.56, lng: 68.79 },
   { code: "af", leader: "Sora", iso: "004", name: "Afghanistan", lat: 34.53, lng: 69.17 },
-  { code: "az", leader: "Ayla", iso: "031", name: "Azerbaijan", lat: 40.41, lng: 49.87 },
+  { code: "az", leader: "Leila", iso: "031", name: "Azerbaijan", lat: 40.41, lng: 49.87 },
   { code: "ua", leader: "Sofiya", iso: "804", name: "Ukraine", lat: 50.45, lng: 30.52 },
   { code: "nl", leader: "Vazhma", iso: "528", name: "Netherlands", lat: 52.37, lng: 4.9 },
   { code: "fr", leader: "Ishani", iso: "250", name: "France", lat: 48.86, lng: 2.35 },
@@ -55,7 +55,8 @@ export type Chapter = { code: string; iso: string; name: string; lat: number; ln
 // Все отделения по алфавиту: для глобуса и списка стран
 export const ALL_CHAPTERS: Chapter[] = [...CHAPTERS, ...MORE].sort((a, b) => a.name.localeCompare(b.name));
 
-export const MARKERS = ALL_CHAPTERS.map((c) => ({ id: c.iso, lat: c.lat, lng: c.lng, label: c.name }));
+// На глобусе у выбранной страны подпись «Страна · Лидер», если лидер известен
+export const MARKERS = ALL_CHAPTERS.map((c) => ({ id: c.iso, lat: c.lat, lng: c.lng, label: c.leader ? `${c.name} · ${c.leader}` : c.name }));
 export const HIGHLIGHT = ALL_CHAPTERS.map((c) => c.iso);
 
 // Розовые линии на почти чёрной сфере, страны отделений ярко-розовым

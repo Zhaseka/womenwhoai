@@ -90,7 +90,10 @@ function CountryList({ active, onPick }: { active: number | null; onPick: (i: nu
               <motion.span layoutId="chapter-pill" className="absolute inset-0 rounded-full bg-white/10 ring-1 ring-white/10" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
             )}
             <img src={flag(ch.code)} alt="" width={22} height={22} loading="lazy" className="relative size-[22px] shrink-0 rounded-full object-cover" />
-            <span className="relative truncate">{ch.name}</span>
+            <span className="relative min-w-0 truncate">
+              {ch.name}
+              {ch.leader && <span className="text-brand/90"> · {ch.leader}</span>}
+            </span>
           </button>
         </li>
       ))}

@@ -263,7 +263,7 @@ function Values() {
 }
 
 // Фото основательницы с womenwhoai.space/about лежит в public/team/zere.jpg. Лидеры без фото: флаг, имя и LinkedIn.
-// Ссылки на LinkedIn лидеров на сайте организации не опубликованы: добавить в LINKEDIN по имени, и кнопка появится.
+// Ссылки на LinkedIn лидеров на сайте организации не опубликованы: добавить в LINKEDIN по стране (или роли), и кнопка появится.
 const LINKEDIN: Record<string, string> = {};
 
 type Member = { name: string; role: string; country: string | null; code: string | null; linkedin?: string };
@@ -271,7 +271,7 @@ const TEAM: Member[] = [
   ...CHAPTERS.map((c) => ({ name: c.leader as string, role: "Chapter Leader", country: c.name as string, code: c.code as string })),
   { name: "Amir", role: "Clubs Leader", country: null, code: null },
   { name: "Alikhan", role: "Media Leader", country: null, code: null },
-].map((m) => ({ ...m, linkedin: LINKEDIN[m.name] }));
+].map((m) => ({ ...m, linkedin: LINKEDIN[m.country ?? m.role] }));
 
 // Команда: основательница крупно с фото, ниже лидеры списком с флагами, именами и ссылками на LinkedIn.
 function Team() {
@@ -304,7 +304,7 @@ function Team() {
       <ul className="mt-16 grid border-t border-border sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
         {TEAM.map((p, k) => (
           <motion.li
-            key={p.name}
+            key={`${p.name}-${p.country ?? p.role}`}
             initial={reduce ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
