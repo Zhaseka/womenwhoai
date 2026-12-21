@@ -28,7 +28,7 @@ export function Events() {
             Where the movement <span className="text-muted-foreground">meets.</span>
           </h1>
           <p className="mt-6 max-w-xl text-balance text-xl leading-snug text-muted-foreground">
-            One Global Summit a year, regional forums, and local events run by chapters in {COUNTRIES} countries.
+            A Global Summit six times a year on six continents, regional forums, and local events run by chapters in {COUNTRIES} countries.
           </p>
         </Reveal>
 
@@ -58,7 +58,7 @@ export function Events() {
               <img src="/women/womencourage.jpg" alt="Women at the womENcourage conference, 2017" loading="lazy" className="aspect-[4/5] w-full object-cover grayscale sm:aspect-[16/10] lg:aspect-[16/8]" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-10">
-                <p className="text-[15px] text-brand">Once a year</p>
+                <p className="text-[15px] text-brand">Six times a year, on six continents</p>
                 <h2 className="mt-2 text-[clamp(3rem,9vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.055em]">Global Summit</h2>
                 <p className="mt-4 max-w-md text-lg text-white/75">The whole movement in one room.</p>
                 <ul className="mt-8 grid grid-cols-2 border-t border-white/20 md:grid-cols-4">

@@ -11,6 +11,8 @@
   --font-mono: "Geist Mono", ui-monospace, monospace;
   /* Курсив с засечками для одного акцентного слова в заголовке */
   --font-serif: "Instrument Serif", Georgia, serif;
+  /* Курсив Montserrat для названия на главной */
+  --font-hero: "Montserrat", "Geist", system-ui, sans-serif;
 
   --color-background: #FFFFFF;
   --color-foreground: #111113;

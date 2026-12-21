@@ -77,6 +77,22 @@ function Journey() {
 
 // Видение крупной фразой рядом с фото (как блок миссии у whop.com), ниже проблема: пять барьеров,
 // которые по очереди перечёркиваются розовой линией, и миссия одним абзацем.
+// Цифры только из официальных отчётов, со ссылкой на источник
+const FACTS = [
+  {
+    value: "<2%",
+    text: "of US venture capital went to startups founded only by women in 2024.",
+    source: "PitchBook-NVCA Venture Monitor, Q4 2024",
+    href: "https://files.pitchbook.com/website/files/pdf/Q4_2024_PitchBook-NVCA_Venture_Monitor.pdf",
+  },
+  {
+    value: "22%",
+    text: "of AI professionals worldwide are women.",
+    source: "World Economic Forum, Global Gender Gap Report",
+    href: "https://www.weforum.org/publications/global-gender-gap-report-2018/in-full/assessing-gender-gaps-in-artificial-intelligence/",
+  },
+];
+
 const BARRIERS = ["No exposure", "Few role models", "No mentors", "No networks", "No capital"];
 
 function Barrier({ b, k }: { b: string; k: number }) {
@@ -124,6 +140,26 @@ function Why() {
             <Barrier key={b} b={b} k={k} />
           ))}
         </ul>
+      </div>
+
+      {/* Официальная статистика с источниками */}
+      <div className="grid gap-px overflow-hidden border-y border-border sm:grid-cols-2">
+        {FACTS.map((f, k) => (
+          <Reveal key={f.value} delay={k * 0.08} className={k === 1 ? "border-t border-border sm:border-l sm:border-t-0" : ""}>
+            <figure className="py-10 sm:px-8 sm:first:pl-0">
+              <p className="stat-glow font-display text-7xl font-semibold leading-none tracking-[-0.05em] md:text-8xl">
+                <span className="hero-shine -mx-[0.12em] inline-block px-[0.12em] py-[0.04em]">{f.value}</span>
+              </p>
+              <p className="mt-5 max-w-sm text-xl leading-snug">{f.text}</p>
+              <figcaption className="mt-4 text-sm text-muted-foreground">
+                Source:{" "}
+                <a href={f.href} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-foreground">
+                  {f.source}
+                </a>
+              </figcaption>
+            </figure>
+          </Reveal>
+        ))}
       </div>
 
       <Reveal className="grid gap-10 border-t border-border pt-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
@@ -226,15 +262,18 @@ function Values() {
   );
 }
 
-// Фото команды с womenwhoai.space/about лежат в public/team/<имя>.jpg
-const TEAM = [
-  ...CHAPTERS.map((c) => ({ name: c.leader, role: "Chapter Leader", country: c.name as string | null, code: c.code as string | null })),
+// Фото основательницы с womenwhoai.space/about лежит в public/team/zere.jpg. Лидеры без фото: флаг, имя и LinkedIn.
+// Ссылки на LinkedIn лидеров на сайте организации не опубликованы: добавить в LINKEDIN по имени, и кнопка появится.
+const LINKEDIN: Record<string, string> = {};
+
+type Member = { name: string; role: string; country: string | null; code: string | null; linkedin?: string };
+const TEAM: Member[] = [
+  ...CHAPTERS.map((c) => ({ name: c.leader as string, role: "Chapter Leader", country: c.name as string, code: c.code as string })),
   { name: "Amir", role: "Clubs Leader", country: null, code: null },
   { name: "Alikhan", role: "Media Leader", country: null, code: null },
-];
+].map((m) => ({ ...m, linkedin: LINKEDIN[m.name] }));
 
-// Команда: основательница крупно с фото, ниже лидеры сеткой портретов. Портреты чёрно-белые,
-// под курсором становятся цветными и чуть приближаются.
+// Команда: основательница крупно с фото, ниже лидеры списком с флагами, именами и ссылками на LinkedIn.
 function Team() {
   const reduce = useReducedMotion();
   return (
@@ -262,29 +301,36 @@ function Team() {
         </div>
       </Reveal>
 
-      <ul className="mt-16 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+      <ul className="mt-16 grid border-t border-border sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
         {TEAM.map((p, k) => (
           <motion.li
             key={p.name}
-            initial={reduce ? false : { opacity: 0, y: 16 }}
+            initial={reduce ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ delay: (k % 4) * 0.06, duration: 0.6, ease }}
-            className="group"
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ delay: (k % 3) * 0.05, duration: 0.5, ease }}
+            className="flex items-center gap-4 border-b border-border py-5"
           >
-            <div className="overflow-hidden rounded-2xl bg-[#141416]">
-              <img
-                src={`/team/${p.name.toLowerCase()}.jpg`}
-                alt={`${p.name}, ${p.role}${p.country ? `, ${p.country}` : ""}`}
-                loading="lazy"
-                className="aspect-[4/5] w-full object-cover grayscale transition-[filter,transform] duration-500 ease-out group-hover:scale-[1.03] group-hover:grayscale-0 motion-reduce:transition-none"
-              />
-            </div>
-            <p className="mt-3 text-lg font-medium tracking-[-0.02em]">{p.name}</p>
-            <p className="mt-0.5 flex items-center gap-2 text-sm text-muted-foreground">
-              {p.code && <img src={`https://flagcdn.com/w40/${p.code}.png`} alt="" loading="lazy" className="size-4 rounded-full object-cover" />}
-              {p.country ? `${p.country} chapter` : p.role}
-            </p>
+            {p.code ? (
+              <img src={`https://flagcdn.com/w80/${p.code}.png`} alt="" loading="lazy" className="size-9 shrink-0 rounded-full object-cover" />
+            ) : (
+              <span className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-sm text-muted-foreground">{p.name[0]}</span>
+            )}
+            <span className="min-w-0 flex-1">
+              <span className="block text-lg font-medium tracking-[-0.02em]">{p.name}</span>
+              <span className="block text-sm text-muted-foreground">{p.country ? `${p.country} chapter` : p.role}</span>
+            </span>
+            {p.linkedin && (
+              <a
+                href={p.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${p.name} on LinkedIn`}
+                className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-brand hover:text-foreground"
+              >
+                <LinkedinLogo size={16} weight="fill" />
+              </a>
+            )}
           </motion.li>
         ))}
       </ul>

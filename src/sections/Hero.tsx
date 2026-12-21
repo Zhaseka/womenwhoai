@@ -1,5 +1,5 @@
 // Первый экран как у bluehour.vip: название по центру, одна фраза, переливающаяся кнопка.
-// Название целиком курсивом с засечками (Instrument Serif): «Women who» светлым, «AI» малиновым, по обоим медленно проходит блик.
+// Название целиком курсивом Montserrat: «Women who» светлым, «AI» малиновым, по обоим медленно проходит блик.
 // Сразу под ним отделения: большой глобус, который при прокрутке уменьшается и показывает все страны с флагами.
 import { motion, useReducedMotion } from "framer-motion";
 import { PillLink } from "@/components/ui/pill-link";
@@ -44,7 +44,7 @@ export function Hero() {
           </motion.p>
           <motion.h1
             {...rise(0.04)}
-            className="hero-glow mt-6 text-balance font-serif text-[clamp(4rem,14vw,12rem)] font-normal italic leading-[0.9] tracking-[-0.02em]"
+            className="hero-glow mt-6 text-balance font-hero text-[clamp(3rem,10vw,8.75rem)] font-semibold italic leading-[0.95] tracking-[-0.04em]"
           >
             <span className="hero-shine -mx-[0.15em] inline-block px-[0.15em] py-[0.06em]">Women who</span>{" "}
             <span className="hero-who -mx-[0.15em] inline-block px-[0.15em] py-[0.06em]">AI</span>
