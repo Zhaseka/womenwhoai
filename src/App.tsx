@@ -1,8 +1,7 @@
 import { motion, useScroll, useSpring } from "framer-motion";
-import { Component as FloatingNavbar } from "@/components/ui/floating-navbar";
+import { SiteHeader } from "@/components/ui/site-header";
 import { Hero } from "@/sections/Hero";
 import { Explore } from "@/sections/Explore";
-import { Founder } from "@/sections/Founder";
 import { Programs } from "@/sections/Programs";
 import { About } from "@/sections/About";
 import { Events } from "@/sections/Events";
@@ -23,7 +22,6 @@ const PAGES: Record<Page, () => React.ReactNode> = {
     <>
       <Hero />
       <Quote />
-      <Founder />
       <Explore />
     </>
   ),
@@ -45,14 +43,11 @@ export default function App() {
   return (
     <>
       <ScrollBar />
-      <FloatingNavbar
-        brandName="WWAI"
-        brandHref={href("home")}
-        brandIcon={<span className="text-[13px] font-semibold">W</span>}
-        navItems={NAV}
-        activeHref={page === "home" ? "" : href(page)}
-        ctaLabel="Get involved"
-        onCtaClick={() => (window.location.hash = "/join")}
+      <SiteHeader
+        items={NAV}
+        home={href("home")}
+        active={page === "home" ? "" : href(page)}
+        cta={{ label: "Join Us", href: href("join") }}
       />
       <main key={page} className={page === "home" ? undefined : "pt-16"}>
         {PAGES[page]()}

@@ -3,7 +3,7 @@
 // поверх белые карточки как у heka. При прокрутке Земля медленно поднимается.
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, GraduationCap, UsersThree } from "@phosphor-icons/react";
+import { ArrowRight } from "@phosphor-icons/react";
 import { WireGlobe } from "@/components/ui/wire-globe";
 import type { GlobeTheme } from "@/components/ui/wire-globe";
 import { ScrollStats } from "@/components/ui/scroll-stats";
@@ -120,37 +120,10 @@ export function Hero() {
             </div>
           </motion.div>
 
-          {/* Белые карточки поверх неба, как в hero у heka */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.9, ease }}
-            className="absolute left-5 top-5 w-[250px] rounded-2xl bg-[#18101A]/90 p-4 text-white shadow-[0_10px_40px_rgb(0_0_0/.35)] ring-1 ring-white/5 backdrop-blur max-sm:hidden md:left-8 md:top-8"
-          >
-            <p className="flex items-center gap-2 text-sm font-medium">
-              <GraduationCap size={18} weight="fill" className="text-brand" />
-              Women Who AI Academy
-            </p>
-            <ul className="mt-3 space-y-1.5 text-sm text-white/60">
-              <li>AI foundations</li>
-              <li>Free learning tracks</li>
-              <li>Building AI products</li>
-            </ul>
-          </motion.div>
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.1, ease }}
-            className="absolute right-4 top-4 flex items-center gap-3 rounded-2xl bg-[#18101A]/90 py-3 pl-3 pr-5 text-white shadow-[0_10px_40px_rgb(0_0_0/.35)] ring-1 ring-white/5 backdrop-blur md:right-8 md:top-8"
-          >
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white">
-              <UsersThree size={20} weight="fill" />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-sm font-medium">Mentor Network</span>
-              <span className="block text-xs text-white/60">One mentor, one mentee</span>
-            </span>
-          </motion.div>
+          {/* Подпись над глобусом по просьбе основательницы */}
+          <p className="absolute left-5 top-5 z-10 max-w-[14rem] text-lg font-semibold md:max-w-none leading-snug tracking-[-0.02em] text-white md:left-8 md:top-8 md:text-2xl">
+            Where WWAI has <span className="text-brand">local chapters:</span>
+          </p>
         </motion.div>
       </section>
 

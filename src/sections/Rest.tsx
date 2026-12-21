@@ -404,7 +404,7 @@ export function Footer() {
           </button>
         </div>
       </div>
-      <div className="px-2 sm:px-4">
+      <div className="px-2 pb-10 sm:px-4 md:pb-6">
         <Wordmark text="Women Who AI" />
       </div>
     </footer>

@@ -1,6 +1,6 @@
 // Цифры, привязанные к прокрутке: пока блок въезжает в экран, числа растут от нуля,
 // а слово «Global» собирается по буквам. Прокрутишь назад, и числа отмотаются.
-// Реальные значения с womenwhoai.space: 10 отделений, 10K+ подписчиков в Instagram.
+// 40 стран по словам основательницы (их Instagram), 10K+ подписчиков в Instagram.
 import { useRef } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { MotionValue } from "framer-motion";
@@ -52,7 +52,7 @@ export function ScrollStats() {
       <section ref={ref} className="mx-auto max-w-5xl px-5 py-20 text-center md:py-28">
         <dl className="grid gap-10 sm:grid-cols-3">
           {[
-            ["10", "Country chapters"],
+            ["40", "Country chapters"],
             ["10K+", "Followers"],
             ["Global", "AI partnerships"],
           ].map(([v, l]) => (
@@ -71,7 +71,7 @@ export function ScrollStats() {
     <section ref={ref} className="mx-auto max-w-5xl px-5 py-20 text-center md:py-28">
       <dl className="grid gap-10 sm:grid-cols-3">
         <Stat progress={scrollYProgress} label="Country chapters" k={0}>
-          <Count progress={scrollYProgress} to={10} />
+          <Count progress={scrollYProgress} to={40} />
         </Stat>
         <Stat progress={scrollYProgress} label="Followers" k={1}>
           <Count progress={scrollYProgress} to={10} suffix="K+" />

@@ -53,7 +53,7 @@ export function Wordmark({ text }: { text: string }) {
       aria-hidden
       onPointerMove={move}
       className="group/wm relative select-none overflow-hidden [--wx:50%] [--wy:0px]"
-      style={{ height: "calc(var(--wordmark-size, 14vw) * 0.7)" }}
+      style={{ height: "calc(var(--wordmark-size, 14vw) * 0.95)" }}
     >
       <span ref={measureRef} className="invisible absolute left-0 top-0 whitespace-nowrap font-semibold tracking-[-0.065em] [font-size:100px]">
         {text}
@@ -65,7 +65,7 @@ export function Wordmark({ text }: { text: string }) {
         )}
       >
         <div className="relative">
-          <span className={cn(letters, "bg-clip-text text-transparent")} style={{ backgroundImage: "linear-gradient(to bottom, var(--wm-a), var(--wm-b) 85%)" }}>
+          <span className={cn(letters, "bg-clip-text text-transparent")} style={{ backgroundImage: "linear-gradient(to bottom, var(--wm-a), var(--wm-a))" }}>
             {text}
           </span>
           <span
