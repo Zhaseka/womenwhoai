@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { ArrowRight, GraduationCap, UsersThree } from "@phosphor-icons/react";
 import { WireGlobe } from "@/components/ui/wire-globe";
 import type { GlobeTheme } from "@/components/ui/wire-globe";
-import { NumberTicker } from "@/components/ui/number-ticker";
+import { ScrollStats } from "@/components/ui/scroll-stats";
 
 export const CHAPTERS = [
   { code: "kz", leader: "Leila", iso: "398", name: "Kazakhstan", lat: 51.17, lng: 71.45 },
@@ -154,26 +154,7 @@ export function Hero() {
         </motion.div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-5 py-20 text-center md:py-28">
-        <dl className="grid gap-10 sm:grid-cols-3">
-          <div className="flex flex-col-reverse">
-            <dt className="mt-2 text-muted-foreground">Country chapters</dt>
-            <dd className="font-display text-6xl text-brand font-semibold tracking-[-0.05em] md:text-7xl">
-              <NumberTicker value={10} />
-            </dd>
-          </div>
-          <div className="flex flex-col-reverse">
-            <dt className="mt-2 text-muted-foreground">Followers</dt>
-            <dd className="font-display text-6xl text-brand font-semibold tracking-[-0.05em] md:text-7xl">
-              <NumberTicker value={10} delay={0.1} />K+
-            </dd>
-          </div>
-          <div className="flex flex-col-reverse">
-            <dt className="mt-2 text-muted-foreground">AI partnerships</dt>
-            <dd className="font-display text-6xl text-brand font-semibold tracking-[-0.05em] md:text-7xl">Global</dd>
-          </div>
-        </dl>
-      </section>
+      <ScrollStats />
     </>
   );
 }
