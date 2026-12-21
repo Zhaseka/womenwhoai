@@ -10,7 +10,7 @@ import { join } from "@/lib/site";
 import { LinkedinLogo } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { Reveal, ease } from "@/components/ui/reveal";
-import { CHAPTERS } from "@/lib/chapters";
+import { CHAPTERS, COUNTRIES } from "@/lib/chapters";
 
 const JOURNEY = [
   "Discover AI for the first time",
@@ -226,59 +226,68 @@ function Values() {
   );
 }
 
+// Фото команды с womenwhoai.space/about лежат в public/team/<имя>.jpg
 const TEAM = [
-  ...CHAPTERS.map((c) => ({ name: c.leader, role: "Chapter Leader", country: c.name, code: c.code as string | null })),
+  ...CHAPTERS.map((c) => ({ name: c.leader, role: "Chapter Leader", country: c.name as string | null, code: c.code as string | null })),
   { name: "Amir", role: "Clubs Leader", country: null, code: null },
   { name: "Alikhan", role: "Media Leader", country: null, code: null },
 ];
 
+// Команда: основательница крупно с фото, ниже лидеры сеткой портретов. Портреты чёрно-белые,
+// под курсором становятся цветными и чуть приближаются.
 function Team() {
   const reduce = useReducedMotion();
   return (
     <div>
-      <h3 className="font-display text-3xl font-semibold tracking-[-0.04em] md:text-5xl">The people building it</h3>
-      <div className="mt-8 grid gap-3 lg:grid-cols-[1fr_2fr]">
-        <Reveal className="flex">
-          <div className="flex w-full flex-col justify-between gap-10 rounded-2xl bg-ink p-7 text-white md:p-8">
-            <span className="grid h-20 w-20 place-items-center rounded-full bg-brand text-2xl font-semibold text-white">ZM</span>
-            <div>
-              <p className="text-sm text-white/55">Founder</p>
-              <p className="mt-1 text-2xl font-semibold tracking-[-0.03em]">Zere Mushekbayeva</p>
-              <a
-                href="https://www.linkedin.com/in/zere-mushekbayeva-b08299275"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-white/10 px-4 text-sm font-medium transition-colors hover:bg-white/15"
-              >
-                <LinkedinLogo size={18} weight="fill" /> LinkedIn
-              </a>
+      <Reveal>
+        <h3 className="text-3xl font-semibold tracking-[-0.04em] md:text-5xl">The people building it</h3>
+      </Reveal>
+
+      <Reveal className="mt-10 grid items-end gap-8 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] md:gap-14">
+        <img src="/team/zere.jpg" alt="Zere Mushekbayeva, founder of Women Who AI" loading="lazy" className="aspect-[4/5] w-full rounded-2xl object-cover" />
+        <div className="pb-2">
+          <p className="text-[15px] text-brand">Founder</p>
+          <p className="mt-3 text-balance text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]">Zere Mushekbayeva</p>
+          <p className="mt-5 max-w-md text-lg leading-snug text-muted-foreground">
+            Founded Women Who AI, now represented in {COUNTRIES} countries.
+          </p>
+          <a
+            href="https://www.linkedin.com/in/zere-mushekbayeva-b08299275"
+            target="_blank"
+            rel="noreferrer"
+            className="mt-8 inline-flex items-center gap-2 text-[15px] underline-offset-4 hover:underline"
+          >
+            <LinkedinLogo size={18} weight="fill" /> LinkedIn
+          </a>
+        </div>
+      </Reveal>
+
+      <ul className="mt-16 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+        {TEAM.map((p, k) => (
+          <motion.li
+            key={p.name}
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ delay: (k % 4) * 0.06, duration: 0.6, ease }}
+            className="group"
+          >
+            <div className="overflow-hidden rounded-2xl bg-[#141416]">
+              <img
+                src={`/team/${p.name.toLowerCase()}.jpg`}
+                alt={`${p.name}, ${p.role}${p.country ? `, ${p.country}` : ""}`}
+                loading="lazy"
+                className="aspect-[4/5] w-full object-cover grayscale transition-[filter,transform] duration-500 ease-out group-hover:scale-[1.03] group-hover:grayscale-0 motion-reduce:transition-none"
+              />
             </div>
-          </div>
-        </Reveal>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-          {TEAM.map((p, k) => (
-            <motion.li
-              key={p.name}
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ delay: (k % 4) * 0.05, duration: 0.6, ease }}
-              className="flex items-center gap-3 rounded-2xl bg-muted p-3 pr-4"
-            >
-                <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-card text-sm font-semibold">
-                  {p.name[0]}
-                  {p.code && (
-                    <img src={`https://flagcdn.com/w40/${p.code}.png`} alt="" className="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full object-cover ring-2 ring-muted" loading="lazy" />
-                  )}
-                </span>
-                <span className="min-w-0 leading-tight">
-                  <span className="block truncate font-medium">{p.name}</span>
-                  <span className="block truncate text-xs text-muted-foreground">{p.country ?? p.role}</span>
-                </span>
-            </motion.li>
-          ))}
-        </ul>
-      </div>
+            <p className="mt-3 text-lg font-medium tracking-[-0.02em]">{p.name}</p>
+            <p className="mt-0.5 flex items-center gap-2 text-sm text-muted-foreground">
+              {p.code && <img src={`https://flagcdn.com/w40/${p.code}.png`} alt="" loading="lazy" className="size-4 rounded-full object-cover" />}
+              {p.country ? `${p.country} chapter` : p.role}
+            </p>
+          </motion.li>
+        ))}
+      </ul>
     </div>
   );
 }
