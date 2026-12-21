@@ -4,16 +4,14 @@
 import { PillLink } from "@/components/ui/pill-link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { List, Moon, Sun, X } from "@phosphor-icons/react";
+import { List, X } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
-import { toggleTheme, useTheme } from "@/lib/theme";
 
 type Item = { label: string; href: string };
 
 export function SiteHeader({ items, active, home, cta }: { items: Item[]; active: string; home: string; cta: Item }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const dark = useTheme() === "dark";
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -58,14 +56,6 @@ export function SiteHeader({ items, active, home, cta }: { items: Item[]; active
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-            className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
-          >
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
           <PillLink href={cta.href} small className="max-md:!hidden">
             {cta.label}
           </PillLink>

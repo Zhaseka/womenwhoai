@@ -6,7 +6,6 @@ import { Fragment, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { MotionValue } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { useTheme } from "@/lib/theme";
 
 const REST = 0.14;
 const SPAN = 0.8;
@@ -23,7 +22,7 @@ function Word({ children, progress, index, count, on, reduce }: { children: stri
   const peak = start + (end - start) * 0.6;
   const cool = Math.min(1, end + GLOW_TAIL);
   const opacity = useTransform(progress, (p) => (p <= start ? REST : p >= end ? 1 : REST + (1 - REST) * ((p - start) / (end - start))));
-  const ink = useTheme() === "dark" ? "#F4F4F2" : "#111113";
+  const ink = "#F4F4F2";
   const settled = on ? "#E21880" : ink;
   const color = useTransform(progress, [start, peak, cool], [ink, GLOW, settled]);
   const textShadow = useTransform(
