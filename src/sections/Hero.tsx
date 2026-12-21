@@ -46,7 +46,8 @@ export function Hero() {
             {...rise(0.04)}
             className="hero-glow mt-6 text-balance font-serif text-[clamp(4rem,14vw,12rem)] font-normal italic leading-[0.9] tracking-[-0.02em]"
           >
-            <span className="hero-shine pr-[0.08em]">Women who</span> <span className="hero-who pr-[0.06em]">AI</span>
+            <span className="hero-shine -mx-[0.15em] inline-block px-[0.15em] py-[0.06em]">Women who</span>{" "}
+            <span className="hero-who -mx-[0.15em] inline-block px-[0.15em] py-[0.06em]">AI</span>
           </motion.h1>
           <motion.p {...rise(0.1)} className="mx-auto mt-8 max-w-xl text-balance text-xl leading-snug text-muted-foreground md:text-2xl">
             Talent is universal. <span className="text-foreground">Opportunity is not.</span> Free AI education, mentors, founder
