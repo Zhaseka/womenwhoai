@@ -80,7 +80,7 @@ export function Chapters() {
   return (
     <section id="chapters" className="px-4 py-24 md:py-32">
       <Reveal>
-        <div ref={ref} className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-2xl bg-[#0C0C0E] px-6 ring-1 ring-border py-12 text-white md:px-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div ref={ref} className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-[28px] bg-[#0C0C0E] px-6 ring-1 ring-border py-12 text-white md:px-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="relative">
             <h2 className="font-display text-4xl font-semibold tracking-[-0.04em] md:text-6xl">One global movement</h2>
             <p className="mt-4 max-w-sm text-lg text-white/65">Local chapters around the world. Pick a country to meet its leader.</p>
@@ -142,17 +142,17 @@ export function Chapters() {
 
       <div className="mx-auto mt-4 grid max-w-6xl gap-4 md:grid-cols-[1.25fr_1fr]">
         <Reveal className="flex">
-          <div className="flex w-full flex-col rounded-2xl bg-muted p-8 md:p-10">
+          <div className="flex w-full flex-col rounded-[28px] bg-muted p-8 md:p-10">
             <Buildings size={28} className="text-brand" />
             <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">Your country isn't here?</h3>
             <p className="mt-3 max-w-md text-muted-foreground">Lead Women Who AI locally with our playbooks, curriculum and global speakers.</p>
-            <a href={join("chapter")} className="group mt-10 inline-flex h-12 w-fit items-center gap-2 rounded-full bg-pink px-6 font-medium text-white transition-transform active:scale-[0.98]">
+            <a href={join("chapter")} className="group mt-10 inline-flex h-12 w-fit items-center gap-2 rounded-full bg-pink px-6 font-medium text-white shadow-[0_8px_24px_rgb(226_24_128/.28)] transition-transform active:scale-[0.98]">
               Open a chapter <ArrowRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
             </a>
           </div>
         </Reveal>
         <Reveal className="flex" delay={0.08}>
-          <div className="panel-pastel flex w-full flex-col rounded-2xl p-8 md:p-10">
+          <div className="panel-pastel flex w-full flex-col rounded-[28px] p-8 md:p-10">
             <Student size={28} className="text-brand" />
             <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">Open a club at your school or university</h3>
             <p className="mt-3 text-foreground/70">Bring AI education to your campus. Run by students, for students.</p>
@@ -263,7 +263,7 @@ export function Involved() {
             })}
           </div>
 
-          <div id="involved-panel" role="tabpanel" aria-labelledby={`tab-${id}`} className="min-h-[420px] rounded-2xl bg-card p-6 md:p-10">
+          <div id="involved-panel" role="tabpanel" aria-labelledby={`tab-${id}`} className="min-h-[420px] rounded-[28px] bg-card p-6 md:p-10">
             <AnimatePresence mode="wait">
               <motion.div key={id} initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease }}>
                 <h3 className="text-3xl font-semibold tracking-[-0.035em] md:text-4xl">{tab.title}</h3>
@@ -304,7 +304,7 @@ export function Involved() {
                 )}
 
                 <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <a href={mailto(`Women Who AI: ${tab.label}`)} className="group inline-flex h-12 items-center gap-2 rounded-full bg-pink px-6 font-medium text-white transition-transform active:scale-[0.98]">
+                  <a href={mailto(`Women Who AI: ${tab.label}`)} className="group inline-flex h-12 items-center gap-2 rounded-full bg-pink px-6 font-medium text-white shadow-[0_8px_24px_rgb(226_24_128/.28)] transition-transform active:scale-[0.98]">
                     {tab.cta} <ArrowUpRight weight="bold" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                   <span className="text-sm text-muted-foreground">Opens an email to {EMAIL}</span>

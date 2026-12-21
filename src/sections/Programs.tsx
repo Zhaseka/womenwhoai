@@ -95,7 +95,7 @@ function Featured() {
   ];
   return (
     <Reveal>
-      <div className="panel-pastel grid gap-10 overflow-hidden rounded-2xl p-6 md:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+      <div className="panel-pastel grid gap-10 overflow-hidden rounded-[28px] p-6 md:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <div>
           <span className="inline-flex rounded-full bg-card/80 px-3 py-1 text-xs font-medium">Featured program</span>
           <h3 className="mt-5 font-display text-4xl font-semibold tracking-[-0.04em] md:text-5xl">Mentor Network</h3>
@@ -112,7 +112,7 @@ function Featured() {
             ))}
           </ul>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href={join("mentee")} className="group inline-flex h-12 items-center gap-2 rounded-full bg-pink px-6 font-medium text-white transition-transform active:scale-[0.98]">
+            <a href={join("mentee")} className="group inline-flex h-12 items-center gap-2 rounded-full bg-pink px-6 font-medium text-white shadow-[0_8px_24px_rgb(226_24_128/.28)] transition-transform active:scale-[0.98]">
               Find a mentor <ArrowRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
             </a>
             <a href={join("mentor")} className="inline-flex h-12 items-center rounded-full bg-card px-6 font-medium transition-transform active:scale-[0.98]">
@@ -142,13 +142,15 @@ function Tile({ className, icon: I, title, text, tag, tone = "muted", children, 
   const dark = tone === "dark";
   return (
     <Reveal delay={delay} className={cn("flex min-w-0", className)}>
-      <article className={cn("group flex w-full flex-col justify-between gap-8 overflow-hidden rounded-2xl p-7 md:p-8", TONE[tone])}>
+      <article className={cn("group flex w-full flex-col justify-between gap-8 overflow-hidden rounded-[28px] p-7 md:p-8", TONE[tone])}>
         <div>
-          {tag && <span className="mb-4 inline-block rounded-full bg-brand px-3 py-1 text-xs font-medium text-white">{tag}</span>}
-          <h3 className="text-2xl font-semibold tracking-[-0.03em]">
-            <I size={20} aria-hidden="true" className="mr-2 inline-block -translate-y-0.5 text-brand" />
-            {title}
-          </h3>
+          <div className="flex items-center justify-between">
+            <span className={cn("grid h-11 w-11 place-items-center rounded-xl transition-transform duration-300 group-hover:-rotate-6 motion-reduce:transition-none", dark ? "bg-white/10" : "bg-card")}>
+              <I size={22} className="text-brand" />
+            </span>
+            {tag && <span className="rounded-full bg-brand px-3 py-1 text-xs font-medium text-white">{tag}</span>}
+          </div>
+          <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">{title}</h3>
           <p className={cn("mt-2 max-w-sm", dark ? "text-white/65" : tone === "muted" ? "text-muted-foreground" : "text-foreground/70")}>{text}</p>
         </div>
         {children}

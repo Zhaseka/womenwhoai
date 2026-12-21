@@ -59,7 +59,7 @@ export function Events() {
 
         <div className="mt-10 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
           <Reveal className="flex">
-            <div className="flex w-full flex-col rounded-2xl bg-card p-5 md:p-7">
+            <div className="flex w-full flex-col rounded-[28px] bg-card p-5 md:p-7">
               <div className="flex flex-wrap items-center gap-2">
                 <div role="tablist" aria-label="When" className="flex rounded-full bg-muted p-1">
                   {(["Upcoming", "Past"] as const).map((w) => (
@@ -98,7 +98,7 @@ export function Events() {
 
           <div className="grid gap-4">
             <Reveal delay={0.06} className="flex">
-              <div className="panel-night relative w-full overflow-hidden rounded-2xl p-7 text-white md:p-8">
+              <div className="panel-night relative w-full overflow-hidden rounded-[28px] p-7 text-white md:p-8">
                 <div aria-hidden className="stars absolute inset-0 opacity-70" />
                 <div className="relative">
                   <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-medium">Annual flagship</span>
@@ -109,7 +109,7 @@ export function Events() {
               </div>
             </Reveal>
             <Reveal delay={0.12} className="flex">
-              <div className="w-full rounded-2xl bg-card p-7 md:p-8">
+              <div className="w-full rounded-[28px] bg-card p-7 md:p-8">
                 <p className="flex items-center gap-2 font-semibold">
                   <GlobeHemisphereEast size={20} className="text-brand" />
                   Regional forums
