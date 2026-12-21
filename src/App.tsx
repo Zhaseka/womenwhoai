@@ -1,7 +1,6 @@
 import { Component as FloatingNavbar } from "@/components/ui/floating-navbar";
 import { Hero } from "@/sections/Hero";
 import { Explore } from "@/sections/Explore";
-import { Founder } from "@/sections/Founder";
 import { Programs } from "@/sections/Programs";
 import { About } from "@/sections/About";
 import { Events } from "@/sections/Events";
@@ -22,7 +21,6 @@ const PAGES: Record<Page, () => React.ReactNode> = {
     <>
       <Hero />
       <Quote />
-      <Founder />
       <Explore />
     </>
   ),

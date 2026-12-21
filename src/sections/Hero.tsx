@@ -118,12 +118,12 @@ export function Hero() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pt-16 pb-4 md:pt-24 md:pb-8">
+      <section className="mx-auto max-w-6xl px-5 py-20 md:py-28">
         <dl className="grid grid-cols-1 border-t border-border sm:grid-cols-3">
           {[
             { label: "Country chapters", value: <NumberTicker value={CHAPTERS.length} /> },
             { label: "Followers", value: <><NumberTicker value={10} delay={0.1} />K+</> },
-            { label: "Programs", value: <NumberTicker value={7} delay={0.2} /> },
+            { label: "AI partnerships", value: "Global" },
           ].map((s, k) => (
             <div key={s.label} className={`flex flex-col-reverse py-8 sm:px-6 ${k ? "border-t border-border sm:border-l sm:border-t-0" : "sm:pl-0"}`}>
               <dt className="mt-2 text-muted-foreground">{s.label}</dt>

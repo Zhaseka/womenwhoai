@@ -25,13 +25,13 @@ function Word({ children, progress, index, count, on, reduce }: { children: stri
 export function ScrollWordReveal({ text, accent = [], caption, className }: { text: string; accent?: string[]; caption?: string; className?: string }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion() ?? false;
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.55"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const words = text.split(" ");
   const clean = (w: string) => w.replace(/[^\p{L}]/gu, "").toLowerCase();
 
   return (
-    <section ref={ref} className={cn("relative py-16 md:py-24", className)}>
-      <div className="flex px-5">
+    <section ref={ref} className={cn("relative", reduce ? "" : "h-[160vh]", className)}>
+      <div className={cn("flex items-center px-5", reduce ? "py-28" : "sticky top-0 h-[100dvh]")}>
         <div className="mx-auto flex w-full max-w-5xl gap-6 md:gap-10">
           <div aria-hidden className="relative w-px shrink-0 bg-foreground/10">
             <motion.span style={{ scaleY: reduce ? 1 : scrollYProgress }} className="absolute inset-0 origin-top bg-brand" />
