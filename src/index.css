@@ -218,5 +218,17 @@ body { transition: background-color .3s, color .3s; background: var(--color-back
 @keyframes who-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-who { animation: none; background-position: 50% 0; } }
 
-/* Мягкое розовое свечение под заголовком: широкое и слабое, без неонового контура. Только в тёмной теме */
-.dark .hero-glow { filter: drop-shadow(0 0 28px rgb(255 79 163 / 0.22)) drop-shadow(0 0 80px rgb(226 24 128 / 0.12)); }
+/* Розовое свечение заголовка: ореол у букв и мягкое облако за надписью. Без резкого неонового контура.
+   Только в тёмной теме, на белом фоне свечение выглядит грязно */
+.hero-glow { position: relative; isolation: isolate; }
+.dark .hero-glow { filter: drop-shadow(0 0 10px rgb(255 79 163 / 0.45)) drop-shadow(0 0 36px rgb(226 24 128 / 0.35)); }
+.dark .hero-glow::before {
+  content: "";
+  position: absolute;
+  inset: 10% 8%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(226 24 128 / 0.28), rgb(226 24 128 / 0.08) 60%, transparent);
+  filter: blur(40px);
+  pointer-events: none;
+}
