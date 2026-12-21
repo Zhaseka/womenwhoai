@@ -217,3 +217,6 @@ body { transition: background-color .3s, color .3s; background: var(--color-back
 }
 @keyframes who-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-who { animation: none; background-position: 50% 0; } }
+
+/* Мягкое розовое свечение под заголовком: широкое и слабое, без неонового контура. Только в тёмной теме */
+.dark .hero-glow { filter: drop-shadow(0 0 28px rgb(255 79 163 / 0.22)) drop-shadow(0 0 80px rgb(226 24 128 / 0.12)); }

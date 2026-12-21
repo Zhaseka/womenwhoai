@@ -44,7 +44,7 @@ export function Hero() {
           </motion.p>
           <motion.h1
             {...rise(0.04)}
-            className="mt-6 text-balance font-serif text-[clamp(4rem,14vw,12rem)] font-normal italic leading-[0.9] tracking-[-0.02em]"
+            className="hero-glow mt-6 text-balance font-serif text-[clamp(4rem,14vw,12rem)] font-normal italic leading-[0.9] tracking-[-0.02em]"
           >
             <span className="hero-shine pr-[0.08em]">Women who</span> <span className="hero-who pr-[0.06em]">AI</span>
           </motion.h1>
