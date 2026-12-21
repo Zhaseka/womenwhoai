@@ -62,28 +62,25 @@ export function Hero() {
 
   return (
     <>
-      <section className="bg-[radial-gradient(70%_45%_at_50%_0%,rgb(226_24_128/.14),transparent)] px-4 pt-28 md:pt-32">
-        {/* Название крупно: широкий Archivo Expanded. WWAI контуром, WOMEN WHO сплошным, AI малиновым */}
-        <motion.h1
-          {...rise(0)}
-          aria-label="WWAI Women Who AI"
-          className="relative isolate mx-auto flex max-w-6xl flex-col items-center text-center font-wide font-black uppercase leading-[0.86] [font-stretch:125%] [text-shadow:0_0_48px_rgb(226_24_128/.28)] dark:[text-shadow:0_0_56px_rgb(255_79_163/.45)]"
+      <section className="px-4 pt-28 md:pt-32">
+        {/* Название крупно: широкий Archivo Expanded, без свечения. Строки выезжают снизу из-под маски */}
+        <h1
+          aria-label="Women Who AI"
+          className="relative isolate mx-auto flex max-w-6xl flex-col items-center text-center font-wide font-black uppercase leading-[0.86] [font-stretch:125%]"
         >
-          {/* Розовое свечение за надписью */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[125%] w-[105%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(226_24_128/.32),rgb(226_24_128/.1)_55%,transparent)] blur-2xl dark:bg-[radial-gradient(closest-side,rgb(226_24_128/.6),rgb(140_20_90/.25)_55%,transparent)]"
-          />
-          <span aria-hidden="true" className="text-[clamp(3.2rem,13vw,9.5rem)] tracking-[0.02em] text-transparent [-webkit-text-stroke:1.5px_var(--color-brand)] md:[-webkit-text-stroke:2px_var(--color-brand)]">
-            WWAI
-          </span>
-          <span aria-hidden="true" className="mt-[0.18em] text-[clamp(3.4rem,15.5vw,12rem)] tracking-[-0.045em]">
-            Women
-          </span>
-          <span aria-hidden="true" className="text-[clamp(3.4rem,15.5vw,12rem)] tracking-[-0.045em]">
-            Who <span className="text-brand">AI</span>
-          </span>
-        </motion.h1>
+          {[<>Women</>, <>Who <span className="text-brand">AI</span></>].map((line, k) => (
+            <span key={k} aria-hidden="true" className="block overflow-hidden pb-[0.06em] text-[clamp(3rem,12vw,9rem)] tracking-[-0.045em]">
+              <motion.span
+                className="block"
+                initial={reduce ? false : { y: "105%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 1, delay: 0.1 + k * 0.12, ease }}
+              >
+                {line}
+              </motion.span>
+            </span>
+          ))}
+        </h1>
         <div className="mx-auto mt-12 max-w-3xl text-center">
           <motion.h2 {...rise(0.04)} className="font-display text-[1.6rem] font-semibold leading-[1.1] tracking-[-0.035em] sm:text-4xl">
             Talent is universal.

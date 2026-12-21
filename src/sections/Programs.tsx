@@ -2,6 +2,7 @@
 // Сверху главная программа (Mentor Network) в пастельной панели с живой схемой подбора наставника,
 // ниже бенто из шести программ разного размера и фона, в каждой своя маленькая живая схема.
 // Все тексты взяты с их сайта, ничего не придумано.
+import { SplitHeading } from "@/components/ui/split-heading";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -273,7 +274,7 @@ export function Programs() {
     <section id="programs" className="px-4 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <h2 className="font-display text-4xl font-semibold tracking-[-0.04em] md:text-6xl">What we do</h2>
+          <SplitHeading text="What we do" className="text-4xl tracking-[-0.04em] md:text-6xl" />
           <p className="mt-4 max-w-lg text-lg text-muted-foreground">Seven programs for every stage, from a first AI lesson to your own AI company.</p>
         </Reveal>
 

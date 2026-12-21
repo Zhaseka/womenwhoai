@@ -1,6 +1,7 @@
 // «Events» со страницы womenwhoai.space/events: вкладки Upcoming и Past, фильтры по стране и типу,
 // пустое состояние их же фразой, ежегодный Global Summit и региональные форумы.
 // Событий у них сейчас нет, поэтому список честно пустой, фильтры при этом работают и меняют подпись.
+import { SplitHeading } from "@/components/ui/split-heading";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CalendarBlank, CaretDown, GlobeHemisphereEast, InstagramLogo, LinkedinLogo, Microphone, TelegramLogo } from "@phosphor-icons/react";
@@ -54,7 +55,7 @@ export function Events() {
     <section id="events" className="bg-muted px-4 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <h2 className="font-display text-4xl font-semibold tracking-[-0.04em] md:text-6xl">Events</h2>
+          <SplitHeading text="Events" className="text-4xl tracking-[-0.04em] md:text-6xl" />
         </Reveal>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-[1.4fr_1fr]">

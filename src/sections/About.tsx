@@ -1,6 +1,7 @@
 // «About» со страницы womenwhoai.space/about, собранный в один блок главной:
 // путь девушки в экосистеме (их же фраза, разложенная на шаги), кого они поддерживают, проблема, видение и миссия,
 // семь ценностей (переключаются сами, пока блок на экране) и команда. Все тексты и имена с их сайта.
+import { SplitHeading } from "@/components/ui/split-heading";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { Eye, LinkedinLogo, Target, WarningCircle } from "@phosphor-icons/react";
@@ -187,7 +188,7 @@ export function About() {
     <section id="about" className="px-4 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <h2 className="font-display text-4xl font-semibold tracking-[-0.04em] md:text-6xl">Who we are</h2>
+          <SplitHeading text="Who we are" className="text-4xl tracking-[-0.04em] md:text-6xl" />
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             A global nonprofit creating an ecosystem where a girl can go all the way from her first contact with AI to leading in it.
           </p>

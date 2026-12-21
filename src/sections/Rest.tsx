@@ -2,6 +2,7 @@
 // Отделения: тёмная панель, линейный глобус (Wireframe Dotted Globe из 21st), список стран с лидерами слева;
 // клик по стране поворачивает Землю к ней, пока никто не кликал, Земля сама облетает страны по очереди.
 // Get involved: шесть вкладок как на womenwhoai.space/get-involved; ссылки вида #join-club открывают нужную вкладку.
+import { SplitHeading } from "@/components/ui/split-heading";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import {
@@ -82,7 +83,7 @@ export function Chapters() {
       <Reveal>
         <div ref={ref} className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-2xl bg-[#0C0C0E] px-6 ring-1 ring-border py-12 text-white md:px-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="relative">
-            <h2 className="font-display text-4xl font-semibold tracking-[-0.04em] md:text-6xl">One global movement</h2>
+            <SplitHeading text="One global movement" className="text-4xl tracking-[-0.04em] md:text-6xl" />
             <p className="mt-4 max-w-sm text-lg text-white/65">Local chapters around the world. Pick a country to meet its leader.</p>
 
             <ul className="mt-10 grid max-w-md grid-cols-2 gap-1">
@@ -236,9 +237,7 @@ export function Involved() {
     <section id="involved" className="bg-muted px-4 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <h2 className="max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.045em] md:text-6xl">
-            Every woman who succeeds should <span className="text-brand">open the door</span> for someone else.
-          </h2>
+          <SplitHeading text="Every woman who succeeds should open the door for someone else." accent={["open","the","door"]} className="max-w-3xl text-4xl leading-[1.05] tracking-[-0.045em] md:text-6xl" />
         </Reveal>
 
         <div className="mt-12 grid gap-4 lg:grid-cols-[280px_1fr]">
