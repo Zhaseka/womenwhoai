@@ -1,5 +1,5 @@
 // Первый экран как у bluehour.vip: название по центру, одна фраза, переливающаяся кнопка.
-// В названии «who» набрано курсивом с засечками и залито розовым, чтобы заголовок не выглядел шаблонным гротеском.
+// Название целиком курсивом с засечками (Instrument Serif): «Women who» светлым, «AI» малиновым, по обоим медленно проходит блик.
 // Сразу под ним отделения: большой глобус, который при прокрутке уменьшается и показывает все страны с флагами.
 import { motion, useReducedMotion } from "framer-motion";
 import { PillLink } from "@/components/ui/pill-link";
@@ -44,10 +44,9 @@ export function Hero() {
           </motion.p>
           <motion.h1
             {...rise(0.04)}
-            className="mt-6 text-balance text-[clamp(3.4rem,12vw,10rem)] font-semibold leading-[0.88] tracking-[-0.055em]"
+            className="mt-6 text-balance font-serif text-[clamp(4rem,14vw,12rem)] font-normal italic leading-[0.9] tracking-[-0.02em]"
           >
-            Women{" "}
-            <span className="hero-who font-serif font-normal italic tracking-[-0.03em]">who</span> AI
+            <span className="hero-shine pr-[0.08em]">Women who</span> <span className="hero-who pr-[0.06em]">AI</span>
           </motion.h1>
           <motion.p {...rise(0.1)} className="mx-auto mt-8 max-w-xl text-balance text-xl leading-snug text-muted-foreground md:text-2xl">
             Talent is universal. <span className="text-foreground">Opportunity is not.</span> Free AI education, mentors, founder
