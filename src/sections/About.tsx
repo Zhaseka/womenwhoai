@@ -80,18 +80,18 @@ function Journey() {
 // Цифры только из официальных отчётов, со ссылкой на источник
 const FACTS = [
   {
-    value: "<2%",
-    text: "of US venture capital went to startups founded only by women in 2024.",
-    source: "PitchBook-NVCA Venture Monitor, Q4 2024",
-    href: "https://files.pitchbook.com/website/files/pdf/Q4_2024_PitchBook-NVCA_Venture_Monitor.pdf",
+    value: "1%",
+    text: "of US venture capital went to startups founded only by women in 2024, down from 2% in 2023.",
+    source: "PitchBook, 2025",
+    href: "https://pitchbook.com/blog/female-founders-and-investors-to-know",
   },
   {
     value: "22%",
     text: "of AI professionals worldwide are women.",
-    source: "World Economic Forum, Global Gender Gap Report",
-    href: "https://www.weforum.org/publications/global-gender-gap-report-2018/in-full/assessing-gender-gaps-in-artificial-intelligence/",
+    source: "World Economic Forum",
+    href: "https://www.weforum.org/stories/equity-diversity-and-inclusion/artificial-intelligence-ai-gender-gap-workplace/",
   },
-];
+]
 
 const BARRIERS = ["No exposure", "Few role models", "No mentors", "No networks", "No capital"];
 

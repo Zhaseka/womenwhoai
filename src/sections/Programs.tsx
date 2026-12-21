@@ -93,7 +93,7 @@ function Photo({ p }: { p: Program }) {
   const reduce = useReducedMotion();
   return (
     <figure>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#141416] lg:aspect-auto lg:h-[min(78vh,720px)]">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#141416] sm:aspect-[4/3] lg:aspect-auto lg:h-[min(78vh,720px)]">
         <AnimatePresence initial={false}>
           <motion.img
             key={p.photo}
