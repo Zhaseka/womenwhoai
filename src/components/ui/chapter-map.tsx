@@ -229,7 +229,7 @@ export function ChapterCtas() {
       ].map((b, k) => (
         <div
           key={b.cta}
-          className={cn("flex flex-col gap-6 py-10 sm:flex-row sm:items-end sm:justify-between md:py-12", k === 0 ? "md:pr-10" : "border-t border-border md:border-l md:border-t-0 md:pl-10")}
+          className={cn("flex flex-col items-start gap-6 py-10 sm:flex-row sm:items-end sm:justify-between md:py-12", k === 0 ? "md:pr-10" : "border-t border-border md:border-l md:border-t-0 md:pl-10")}
         >
           <div>
             <h3 className="text-2xl font-semibold tracking-[-0.03em]">{b.title}</h3>
