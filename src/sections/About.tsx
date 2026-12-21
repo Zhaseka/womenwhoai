@@ -102,7 +102,7 @@ function Values() {
           ))}
         </ul>
       </div>
-      <div className="panel-pastel relative grid min-h-[300px] place-items-center overflow-hidden rounded-[28px] p-8 md:p-14">
+      <div className="panel-pastel relative grid min-h-[300px] place-items-center overflow-hidden rounded-2xl p-8 md:p-14">
         <AnimatePresence mode="wait">
           <motion.p
             key={i}
@@ -138,7 +138,7 @@ function Team() {
       <h3 className="font-display text-3xl font-semibold tracking-[-0.04em] md:text-5xl">The people building it</h3>
       <div className="mt-8 grid gap-3 lg:grid-cols-[1fr_2fr]">
         <Reveal className="flex">
-          <div className="flex w-full flex-col justify-between gap-10 rounded-[28px] bg-ink p-7 text-white md:p-8">
+          <div className="flex w-full flex-col justify-between gap-10 rounded-2xl bg-ink p-7 text-white md:p-8">
             <span className="grid h-20 w-20 place-items-center rounded-full bg-brand text-2xl font-semibold text-white">ZM</span>
             <div>
               <p className="text-sm text-white/55">Founder</p>
@@ -201,7 +201,7 @@ export function About() {
             { icon: Target, title: "Mission", text: "To make AI opportunity accessible to women and girls globally through free education, mentorship, entrepreneurship support, funding, community, and leadership opportunities." },
           ].map((c, k) => (
             <Reveal key={c.title} delay={k * 0.06} className="flex">
-              <div className={cn("w-full rounded-[28px] p-7 md:p-8", k === 0 ? "panel-pink" : "bg-muted")}>
+              <div className={cn("w-full rounded-2xl p-7 md:p-8", k === 0 ? "panel-pink" : "bg-muted")}>
                 <c.icon size={26} className="text-brand" />
                 <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em]">{c.title}</h3>
                 <p className={cn("mt-3 leading-relaxed", k === 0 ? "text-foreground/75" : "text-muted-foreground")}>{c.text}</p>

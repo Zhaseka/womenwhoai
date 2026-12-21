@@ -95,7 +95,7 @@ function Featured() {
   ];
   return (
     <Reveal>
-      <div className="panel-pastel grid gap-10 overflow-hidden rounded-[28px] p-6 md:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+      <div className="panel-pastel grid gap-10 overflow-hidden rounded-2xl p-6 md:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <div>
           <span className="inline-flex rounded-full bg-card/80 px-3 py-1 text-xs font-medium">Featured program</span>
           <h3 className="mt-5 font-display text-4xl font-semibold tracking-[-0.04em] md:text-5xl">Mentor Network</h3>
@@ -142,12 +142,10 @@ function Tile({ className, icon: I, title, text, tag, tone = "muted", children, 
   const dark = tone === "dark";
   return (
     <Reveal delay={delay} className={cn("flex min-w-0", className)}>
-      <article className={cn("group flex w-full flex-col justify-between gap-8 overflow-hidden rounded-[28px] p-7 md:p-8", TONE[tone])}>
+      <article className={cn("group flex w-full flex-col justify-between gap-8 overflow-hidden rounded-2xl p-7 md:p-8", TONE[tone])}>
         <div>
           <div className="flex items-center justify-between">
-            <span className={cn("grid h-11 w-11 place-items-center rounded-xl transition-transform duration-300 group-hover:-rotate-6 motion-reduce:transition-none", dark ? "bg-white/10" : "bg-card")}>
-              <I size={22} className="text-brand" />
-            </span>
+            <I size={26} className="text-brand" />
             {tag && <span className="rounded-full bg-brand px-3 py-1 text-xs font-medium text-white">{tag}</span>}
           </div>
           <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">{title}</h3>

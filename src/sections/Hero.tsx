@@ -112,7 +112,7 @@ export function Hero() {
           initial={reduce ? false : { opacity: 0, y: 40, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, delay: 0.25, ease }}
-          className="panel-plum relative mx-auto mt-14 h-[460px] max-w-6xl overflow-hidden rounded-[28px] sm:h-[540px] lg:h-[600px]"
+          className="panel-plum relative mx-auto mt-14 h-[460px] max-w-6xl overflow-hidden rounded-2xl sm:h-[540px] lg:h-[600px]"
         >
           <motion.div style={{ y: earthY }} className="absolute left-1/2 -translate-x-1/2" initial={false}>
             <div style={{ marginTop: width < 640 ? 150 : 120 }}>
