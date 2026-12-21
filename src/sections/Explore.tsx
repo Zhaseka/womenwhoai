@@ -90,7 +90,7 @@ export function Explore() {
                   animate={{ opacity: 1, scale: 1, rotate: -2 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-                  className="absolute -left-28 -top-36 h-48 w-56 max-w-none rounded-lg object-cover grayscale shadow-[0_20px_60px_rgb(0_0_0/.5)]"
+                  className="absolute -left-20 -top-24 h-28 w-40 max-w-none rounded-lg object-cover grayscale shadow-[0_20px_60px_rgb(0_0_0/.5)]"
                 />
               )}
             </AnimatePresence>

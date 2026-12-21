@@ -1,7 +1,7 @@
 // Отделения на глобусе. Два вида:
 // ChapterScroll — главная на компьютере: сначала большой глобус, поднимающийся снизу экрана, как раньше в панели
-//   «Where WWAI has local chapters». При прокрутке он уменьшается и уезжает вправо, страны загораются по одной
-//   (Земля поворачивается к каждой новой), слева проявляется список с флагами. Потом Земля сама облетает страны.
+//   «Where WWAI has local chapters». При прокрутке он уменьшается и уезжает вправо, слева проявляется список с флагами,
+//   а страны на глобусе загораются по одной сами, без прокрутки. Потом Земля сама облетает страны.
 // ChapterMap — то же без прокрутки, для телефона.
 // Клик по стране в списке или по точке на глобусе поворачивает Землю к ней и показывает карточку с лидером.
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -150,39 +150,41 @@ export function ChapterScroll() {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const size = Math.min(1040, Math.round(w * 0.72));
 
-  // Большой глобус снизу экрана → маленький справа
-  const scale = useTransform(p, [0, 0.4], [1, 0.54]);
-  const x = useTransform(p, [0, 0.4], ["0vw", "21vw"]);
-  const y = useTransform(p, [0, 0.4], ["46vh", "0vh"]);
-  const introOpacity = useTransform(p, [0, 0.18], [1, 0]);
-  const listOpacity = useTransform(p, [0.3, 0.5], [0, 1]);
-  const listX = useTransform(p, [0.3, 0.5], [-40, 0]);
+  // Большой глобус снизу экрана → маленький справа. Прокрутка двигает только глобус и список,
+  // страны дальше загораются сами, чтобы не пролистывать их все
+  const scale = useTransform(p, [0, 0.6], [1, 0.54]);
+  const x = useTransform(p, [0, 0.6], ["0vw", "21vw"]);
+  const y = useTransform(p, [0, 0.6], ["46vh", "0vh"]);
+  const introOpacity = useTransform(p, [0, 0.25], [1, 0]);
+  const listOpacity = useTransform(p, [0.4, 0.7], [0, 1]);
+  const listX = useTransform(p, [0.4, 0.7], [-40, 0]);
 
   // Сколько стран уже загорелось
   const [n, setN] = useState(reduce ? ALL_CHAPTERS.length : 0);
   const [picked, setPicked] = useState<number | null>(null);
   const [tourAt, setTourAt] = useState<number | null>(null);
   const [listOn, setListOn] = useState(false);
-  useMotionValueEvent(p, "change", (v) => {
-    if (reduce) return;
-    const k = Math.max(0, Math.min(ALL_CHAPTERS.length, Math.round(((v - 0.2) / 0.45) * ALL_CHAPTERS.length)));
-    setN(k);
-    setListOn(v > 0.32);
-  });
+  useMotionValueEvent(p, "change", (v) => setListOn(v > 0.45));
+  // Как только глобус ушёл вправо, страны загораются по одной сами, потом начинается облёт
+  useEffect(() => {
+    if (!listOn || reduce) return;
+    const t = setInterval(() => setN((k) => (k >= ALL_CHAPTERS.length ? k : k + 1)), 70);
+    return () => clearInterval(t);
+  }, [listOn, reduce]);
   const done = n >= ALL_CHAPTERS.length;
   useTour(done && picked === null && !reduce, setTourAt);
 
-  // Пока страны загораются, Земля смотрит на последнюю; потом облёт или выбранная страна
   const shown = useMemo(() => REVEAL.slice(0, n), [n]);
   const markers = useMemo(() => shown.map((i) => MARKERS[i]), [shown]);
   const highlight = useMemo(() => shown.map((i) => ALL_CHAPTERS[i].iso), [shown]);
-  const current = picked ?? (done ? tourAt : n > 0 ? REVEAL[n - 1] : null);
+  // Пока страны загораются, Земля крутится сама; после этого облёт с первой страны или выбранная страна
+  const current = picked ?? (done ? (tourAt ?? REVEAL[ALL_CHAPTERS.length - 1]) : null);
   const active = current === null ? null : shown.indexOf(current);
   const pick = (i: number) => setPicked(i);
   const pickMarker = (m: number) => setPicked(shown[m]);
 
   return (
-    <section ref={ref} id="chapters" aria-label="Women Who AI chapters" className="relative h-[340vh]">
+    <section ref={ref} id="chapters" aria-label="Women Who AI chapters" className="relative h-[220vh]">
       <div className="sticky top-0 h-screen overflow-hidden text-white">
         <motion.p
           style={{ opacity: introOpacity }}
