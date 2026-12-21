@@ -2,6 +2,9 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { SiteHeader } from "@/components/ui/site-header";
 import { Hero } from "@/sections/Hero";
 import { Explore } from "@/sections/Explore";
+import { Timeline } from "@/sections/Timeline";
+import { Pioneers } from "@/sections/Pioneers";
+import { CursorField } from "@/components/ui/cursor-field";
 import { Programs } from "@/sections/Programs";
 import { About } from "@/sections/About";
 import { Events } from "@/sections/Events";
@@ -22,6 +25,8 @@ const PAGES: Record<Page, () => React.ReactNode> = {
     <>
       <Hero />
       <Quote />
+      <Timeline />
+      <Pioneers />
       <Explore />
     </>
   ),
@@ -42,6 +47,7 @@ export default function App() {
   const { page } = useRoute();
   return (
     <>
+      <CursorField />
       <ScrollBar />
       <SiteHeader
         items={NAV}

@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 import { EMAIL, SOCIALS, join, mailto } from "@/lib/site";
 import { Reveal, ease } from "@/components/ui/reveal";
 import { ScrollWordReveal } from "@/components/ui/scroll-word-reveal";
-import { Wordmark } from "@/components/ui/footer-wordmark";
+import { DotWordmark } from "@/components/ui/dot-wordmark";
 import { WireGlobe } from "@/components/ui/wire-globe";
 import { CHAPTERS, HIGHLIGHT, MARKERS, PLUM } from "@/sections/Hero";
 
@@ -405,7 +405,7 @@ export function Footer() {
         </div>
       </div>
       <div className="px-2 pb-10 sm:px-4 md:pb-6">
-        <Wordmark text="Women Who AI" />
+        <DotWordmark text="Women Who AI" />
       </div>
     </footer>
   );

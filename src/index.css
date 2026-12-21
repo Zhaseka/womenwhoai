@@ -73,3 +73,8 @@ body { transition: background-color .3s, color .3s; background: var(--color-back
 /* Ночное небо и звёзды убраны: плоская тёмная панель */
 .panel-night { background: #131316; border: 1px solid rgb(255 255 255 / .08); }
 .stars { display: none; }
+
+/* Кольцо карусели женщин-пионерок: радиус и вращение */
+:root { --ring-r: 820px; }
+@media (max-width: 640px) { :root { --ring-r: 380px; } }
+@keyframes ring { from { transform: translateZ(calc(var(--ring-r) * -1)) rotateY(0deg); } to { transform: translateZ(calc(var(--ring-r) * -1)) rotateY(-360deg); } }
