@@ -148,13 +148,17 @@ export function ChapterScroll() {
   const reduce = useReducedMotion();
   const w = useWidth();
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const size = Math.min(1040, Math.round(w * 0.72));
+  // На телефоне глобус не уходит вбок, а просто отдаляется и остаётся по центру; список стран идёт под ним
+  const compact = w < 768;
+  const size = compact ? Math.min(760, Math.round(w * 1.8)) : Math.min(1040, Math.round(w * 0.72));
+  const end = compact ? (w - 32) / size : 0.54;
+  const endY = compact ? -4 : 0;
 
-  // Большой глобус снизу экрана → маленький справа. Прокрутка двигает только глобус и список,
-  // страны дальше загораются сами, чтобы не пролистывать их все
-  const scale = useTransform(p, [0, 0.6], [1, 0.54]);
-  const x = useTransform(p, [0, 0.6], ["0vw", "21vw"]);
-  const y = useTransform(p, [0, 0.6], ["46vh", "0vh"]);
+  // Большой глобус снизу экрана → маленький (справа на компьютере, по центру на телефоне). Прокрутка двигает
+  // только глобус и список, страны дальше загораются сами, чтобы не пролистывать их все
+  const scale = useTransform(p, [0, 0.6], [1, end]);
+  const x = useTransform(p, [0, 0.6], ["0vw", compact ? "0vw" : "21vw"]);
+  const y = useTransform(p, [0, 0.6], [compact ? "40vh" : "46vh", `${endY}vh`]);
   const introOpacity = useTransform(p, [0, 0.25], [1, 0]);
   const listOpacity = useTransform(p, [0.4, 0.7], [0, 1]);
   const listX = useTransform(p, [0.4, 0.7], [-40, 0]);
@@ -184,11 +188,12 @@ export function ChapterScroll() {
   const pickMarker = (m: number) => setPicked(shown[m]);
 
   return (
-    <section ref={ref} id="chapters" aria-label="Women Who AI chapters" className="relative h-[220vh]">
+    <>
+    <section ref={ref} id="chapters" aria-label="Women Who AI chapters" className={compact ? "relative h-[190vh]" : "relative h-[220vh]"}>
       <div className="sticky top-0 h-screen overflow-hidden text-white">
         <motion.p
           style={{ opacity: introOpacity }}
-          className="absolute left-[max(2rem,calc(50%-36rem))] top-24 text-2xl font-semibold tracking-[-0.02em] md:text-3xl"
+          className="absolute left-5 top-20 text-2xl font-semibold tracking-[-0.02em] md:left-[max(2rem,calc(50%-36rem))] md:top-24 md:text-3xl"
         >
           Where WWAI has <span className="text-brand">local chapters:</span>
         </motion.p>
@@ -200,22 +205,36 @@ export function ChapterScroll() {
           <WireGlobe size={size} theme={GLOBE} markers={markers} highlight={highlight} active={active === -1 ? null : active} onPick={pickMarker} start={[20, 48]} tilt={40} drag={false} />
         </motion.div>
 
-        <motion.div
-          style={{ opacity: listOpacity, x: listX }}
-          className={cn("absolute left-[max(2rem,calc(50%-36rem))] top-1/2 w-[min(36rem,46vw)] -translate-y-1/2", !listOn && "pointer-events-none")}
-        >
-          <Heading />
-          <div className="mt-8">
-            <CountryList active={current} onPick={pick} />
-          </div>
-        </motion.div>
+        {!compact && (
+          <motion.div
+            style={{ opacity: listOpacity, x: listX }}
+            className={cn("absolute left-[max(2rem,calc(50%-36rem))] top-1/2 w-[min(36rem,46vw)] -translate-y-1/2", !listOn && "pointer-events-none")}
+          >
+            <Heading />
+            <div className="mt-8">
+              <CountryList active={current} onPick={pick} />
+            </div>
+          </motion.div>
+        )}
 
-        {/* Карточка лидера под маленьким глобусом: центр глобуса на 50% + 21vw, радиус size * 0.54 / 2 */}
-        <motion.div style={{ opacity: listOpacity, left: "calc(50% + 21vw)", top: `calc(50% + ${Math.round(size * 0.27)}px)` }} className="absolute">
+        {/* Карточка лидера под маленьким глобусом: центр глобуса на 50% + 21vw (на телефоне по центру), радиус size * end / 2 */}
+        <motion.div
+          style={{ opacity: listOpacity, left: compact ? "50%" : "calc(50% + 21vw)", top: `calc(50% + ${endY}vh + ${Math.round((size * end) / 2)}px)` }}
+          className="absolute"
+        >
           <LeaderCard c={listOn && current !== null ? ALL_CHAPTERS[current] : null} className="-top-4" />
         </motion.div>
       </div>
     </section>
+    {compact && (
+      <div className="px-5 pt-16 text-white">
+        <Heading />
+        <div className="mt-8">
+          <CountryList active={current} onPick={pick} />
+        </div>
+      </div>
+    )}
+    </>
   );
 }
 

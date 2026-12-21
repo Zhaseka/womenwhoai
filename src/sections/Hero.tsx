@@ -3,29 +3,14 @@
 // Сразу под ним отделения: большой глобус, который при прокрутке уменьшается и показывает все страны с флагами.
 import { motion, useReducedMotion } from "framer-motion";
 import { PillLink } from "@/components/ui/pill-link";
-import { ChapterCtas, ChapterMap, ChapterScroll } from "@/components/ui/chapter-map";
-import { useEffect, useState } from "react";
+import { ChapterCtas, ChapterScroll } from "@/components/ui/chapter-map";
 import { ScrollStats } from "@/components/ui/scroll-stats";
 import { COUNTRIES } from "@/lib/chapters";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-// Глобус с прокруткой от планшета и шире: на телефоне список стран не помещается рядом с глобусом
-function useWide() {
-  const q = "(min-width: 768px)";
-  const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
-  useEffect(() => {
-    const m = window.matchMedia(q);
-    const on = () => setWide(m.matches);
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
-  }, []);
-  return wide;
-}
-
 export function Hero() {
   const reduce = useReducedMotion();
-  const wide = useWide();
   const rise = (d: number) =>
     reduce
       ? {}
@@ -66,14 +51,8 @@ export function Hero() {
 
       </section>
 
-      {/* Отделения: на компьютере глобус с прокруткой, на телефоне обычный блок */}
-      {wide ? (
-        <ChapterScroll />
-      ) : (
-        <section id="chapters" className="scroll-mt-16 px-4 pt-24">
-          <ChapterMap />
-        </section>
-      )}
+      {/* Отделения: большой глобус, который при прокрутке отдаляется (на компьютере ещё и уходит вправо) */}
+      <ChapterScroll />
       <section className="px-4 pb-8">
         <ChapterCtas />
       </section>
