@@ -3,10 +3,10 @@
 // клик по стране поворачивает Землю к ней, пока никто не кликал, Земля сама облетает страны по очереди.
 // Get involved: шесть вкладок как на womenwhoai.space/get-involved; ссылки вида #join-club открывают нужную вкладку.
 import { PillLink } from "@/components/ui/pill-link";
-import { SplitHeading } from "@/components/ui/split-heading";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
+  ArrowRight,
   ArrowUp,
   ArrowUpRight,
   Buildings,
@@ -86,11 +86,22 @@ const TABS: Tab[] = [
   { id: "contact", label: "Contact", icon: EnvelopeSimple, title: "Get in touch", text: "Reach out to the Women Who AI team.", cta: "Write to us" },
 ];
 
+// Get involved: слева шесть способов крупным текстом (выбранный белый, остальные приглушены),
+// справа подробности выбранного: что это, что получаешь, шаги на тонкой линии и переливающаяся кнопка.
+// На телефоне подробности стоят под списком. Ссылки #/join/<вкладка> со всего сайта открывают нужный способ.
+const TAB_HINT: Record<TabId, string> = {
+  chapter: "Lead locally",
+  club: "Students",
+  mentor: "Give an hour",
+  mentee: "Get guidance",
+  partner: "Organisations",
+  contact: "Anything else",
+};
+
 export function Involved() {
   const reduce = useReducedMotion();
   const [id, setId] = useState<TabId>("chapter");
 
-  // Ссылки #/join/<вкладка> со всего сайта открывают нужную вкладку
   useEffect(() => {
     const open = () => {
       const m = window.location.hash.match(/^#\/join\/(\w+)$/);
@@ -105,14 +116,17 @@ export function Involved() {
   const tab = TABS.find((t) => t.id === id)!;
 
   return (
-    <section id="involved" className="bg-muted px-4 py-24 md:py-32">
+    <section id="involved" className="px-5 pb-24 pt-20 md:pb-32 md:pt-28">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <SplitHeading text="Every woman who succeeds should open the door for someone else." accent={["open","the","door"]} className="max-w-3xl text-4xl leading-[1.05] tracking-[-0.045em] md:text-6xl" />
+          <h1 className="max-w-4xl text-balance text-[clamp(2.75rem,7vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
+            Open the door <span className="text-muted-foreground">for someone else.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-balance text-xl leading-snug text-muted-foreground">Six ways to get involved. Pick one, and we will take it from there.</p>
         </Reveal>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-[280px_1fr]">
-          <div role="tablist" aria-label="Ways to get involved" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
+        <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div role="tablist" aria-label="Ways to get involved" className="border-t border-border">
             {TABS.map((t) => {
               const on = t.id === id;
               return (
@@ -123,57 +137,69 @@ export function Involved() {
                   aria-selected={on}
                   aria-controls="involved-panel"
                   onClick={() => setId(t.id)}
-                  className={cn("relative flex shrink-0 items-center gap-3 rounded-full px-4 py-3 text-left text-sm font-medium transition-colors lg:rounded-2xl lg:text-base", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+                  className="group flex w-full items-center gap-4 border-b border-border py-5 text-left outline-none focus-visible:bg-accent"
                 >
-                  {on && <motion.span layoutId="involved-tab" className="absolute inset-0 rounded-full bg-card shadow-[0_1px_3px_rgb(17_17_19/.08)] lg:rounded-2xl" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-                  <t.icon size={20} className={cn("relative", on && "text-brand")} />
-                  <span className="relative whitespace-nowrap">{t.label}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className={cn("block text-sm transition-colors duration-300", on ? "text-brand" : "text-muted-foreground")}>{TAB_HINT[t.id]}</span>
+                    <span className={cn("mt-1 block text-2xl font-semibold tracking-[-0.035em] transition-colors duration-300 md:text-[1.9rem]", on ? "text-foreground" : "text-foreground/45 group-hover:text-foreground/80")}>
+                      {t.label}
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "grid size-9 shrink-0 place-items-center rounded-full border transition-[background-color,border-color,color,transform] duration-300",
+                      on ? "border-brand bg-brand text-white" : "border-border text-muted-foreground group-hover:translate-x-1 group-hover:text-foreground",
+                    )}
+                  >
+                    <ArrowRight size={16} weight="bold" />
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          <div id="involved-panel" role="tabpanel" aria-labelledby={`tab-${id}`} className="min-h-[420px] rounded-2xl bg-card p-6 md:p-10">
+          <div id="involved-panel" role="tabpanel" aria-labelledby={`tab-${id}`} className="lg:sticky lg:top-24 lg:self-start">
             <AnimatePresence mode="wait">
-              <motion.div key={id} initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease }}>
-                <h3 className="text-3xl font-semibold tracking-[-0.035em] md:text-4xl">{tab.title}</h3>
-                {tab.text && <p className="mt-3 max-w-xl text-lg text-muted-foreground">{tab.text}</p>}
+              <motion.div key={id} initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease }}>
+                <h2 className="text-balance text-4xl font-semibold leading-[1] tracking-[-0.045em] md:text-5xl">{tab.title}</h2>
+                {tab.text && <p className="mt-5 max-w-lg text-lg leading-snug text-muted-foreground">{tab.text}</p>}
 
-                {tab.lists && (
-                  <div className={cn("mt-8 grid gap-8", tab.lists.length > 1 && "md:grid-cols-2")}>
-                    {tab.lists.map((l) => (
-                      <div key={l.title}>
-                        <p className="font-medium">{l.title}</p>
-                        <ul className="mt-3 flex flex-wrap gap-2">
-                          {l.items.map((it) => (
-                            <li key={it} className="rounded-full bg-muted px-3.5 py-1.5 text-sm">
-                              {it}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
+                {tab.lists?.map((l) => (
+                  <div key={l.title} className="mt-9">
+                    <p className="text-sm text-brand">{l.title}</p>
+                    <p className="mt-2 max-w-lg text-xl leading-relaxed">{l.items.join(", ")}.</p>
+                  </div>
+                ))}
+
+                {tab.steps && (
+                  <div className="mt-10">
+                    <p className="text-sm text-brand">How it works</p>
+                    <ol className="relative mt-5 grid gap-5" style={{ gridTemplateColumns: `repeat(${tab.steps.length}, minmax(0, 1fr))` }}>
+                      <motion.span
+                        aria-hidden
+                        initial={reduce ? false : { scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: 0.9, delay: 0.1, ease }}
+                        className="absolute left-1 right-1 top-[5px] h-px origin-left bg-brand/60"
+                      />
+                      {tab.steps.map((s, k) => (
+                        <motion.li
+                          key={s}
+                          initial={reduce ? false : { opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 0.2 + k * 0.12, ease }}
+                          className="relative"
+                        >
+                          <span className={cn("block size-[11px] rounded-full", k === tab.steps!.length - 1 ? "bg-brand" : "border border-brand bg-background")} />
+                          <p className="mt-3 text-[15px] leading-snug">{s}</p>
+                        </motion.li>
+                      ))}
+                    </ol>
                   </div>
                 )}
 
-                {tab.steps && (
-                  <ol className={cn("mt-10 grid gap-3", tab.steps.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3")}>
-                    {tab.steps.map((s, k) => (
-                      <motion.li
-                        key={s}
-                        initial={reduce ? false : { opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.15 + k * 0.1, ease }}
-                        className="rounded-2xl border border-border p-4"
-                      >
-                        <span className={cn("grid h-8 w-8 place-items-center rounded-full text-sm font-semibold", k === tab.steps!.length - 1 ? "bg-brand text-white" : "bg-muted")}>{k + 1}</span>
-                        <p className="mt-3 font-medium leading-snug">{s}</p>
-                      </motion.li>
-                    ))}
-                  </ol>
-                )}
-
-                <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <PillLink href={mailto(`Women Who AI: ${tab.label}`)}>{tab.cta}</PillLink>
                   <span className="text-sm text-muted-foreground">Opens an email to {EMAIL}</span>
                 </div>

@@ -1,131 +1,133 @@
-// «Events» со страницы womenwhoai.space/events: вкладки Upcoming и Past, фильтры по стране и типу,
-// пустое состояние их же фразой, ежегодный Global Summit и региональные форумы.
-// Событий у них сейчас нет, поэтому список честно пустой, фильтры при этом работают и меняют подпись.
-import { SplitHeading } from "@/components/ui/split-heading";
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CalendarBlank, CaretDown, GlobeHemisphereEast, InstagramLogo, LinkedinLogo, Microphone, TelegramLogo } from "@phosphor-icons/react";
-import { cn } from "@/lib/utils";
-import { SOCIALS } from "@/lib/site";
+// Events: в том же языке, что Programs и About. Сверху крупный заголовок и строка статуса с мигающей точкой:
+// объявленных событий на womenwhoai.space пока нет, поэтому честно «скоро» и ссылки, где их объявят.
+// Дальше Global Summit как постер на фото (четыре части саммита внизу), региональные форумы крупным списком,
+// где строка под курсором загорается розовым, и форматы событий в отделениях. Фильтры убраны: фильтровать нечего.
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "@phosphor-icons/react";
 import { Reveal, ease } from "@/components/ui/reveal";
-import { CHAPTERS } from "@/lib/chapters";
+import { PillLink } from "@/components/ui/pill-link";
+import { SOCIALS, join } from "@/lib/site";
+import { COUNTRIES } from "@/lib/chapters";
 
-const TYPES = ["Access Day", "Workshop", "Buildathon", "Forum", "Webinar", "Summit"];
+const SUMMIT = ["Keynotes", "Founder panels", "Live pitches", "Awards"];
 const FORUMS = ["Central Asia", "Europe", "MENA", "Southeast Asia", "Africa", "Latin America"];
-
-function Select({ label, value, onChange, options, all }: { label: string; value: string; onChange: (v: string) => void; options: string[]; all: string }) {
-  return (
-    <label className="relative">
-      <span className="sr-only">{label}</span>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="h-11 appearance-none rounded-full border border-border bg-card pl-4 pr-10 text-sm font-medium outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <option value="">{all}</option>
-        {options.map((o) => (
-          <option key={o} value={o}>
-            {o}
-          </option>
-        ))}
-      </select>
-      <CaretDown size={14} weight="bold" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
-    </label>
-  );
-}
+const FORMATS = ["Access Days", "Workshops", "Buildathons", "Hackathons", "Webinars"];
+const CHANNELS = [
+  { label: "Instagram", href: SOCIALS.instagram },
+  { label: "Telegram", href: SOCIALS.telegram },
+  { label: "LinkedIn", href: SOCIALS.linkedin },
+];
 
 export function Events() {
   const reduce = useReducedMotion();
-  const [when, setWhen] = useState<"Upcoming" | "Past">("Upcoming");
-  const [country, setCountry] = useState("");
-  const [type, setType] = useState("");
-
-  const filtered = country || type;
-  const what = [type ? `${type.toLowerCase()} events` : "events", country && `in ${country}`].filter(Boolean).join(" ");
-  const message =
-    when === "Upcoming"
-      ? filtered
-        ? `No upcoming ${what} are listed right now.`
-        : "New events are being announced soon."
-      : filtered
-        ? `No past ${what} are listed.`
-        : "Past events will be listed here.";
-
   return (
-    <section id="events" className="bg-muted px-4 py-24 md:py-32">
+    <section id="events" className="px-5 pb-24 pt-20 md:pb-32 md:pt-28">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <SplitHeading text="Events" className="text-4xl tracking-[-0.04em] md:text-6xl" />
+          <h1 className="max-w-4xl text-balance text-[clamp(2.75rem,7vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
+            Where the movement <span className="text-muted-foreground">meets.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-balance text-xl leading-snug text-muted-foreground">
+            One Global Summit a year, regional forums, and local events run by chapters in {COUNTRIES} countries.
+          </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-          <Reveal className="flex">
-            <div className="flex w-full flex-col rounded-2xl bg-card p-5 md:p-7">
-              <div className="flex flex-wrap items-center gap-2">
-                <div role="tablist" aria-label="When" className="flex rounded-full bg-muted p-1">
-                  {(["Upcoming", "Past"] as const).map((w) => (
-                    <button key={w} role="tab" aria-selected={w === when} onClick={() => setWhen(w)} className={cn("relative rounded-full px-4 py-2 text-sm font-medium transition-colors", w === when ? "text-foreground" : "text-muted-foreground")}>
-                      {w === when && <motion.span layoutId="events-when" className="absolute inset-0 rounded-full bg-card shadow-[0_1px_3px_rgb(17_17_19/.12)]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-                      <span className="relative">{w}</span>
-                    </button>
-                  ))}
-                </div>
-                <Select label="Filter by country" value={country} onChange={setCountry} options={CHAPTERS.map((c) => c.name)} all="All countries" />
-                <Select label="Filter by type" value={type} onChange={setType} options={TYPES} all="All types" />
-              </div>
+        <Reveal className="mt-12 flex flex-col gap-4 border-y border-border py-6 md:flex-row md:items-center md:justify-between">
+          <p className="flex items-center gap-3 text-lg">
+            <span className="relative flex size-2">
+              <span className="absolute inset-0 animate-ping rounded-full bg-brand opacity-60 motion-reduce:hidden" />
+              <span className="relative size-2 rounded-full bg-brand" />
+            </span>
+            New events are being announced soon.
+          </p>
+          <p className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] text-muted-foreground">
+            See them first on
+            {CHANNELS.map((c) => (
+              <a key={c.label} href={c.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1 text-foreground underline-offset-4 hover:underline">
+                {c.label}
+                <ArrowUpRight size={14} className="text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            ))}
+          </p>
+        </Reveal>
 
-              <div className="mt-5 grid flex-1 place-items-center rounded-2xl border border-dashed border-foreground/15 px-6 py-16 text-center">
-                <AnimatePresence mode="wait">
-                  <motion.div key={message} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3, ease }}>
-                    <CalendarBlank size={32} className="mx-auto text-muted-foreground" />
-                    <p className="mt-4 font-medium">{message}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">Follow Women Who AI to see them first.</p>
-                    <div className="mt-5 flex justify-center gap-2">
-                      {[
-                        { href: SOCIALS.instagram, icon: InstagramLogo, label: "Instagram" },
-                        { href: SOCIALS.telegram, icon: TelegramLogo, label: "Telegram" },
-                        { href: SOCIALS.linkedin, icon: LinkedinLogo, label: "LinkedIn" },
-                      ].map((s) => (
-                        <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="grid h-10 w-10 place-items-center rounded-full bg-muted transition-colors hover:bg-pink hover:text-white">
-                          <s.icon size={18} />
-                        </a>
-                      ))}
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-          </Reveal>
-
-          <div className="grid gap-4">
-            <Reveal delay={0.06} className="flex">
-              <div className="panel-night relative w-full overflow-hidden rounded-2xl p-7 text-white md:p-8">
-                <div aria-hidden className="stars absolute inset-0 opacity-70" />
-                <div className="relative">
-                  <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-medium">Annual flagship</span>
-                  <Microphone size={28} className="mt-8 text-brand" />
-                  <h3 className="mt-3 text-3xl font-semibold tracking-[-0.03em]">Global Summit</h3>
-                  <p className="mt-3 max-w-sm text-white/70">Keynotes, founder panels, live pitches and awards. The whole movement in one room.</p>
-                </div>
-              </div>
-            </Reveal>
-            <Reveal delay={0.12} className="flex">
-              <div className="w-full rounded-2xl bg-card p-7 md:p-8">
-                <p className="flex items-center gap-2 font-semibold">
-                  <GlobeHemisphereEast size={20} className="text-brand" />
-                  Regional forums
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {FORUMS.map((f) => (
-                    <li key={f} className="rounded-full bg-muted px-4 py-2 text-sm">
-                      {f}
-                    </li>
+        {/* Global Summit как постер */}
+        <Reveal className="mt-16 md:mt-24">
+          <figure>
+            <div className="relative overflow-hidden rounded-2xl">
+              <img src="/women/womencourage.jpg" alt="Women at the womENcourage conference, 2017" loading="lazy" className="aspect-[4/5] w-full object-cover grayscale sm:aspect-[16/10] lg:aspect-[16/8]" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-10">
+                <p className="text-[15px] text-brand">Once a year</p>
+                <h2 className="mt-2 text-[clamp(3rem,9vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.055em]">Global Summit</h2>
+                <p className="mt-4 max-w-md text-lg text-white/75">The whole movement in one room.</p>
+                <ul className="mt-8 grid grid-cols-2 border-t border-white/20 md:grid-cols-4">
+                  {SUMMIT.map((s, k) => (
+                    <motion.li
+                      key={s}
+                      initial={reduce ? false : { opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 1 }}
+                      transition={{ duration: 0.5, delay: 0.15 + k * 0.08, ease }}
+                      className="pt-4 text-lg md:text-xl"
+                    >
+                      {s}
+                    </motion.li>
                   ))}
                 </ul>
               </div>
-            </Reveal>
-          </div>
+            </div>
+            <figcaption className="mt-3 text-sm text-muted-foreground">womENcourage conference, 2017.</figcaption>
+          </figure>
+        </Reveal>
+
+        {/* Региональные форумы */}
+        <div className="mt-24 grid gap-10 md:mt-32 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+          <Reveal>
+            <h2 className="text-3xl font-semibold tracking-[-0.04em] md:text-5xl">Regional forums</h2>
+            <p className="mt-4 max-w-sm text-lg text-muted-foreground">Smaller gatherings that bring chapters of one region together.</p>
+          </Reveal>
+          <ul className="border-t border-border">
+            {FORUMS.map((f, k) => (
+              <motion.li
+                key={f}
+                initial={reduce ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ duration: 0.6, delay: k * 0.04, ease }}
+                className="group flex items-baseline justify-between border-b border-border py-4"
+              >
+                <span className="text-[clamp(1.75rem,4vw,3rem)] font-semibold leading-none tracking-[-0.045em] text-foreground/60 transition-[color,transform] duration-300 group-hover:translate-x-2 group-hover:text-foreground motion-reduce:transition-none">
+                  {f}
+                </span>
+                <span className="size-2 rounded-full bg-border transition-colors duration-300 group-hover:bg-brand" />
+              </motion.li>
+            ))}
+          </ul>
         </div>
+
+        {/* Форматы в отделениях */}
+        <div className="mt-24 grid gap-10 md:mt-32 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+          <Reveal>
+            <h2 className="text-3xl font-semibold tracking-[-0.04em] md:text-5xl">In your city</h2>
+            <p className="mt-4 max-w-sm text-lg text-muted-foreground">Run by local chapters and school or university clubs.</p>
+          </Reveal>
+          <Reveal>
+            <p className="text-balance text-[clamp(1.75rem,3.6vw,2.75rem)] font-semibold leading-[1.15] tracking-[-0.04em]">
+              {FORMATS.map((f, k) => (
+                <span key={f}>
+                  {f}
+                  {k < FORMATS.length - 1 && <span className="text-brand"> / </span>}
+                </span>
+              ))}
+            </p>
+          </Reveal>
+        </div>
+
+        <Reveal className="mt-24 flex flex-col items-start gap-8 border-t border-border pt-14 md:mt-32 md:flex-row md:items-center md:justify-between">
+          <p className="max-w-xl text-balance text-3xl font-semibold leading-tight tracking-[-0.035em] md:text-4xl">Want an event in your city? Open a chapter.</p>
+          <PillLink href={join("chapter")}>Open a chapter</PillLink>
+        </Reveal>
       </div>
     </section>
   );
