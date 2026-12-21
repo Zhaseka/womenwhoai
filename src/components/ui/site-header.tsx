@@ -1,6 +1,7 @@
 // Шапка сайта на всю ширину, как у bluehour.vip и оригинального womenwhoai.space:
 // слева надпись WWAI, по центру разделы, справа одна кнопка Join Us. Без аватарки-кружка.
 // При прокрутке под шапкой появляется тёмная подложка и тонкая линия. На телефоне разделы прячутся в меню.
+import { PillLink } from "@/components/ui/pill-link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { List, Moon, Sun, X } from "@phosphor-icons/react";
@@ -65,9 +66,9 @@ export function SiteHeader({ items, active, home, cta }: { items: Item[]; active
           >
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <a href={cta.href} className="hidden h-10 items-center rounded-full bg-pink px-5 text-sm font-medium text-white transition-transform active:scale-[0.98] md:inline-flex">
+          <PillLink href={cta.href} small className="max-md:!hidden">
             {cta.label}
-          </a>
+          </PillLink>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -94,9 +95,9 @@ export function SiteHeader({ items, active, home, cta }: { items: Item[]; active
                 {i.label}
               </a>
             ))}
-            <a href={cta.href} className="mt-6 flex h-12 items-center justify-center rounded-full bg-pink font-medium text-white">
+            <PillLink href={cta.href} className="mt-6 w-full">
               {cta.label}
-            </a>
+            </PillLink>
           </motion.nav>
         )}
       </AnimatePresence>

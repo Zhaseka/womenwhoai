@@ -16,6 +16,9 @@ hedy-lamarr, jennifer-doudna, peggy-whitson, radia-perlman, frances-arnold, emma
 - eniac-1946.jpg — «Two women operating ENIAC (full resolution).jpg», US Army, public domain
 - katherine-1966.jpg — «Katherine Johnson at NASA, in 1966.jpg», NASA, public domain (сейчас не используется)
 - apollo-code.jpg — «Margaret Hamilton - restoration.jpg», Draper Lab / NASA
+- rights-1970.jpg — 1974, «Leffler - WomensLib1970 WashingtonDC (cropped).jpg», Library of Congress, public domain
+- mira-murati.jpg — 2025, кадр из «Guests at the 2026 Met Gala 274 (Mira Murati).jpg», обрезан до лица
+- women-in-tech.jpg — Today, «Women In Tech - 79 (22543241611).jpg»
 - остальные события берут фото из карусели
 
-Фото Мириам Мирзахани и Миры Мурати не взяты: у первой в Википедии несвободное фото, у второй нет подходящего портрета.
+Фото Мириам Мирзахани не взято: в Википедии у неё несвободное фото.

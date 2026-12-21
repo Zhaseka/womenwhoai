@@ -22,11 +22,11 @@ const ITEMS: Item[] = [
   { id: "y1946", year: "1946", month: "February", content: "Six women program ENIAC, the first electronic computer. Nobody credits them for forty years.", slug: "eniac-1946", label: "Women programming ENIAC" },
   { id: "y1963", year: "1963", month: "June", content: "Valentina Tereshkova becomes the first woman in space.", slug: "valentina-tereshkova", label: "Valentina Tereshkova" },
   { id: "y1969", year: "1969", month: "July", content: "Margaret Hamilton's code lands Apollo 11 on the Moon.", slug: "apollo-code", label: "Margaret Hamilton with the Apollo code" },
-  { id: "y1974", year: "1974", month: "October", content: "In the US, a woman can finally get a credit card without a man's signature." },
+  { id: "y1974", year: "1974", month: "October", content: "In the US, a woman can finally get a credit card without a man's signature.", slug: "rights-1970", label: "Women's liberation march, 1970" },
   { id: "y2009", year: "2009", month: "June", content: "Fei-Fei Li releases ImageNet. Computers learn to see, and modern AI takes off.", slug: "fei-fei-li", label: "Fei-Fei Li" },
   { id: "y2020", year: "2020", month: "October", content: "Jennifer Doudna and Emmanuelle Charpentier win the Nobel Prize for CRISPR.", slug: "jennifer-doudna", label: "Jennifer Doudna" },
-  { id: "y2025", year: "2025", month: "February", content: "Mira Murati, who led the launch of ChatGPT, starts her own AI lab." },
-  { id: "today", year: "Today", content: "We went from not having a vote to founding AI startups. Women Who AI helps the next thousand start.", highlight: true },
+  { id: "y2025", year: "2025", month: "February", content: "Mira Murati, who led the launch of ChatGPT, starts her own AI lab.", slug: "mira-murati", label: "Mira Murati" },
+  { id: "today", year: "Today", content: "We went from not having a vote to founding AI startups. Women Who AI helps the next thousand start.", slug: "women-in-tech", label: "Women in tech", highlight: true },
 ];
 
 // Размеры дорожки в vw, как у bluehour: десктоп и телефон (< 600px).

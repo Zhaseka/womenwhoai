@@ -35,8 +35,8 @@ const CHAPTERS_GLOBE = { ...PLUM, sphere: "#140A10" };
 export function Quote() {
   return (
     <ScrollWordReveal
-      text="For most of history we couldn't vote, open a bank account or study at a university. Now we write the code, lead the labs and found the companies."
-      accent={["code", "labs", "companies"]}
+      text="Women should not only use the technologies shaping the future. They should build them, lead them, fund them, and decide how they affect society."
+      accent={["build", "lead", "fund"]}
       caption="Women Who AI"
     />
   );
