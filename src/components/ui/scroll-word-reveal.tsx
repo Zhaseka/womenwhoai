@@ -6,17 +6,33 @@ import { Fragment, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { MotionValue } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useTheme } from "@/lib/theme";
 
 const REST = 0.14;
 const SPAN = 0.8;
 const WINDOW = 0.2;
 
+// Как печатающаяся строка на bluehour.vip: слово в момент появления вспыхивает розовым со свечением,
+// потом остывает до белого (слова из accent остаются малиновыми). Свечение живёт чуть дольше, чем проявление.
+const GLOW = "#FF4FA3";
+const GLOW_TAIL = 0.12;
+
 function Word({ children, progress, index, count, on, reduce }: { children: string; progress: MotionValue<number>; index: number; count: number; on: boolean; reduce: boolean }) {
   const start = count <= 1 ? 0 : (index / (count - 1)) * SPAN;
   const end = Math.min(1, start + WINDOW);
+  const peak = start + (end - start) * 0.6;
+  const cool = Math.min(1, end + GLOW_TAIL);
   const opacity = useTransform(progress, (p) => (p <= start ? REST : p >= end ? 1 : REST + (1 - REST) * ((p - start) / (end - start))));
+  const ink = useTheme() === "dark" ? "#F4F4F2" : "#111113";
+  const settled = on ? "#E21880" : ink;
+  const color = useTransform(progress, [start, peak, cool], [ink, GLOW, settled]);
+  const textShadow = useTransform(
+    progress,
+    [start, peak, cool],
+    ["0 0 0px rgba(255,79,163,0)", "0 0 22px rgba(255,79,163,0.65)", on ? "0 0 14px rgba(226,24,128,0.25)" : "0 0 0px rgba(255,79,163,0)"],
+  );
   return (
-    <motion.span aria-hidden="true" style={reduce ? undefined : { opacity }} className={cn(on && "text-brand")}>
+    <motion.span aria-hidden="true" style={reduce ? undefined : { opacity, color, textShadow }} className={cn(on && "text-brand")}>
       {children}
     </motion.span>
   );
