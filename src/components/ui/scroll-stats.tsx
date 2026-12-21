@@ -1,12 +1,12 @@
 // Цифры, привязанные к прокрутке: пока блок въезжает в экран, числа растут от нуля,
 // а слово «Global» собирается по буквам. Прокрутишь назад, и числа отмотаются.
-// 40 стран и 11K+ подписчиков по профилю @womenwhoaiglobally. Цифры тем же курсивом, что заголовок,
+// 40 стран и 11K+ подписчиков по профилю @womenwhoaiglobally. Цифры гротеском Geist,
 // светлые с медленным бликом и мягким розовым свечением; между колонками тонкие линии.
 import { useRef } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { MotionValue } from "framer-motion";
 
-const NUM = "stat-glow font-serif text-7xl font-normal italic leading-none tracking-[-0.02em] md:text-8xl";
+const NUM = "stat-glow font-display text-6xl font-semibold leading-none tracking-[-0.05em] md:text-7xl";
 const DL = "grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0";
 
 const fmt = (n: number) => Intl.NumberFormat("en-US").format(Math.round(n));

@@ -102,7 +102,7 @@ function Heading() {
   return (
     <>
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">Local chapters</p>
-      <h2 className="mt-4 text-balance text-4xl font-semibold leading-[0.98] tracking-[-0.045em] md:text-6xl">One global movement</h2>
+      <h2 className="mt-4 text-balance text-4xl font-semibold leading-[0.98] tracking-[-0.045em] lg:text-6xl">One global movement</h2>
       <p className="mt-4 max-w-sm text-lg leading-snug text-white/60">
         {COUNTRIES} countries and counting. Pick a country to meet its chapter.
       </p>
@@ -134,7 +134,7 @@ export function ChapterMap() {
           <CountryList active={active} onPick={pick} />
         </div>
       </div>
-      <div className="relative mx-auto">
+      <div className="relative order-first mx-auto mb-6 lg:order-none lg:mb-0">
         <WireGlobe size={size} theme={GLOBE} markers={MARKERS} highlight={ALL_CHAPTERS.map((x) => x.iso)} active={active} onPick={pick} start={[50, 38]} />
         <LeaderCard c={c} className="-bottom-6" />
       </div>
@@ -202,7 +202,7 @@ export function ChapterScroll() {
 
         <motion.div
           style={{ opacity: listOpacity, x: listX }}
-          className={cn("absolute left-[max(2rem,calc(50%-36rem))] top-1/2 w-[min(34rem,42vw)] -translate-y-1/2", !listOn && "pointer-events-none")}
+          className={cn("absolute left-[max(2rem,calc(50%-36rem))] top-1/2 w-[min(36rem,46vw)] -translate-y-1/2", !listOn && "pointer-events-none")}
         >
           <Heading />
           <div className="mt-8">

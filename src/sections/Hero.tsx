@@ -10,9 +10,9 @@ import { COUNTRIES } from "@/lib/chapters";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-// Глобус с прокруткой только на широком экране: на телефоне список стран не помещается рядом с глобусом
+// Глобус с прокруткой от планшета и шире: на телефоне список стран не помещается рядом с глобусом
 function useWide() {
-  const q = "(min-width: 1024px)";
+  const q = "(min-width: 768px)";
   const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
   useEffect(() => {
     const m = window.matchMedia(q);
