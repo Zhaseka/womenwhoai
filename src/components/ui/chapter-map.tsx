@@ -10,7 +10,7 @@ import { EnvelopeSimple } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { WireGlobe } from "@/components/ui/wire-globe";
 import { PillLink } from "@/components/ui/pill-link";
-import { ALL_CHAPTERS, COUNTRIES, MARKERS, PLUM } from "@/lib/chapters";
+import { ALL_CHAPTERS, COUNTRIES, MARKERS, PLUM, firstName } from "@/lib/chapters";
 import type { Chapter } from "@/lib/chapters";
 import { join, mailto } from "@/lib/site";
 
@@ -51,17 +51,17 @@ function LeaderCard({ c, className }: { c: Chapter | null; className?: string })
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.3 }}
-            className="flex items-center gap-3 whitespace-nowrap rounded-full bg-white py-2 pl-2 pr-2 text-[#111113] shadow-[0_10px_40px_rgb(0_0_0/.35)]"
+            className="flex w-max items-center gap-3 whitespace-nowrap rounded-full bg-white py-2 pl-2 pr-2 text-[#111113] shadow-[0_10px_40px_rgb(0_0_0/.35)]"
           >
-            <img src={flag(c.code)} alt="" className="size-10 rounded-full object-cover" />
+            <img src={flag(c.code)} alt="" className="size-10 shrink-0 rounded-full object-cover" />
             <span className="pr-2 leading-tight">
-              <span className="block text-xs text-[#66656C]">{c.name} chapter</span>
-              <span className="block text-sm font-medium">{c.leader ? `${c.leader}, Chapter Leader` : `Women Who AI ${c.name}`}</span>
+              <span className="block text-xs text-[#66656C]">{c.leader ? `${c.name} chapter leader` : `${c.name} chapter`}</span>
+              <span className="block text-sm font-medium">{c.leader ?? `Women Who AI ${c.name}`}</span>
             </span>
             <a
               href={mailto(`Women Who AI ${c.name} chapter`)}
               aria-label={`Contact the ${c.name} chapter`}
-              className="grid size-10 place-items-center rounded-full bg-[#111113] text-white transition-transform active:scale-95"
+              className="grid size-10 shrink-0 place-items-center rounded-full bg-[#111113] text-white transition-transform active:scale-95"
             >
               <EnvelopeSimple size={17} />
             </a>
@@ -82,7 +82,7 @@ function CountryList({ active, onPick }: { active: number | null; onPick: (i: nu
             onClick={() => onPick(k)}
             aria-pressed={k === active}
             className={cn(
-              "relative flex w-full items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-3 text-left text-[13px] transition-colors duration-200",
+              "relative flex w-full items-center gap-2 rounded-full py-1.5 pl-1.5 pr-1 text-left text-[13px] transition-colors duration-200",
               k === active ? "text-white" : "text-white/55 hover:text-white",
             )}
           >
@@ -91,8 +91,8 @@ function CountryList({ active, onPick }: { active: number | null; onPick: (i: nu
             )}
             <img src={flag(ch.code)} alt="" width={22} height={22} loading="lazy" className="relative size-[22px] shrink-0 rounded-full object-cover" />
             <span className="relative min-w-0 truncate">
-              {ch.name}
-              {ch.leader && <span className="text-brand/90"> · {ch.leader}</span>}
+              {ch.name.replace("Bosnia and Herzegovina", "Bosnia & Herz.")}
+              {ch.leader && <span className="text-brand/90"> · {firstName(ch.leader)}</span>}
             </span>
           </button>
         </li>

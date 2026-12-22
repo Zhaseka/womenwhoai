@@ -10,7 +10,7 @@ import { join } from "@/lib/site";
 import { LinkedinLogo } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { Reveal, ease } from "@/components/ui/reveal";
-import { CHAPTERS, COUNTRIES } from "@/lib/chapters";
+import { COUNTRIES, LEADERS } from "@/lib/chapters";
 
 const JOURNEY = [
   "Discover AI for the first time",
@@ -268,8 +268,7 @@ const LINKEDIN: Record<string, string> = {};
 
 type Member = { name: string; role: string; country: string | null; code: string | null; linkedin?: string };
 const TEAM: Member[] = [
-  ...CHAPTERS.map((c) => ({ name: c.leader as string, role: "Chapter Leader", country: c.name as string, code: c.code as string })),
-  { name: "Amir", role: "Clubs Leader", country: null, code: null },
+  ...LEADERS.map((c) => ({ name: c.leader, role: "Chapter Leader", country: c.name, code: c.code })),
   { name: "Alikhan", role: "Media Leader", country: null, code: null },
 ].map((m) => ({ ...m, linkedin: LINKEDIN[m.country ?? m.role] }));
 

@@ -1,27 +1,15 @@
-// Events: в том же языке, что Programs и About. Сверху крупный заголовок и строка статуса с мигающей точкой:
-// объявленных событий на womenwhoai.space пока нет, поэтому честно «скоро» и ссылки, где их объявят.
-// Дальше прошедшие события, Global Summit как постер на фото (четыре части саммита внизу), региональные форумы крупным списком,
-// где строка под курсором загорается розовым, и форматы событий в отделениях. Фильтры убраны: фильтровать нечего.
+// Events: в том же языке, что Programs и About. Сверху крупный заголовок и строка статуса с мигающей точкой.
+// Дальше будущие и прошедшие события (данные и деление по дате в lib/events.ts), Global Summit как постер на фото,
+// региональные форумы крупным списком и форматы событий в отделениях.
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { Reveal, ease } from "@/components/ui/reveal";
 import { PillLink } from "@/components/ui/pill-link";
 import { SOCIALS, join } from "@/lib/site";
 import { COUNTRIES } from "@/lib/chapters";
-
-// Прошедшие события, тексты со страницы события на womenwhoai.space
-const PAST = [
-  {
-    type: "Buildathon",
-    title: "Women Who AI Buildathon",
-    date: "15 November 2026",
-    place: "Narxoz University, Almaty",
-    text: "A one-day event where teams went from idea to a working product using AI. No coding experience needed.",
-    facts: ["$346,000 in prizes and grants", "3 workshops by industry speakers", "3 hours of building with mentors", "Pitches in front of judges"],
-    image: "/events/buildathon-almaty-2026.jpg",
-    href: "https://womenwhoai.space/events/buildathon-almaty-2026",
-  },
-];
+import { splitEvents } from "@/lib/events";
+import type { WwaiEvent } from "@/lib/events";
+import { cn } from "@/lib/utils";
 
 const SUMMIT = ["Keynotes", "Founder panels", "Live pitches", "Awards"];
 const FORUMS = ["Central Asia", "South Asia", "Southeast Asia", "East Asia", "MENA", "Europe", "Africa", "North America", "Latin America", "Oceania"];
@@ -32,8 +20,85 @@ const CHANNELS = [
   { label: "LinkedIn", href: SOCIALS.linkedin },
 ];
 
+function EventRow({ e }: { e: WwaiEvent }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.li
+      initial={reduce ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, ease }}
+      className="grid gap-6 border-b border-border py-8 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] sm:gap-8"
+    >
+      {e.image ? (
+        <a href={e.links[0].href} target="_blank" rel="noreferrer" aria-label={`${e.title}: event details`} className="group block max-w-64 self-start overflow-hidden rounded-xl">
+          <img
+            src={e.image}
+            alt={`${e.title} poster`}
+            loading="lazy"
+            className={cn("w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]", e.square ? "aspect-square" : "aspect-[4/5]")}
+          />
+        </a>
+      ) : (
+        <div aria-hidden className="flex aspect-square max-w-64 flex-wrap content-center items-center justify-center gap-3 self-start rounded-xl bg-[#D03478] p-6">
+          {e.flags?.map((f) => (
+            <img key={f} src={`https://flagcdn.com/w80/${f}.png`} alt="" loading="lazy" className="size-10 rounded-full object-cover" />
+          ))}
+        </div>
+      )}
+      <div>
+        <p className="text-[15px] text-brand">
+          {e.type} · {e.date} · {e.place}
+        </p>
+        <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{e.title}</h3>
+        <p className="mt-3 max-w-lg text-lg leading-snug text-muted-foreground">{e.text}</p>
+        {e.facts.length > 0 && (
+          <ul className="mt-5 grid gap-x-8 gap-y-1.5 text-[15px] sm:grid-cols-2">
+            {e.facts.map((f) => (
+              <li key={f} className="flex gap-2">
+                <span className="mt-2 size-1 shrink-0 rounded-full bg-brand" />
+                {f}
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
+          {e.cta && (
+            <PillLink href={e.cta.href} small>
+              {e.cta.label}
+            </PillLink>
+          )}
+          {e.links.map((l) => (
+            <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1 underline-offset-4 hover:underline">
+              {l.label}
+              <ArrowUpRight size={14} className="text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </motion.li>
+  );
+}
+
+function EventList({ title, text, events }: { title: string; text: string; events: WwaiEvent[] }) {
+  return (
+    <div className="mt-16 grid gap-10 md:mt-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+      <Reveal className="lg:sticky lg:top-28 lg:self-start">
+        <h2 className="text-3xl font-semibold tracking-[-0.04em] md:text-5xl">{title}</h2>
+        <p className="mt-4 max-w-sm text-lg text-muted-foreground">{text}</p>
+      </Reveal>
+      <ul className="border-t border-border">
+        {events.map((e) => (
+          <EventRow key={e.title} e={e} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Events() {
   const reduce = useReducedMotion();
+  const { upcoming, past } = splitEvents();
   return (
     <section id="events" className="px-5 pb-24 pt-20 md:pb-32 md:pt-28">
       <div className="mx-auto max-w-6xl">
@@ -52,10 +117,10 @@ export function Events() {
               <span className="absolute inset-0 animate-ping rounded-full bg-brand opacity-60 motion-reduce:hidden" />
               <span className="relative size-2 rounded-full bg-brand" />
             </span>
-            New events are being announced soon.
+            {upcoming.length > 0 ? `${upcoming.length} ${upcoming.length === 1 ? "event" : "events"} coming up.` : "New events are being announced soon."}
           </p>
           <p className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] text-muted-foreground">
-            See them first on
+            Hear about new ones first on
             {CHANNELS.map((c) => (
               <a key={c.label} href={c.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1 text-foreground underline-offset-4 hover:underline">
                 {c.label}
@@ -65,48 +130,8 @@ export function Events() {
           </p>
         </Reveal>
 
-        {/* Прошедшие события с womenwhoai.space/events (вкладка Past) */}
-        <div className="mt-16 grid gap-10 md:mt-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
-          <Reveal>
-            <h2 className="text-3xl font-semibold tracking-[-0.04em] md:text-5xl">Past events</h2>
-            <p className="mt-4 max-w-sm text-lg text-muted-foreground">What we have already built together.</p>
-          </Reveal>
-          <ul className="border-t border-border">
-            {PAST.map((e) => (
-              <motion.li
-                key={e.href}
-                initial={reduce ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.6, ease }}
-                className="grid gap-6 border-b border-border py-8 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] sm:gap-8"
-              >
-                  <a href={e.href} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-xl">
-                    <img src={e.image} alt={`${e.title} poster`} loading="lazy" className="aspect-square w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
-                  </a>
-                  <div>
-                    <p className="text-[15px] text-brand">
-                      {e.type} · {e.date} · {e.place}
-                    </p>
-                    <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{e.title}</h3>
-                    <p className="mt-3 max-w-lg text-lg leading-snug text-muted-foreground">{e.text}</p>
-                    <ul className="mt-5 grid gap-x-8 gap-y-1.5 text-[15px] sm:grid-cols-2">
-                      {e.facts.map((f) => (
-                        <li key={f} className="flex gap-2">
-                          <span className="mt-2 size-1 shrink-0 rounded-full bg-brand" />
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                    <a href={e.href} target="_blank" rel="noreferrer" className="group mt-6 inline-flex items-center gap-1 text-[15px] underline-offset-4 hover:underline">
-                      Event details
-                      <ArrowUpRight size={14} className="text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </a>
-                  </div>
-              </motion.li>
-            ))}
-          </ul>
-        </div>
+        {upcoming.length > 0 && <EventList title="Upcoming" text="Save the date and join us." events={upcoming} />}
+        <EventList title="Past events" text="What we have already built together." events={past} />
 
         {/* Global Summit как постер */}
         <Reveal className="mt-16 md:mt-24">

@@ -68,7 +68,7 @@ const TABS: Tab[] = [
     label: "Open a Club",
     icon: Student,
     title: "Open a club in your school or university",
-    text: "Clubs bring AI education into schools and universities, run by students, for students. Led by Amir, Clubs Leader.",
+    text: "Clubs bring AI education into schools and universities, run by students, for students.",
     lists: [{ title: "Clubs receive", items: ["Starter kit", "Curriculum", "Event ideas", "Brand materials", "Access to mentors and speakers"] }],
     steps: ["Apply", "Get your starter kit", "Host your first meeting"],
     cta: "Apply to open a club",
