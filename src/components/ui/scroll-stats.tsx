@@ -1,7 +1,8 @@
 // Цифры, привязанные к прокрутке: пока блок въезжает в экран, числа растут от нуля,
 // а слово «Global» собирается по буквам. Прокрутишь назад, и числа отмотаются.
-// 40 стран и 11K+ подписчиков по профилю @womenwhoaiglobally. Цифры гротеском Geist,
+// Число стран из lib/chapters.ts, 11K+ подписчиков по профилю @womenwhoaiglobally. Цифры гротеском Geist,
 // светлые с медленным бликом и мягким розовым свечением; между колонками тонкие линии.
+import { COUNTRIES } from "@/lib/chapters";
 import { useRef } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { MotionValue } from "framer-motion";
@@ -58,7 +59,7 @@ export function ScrollStats() {
       <section ref={ref} className="mx-auto max-w-5xl px-5 py-20 text-center md:py-28">
         <dl className={DL}>
           {[
-            ["40", "Country chapters"],
+            [String(COUNTRIES), "Country chapters"],
             ["11K+", "Followers"],
             ["Global", "AI partnerships"],
           ].map(([v, l]) => (
@@ -77,7 +78,7 @@ export function ScrollStats() {
     <section ref={ref} className="mx-auto max-w-5xl px-5 py-20 text-center md:py-28">
       <dl className={DL}>
         <Stat progress={scrollYProgress} label="Country chapters" k={0}>
-          <Count progress={scrollYProgress} to={40} />
+          <Count progress={scrollYProgress} to={COUNTRIES} />
         </Stat>
         <Stat progress={scrollYProgress} label="Followers" k={1}>
           <Count progress={scrollYProgress} to={11} suffix="K+" />

@@ -102,7 +102,7 @@ const EVENTS: WwaiEvent[] = [
     facts: ["$346,000 in prizes and grants", "3 workshops by industry speakers", "3 hours of building with mentors", "Pitches in front of judges"],
     image: "/events/buildathon-almaty-2026.jpg",
     square: true,
-    links: [{ label: "Event details", href: "https://womenwhoai.space/events/buildathon-almaty-2026" }],
+    links: [], // страница была на старом сайте, теперь на этом домене новый
   },
   {
     type: "Online talk",

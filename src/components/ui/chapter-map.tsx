@@ -6,7 +6,7 @@
 // Клик по стране в списке или по точке на глобусе поворачивает Землю к ней и показывает карточку с лидером.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { EnvelopeSimple } from "@phosphor-icons/react";
+import { EnvelopeSimple, LinkedinLogo } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { WireGlobe } from "@/components/ui/wire-globe";
 import { PillLink } from "@/components/ui/pill-link";
@@ -58,6 +58,17 @@ function LeaderCard({ c, className }: { c: Chapter | null; className?: string })
               <span className="block text-xs text-[#66656C]">{c.leader ? `${c.name} chapter leader` : `${c.name} chapter`}</span>
               <span className="block text-sm font-medium">{c.leader ?? `Women Who AI ${c.name}`}</span>
             </span>
+            {c.linkedin && (
+              <a
+                href={c.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${c.leader} on LinkedIn`}
+                className="-mr-1.5 grid size-10 shrink-0 place-items-center rounded-full bg-pink text-white transition-transform active:scale-95"
+              >
+                <LinkedinLogo size={17} weight="fill" />
+              </a>
+            )}
             <a
               href={mailto(`Women Who AI ${c.name} chapter`)}
               aria-label={`Contact the ${c.name} chapter`}
@@ -82,7 +93,7 @@ function CountryList({ active, onPick }: { active: number | null; onPick: (i: nu
             onClick={() => onPick(k)}
             aria-pressed={k === active}
             className={cn(
-              "relative flex w-full items-center gap-2 rounded-full py-1.5 pl-1.5 pr-1 text-left text-[13px] transition-colors duration-200",
+              "relative flex w-full items-center gap-2 rounded-full py-1.5 pl-1.5 pr-1 text-left text-[13px] md:py-1 transition-colors duration-200",
               k === active ? "text-white" : "text-white/55 hover:text-white",
             )}
           >
@@ -187,7 +198,12 @@ export function ChapterScroll() {
   // Пока страны загораются, Земля крутится сама; после этого облёт с первой страны или выбранная страна
   const current = picked ?? (done ? (tourAt ?? REVEAL[ALL_CHAPTERS.length - 1]) : null);
   const active = current === null ? null : shown.indexOf(current);
-  const pick = (i: number) => setPicked(i);
+  // На телефоне список под глобусом: после выбора возвращаемся к глобусу, чтобы была видна карточка лидера
+  const pick = (i: number) => {
+    setPicked(i);
+    const el = ref.current;
+    if (compact && el) window.scrollTo({ top: el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight, behavior: reduce ? "auto" : "smooth" });
+  };
   const pickMarker = (m: number) => setPicked(shown[m]);
 
   return (

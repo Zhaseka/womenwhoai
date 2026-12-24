@@ -263,14 +263,15 @@ function Values() {
 }
 
 // Фото основательницы с womenwhoai.space/about лежит в public/team/zere.jpg. Лидеры без фото: флаг, имя и LinkedIn.
-// Ссылки на LinkedIn лидеров на сайте организации не опубликованы: добавить в LINKEDIN по стране (или роли), и кнопка появится.
-const LINKEDIN: Record<string, string> = {};
-
-type Member = { name: string; role: string; country: string | null; code: string | null; linkedin?: string };
+// Имена и ссылки берутся из lib/chapters.ts; заместители идут сразу после своего лидера.
+type Member = { name: string; role: string; code?: string; linkedin?: string };
 const TEAM: Member[] = [
-  ...LEADERS.map((c) => ({ name: c.leader, role: "Chapter Leader", country: c.name, code: c.code })),
-  { name: "Alikhan", role: "Media Leader", country: null, code: null },
-].map((m) => ({ ...m, linkedin: LINKEDIN[m.country ?? m.role] }));
+  ...LEADERS.flatMap((c): Member[] => [
+    { name: c.leader, role: `${c.name} chapter`, code: c.code, linkedin: c.linkedin },
+    ...(c.vice ? [{ name: c.vice.name, role: `${c.name}, vice leader`, code: c.code, linkedin: c.vice.linkedin }] : []),
+  ]),
+  { name: "Alikhan", role: "Media Leader" },
+];
 
 // Команда: основательница крупно с фото, ниже лидеры списком с флагами, именами и ссылками на LinkedIn.
 function Team() {
@@ -303,7 +304,7 @@ function Team() {
       <ul className="mt-16 grid border-t border-border sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
         {TEAM.map((p, k) => (
           <motion.li
-            key={`${p.name}-${p.country ?? p.role}`}
+            key={`${p.name}-${p.role}`}
             initial={reduce ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
@@ -317,7 +318,7 @@ function Team() {
             )}
             <span className="min-w-0 flex-1">
               <span className="block text-lg font-medium tracking-[-0.02em]">{p.name}</span>
-              <span className="block text-sm text-muted-foreground">{p.country ? `${p.country} chapter` : p.role}</span>
+              <span className="block text-sm text-muted-foreground">{p.role}</span>
             </span>
             {p.linkedin && (
               <a

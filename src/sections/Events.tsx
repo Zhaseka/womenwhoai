@@ -20,6 +20,17 @@ const CHANNELS = [
   { label: "LinkedIn", href: SOCIALS.linkedin },
 ];
 
+// Постер ведёт на пост о событии; без ссылки это просто картинка
+function Poster({ href, title, children }: { href?: string; title: string; children: React.ReactNode }) {
+  const frame = "block max-w-64 self-start overflow-hidden rounded-xl";
+  if (!href) return <div className={frame}>{children}</div>;
+  return (
+    <a href={href} target="_blank" rel="noreferrer" aria-label={`${title}: event details`} className={cn("group", frame)}>
+      {children}
+    </a>
+  );
+}
+
 function EventRow({ e }: { e: WwaiEvent }) {
   const reduce = useReducedMotion();
   return (
@@ -31,14 +42,14 @@ function EventRow({ e }: { e: WwaiEvent }) {
       className="grid gap-6 border-b border-border py-8 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] sm:gap-8"
     >
       {e.image ? (
-        <a href={e.links[0].href} target="_blank" rel="noreferrer" aria-label={`${e.title}: event details`} className="group block max-w-64 self-start overflow-hidden rounded-xl">
+        <Poster href={e.links[0]?.href} title={e.title}>
           <img
             src={e.image}
             alt={`${e.title} poster`}
             loading="lazy"
             className={cn("w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]", e.square ? "aspect-square" : "aspect-[4/5]")}
           />
-        </a>
+        </Poster>
       ) : (
         <div aria-hidden className="flex aspect-square max-w-64 flex-wrap content-center items-center justify-center gap-3 self-start rounded-xl bg-[#D03478] p-6">
           {e.flags?.map((f) => (
@@ -62,7 +73,7 @@ function EventRow({ e }: { e: WwaiEvent }) {
             ))}
           </ul>
         )}
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px] empty:hidden">
           {e.cta && (
             <PillLink href={e.cta.href} small>
               {e.cta.label}
