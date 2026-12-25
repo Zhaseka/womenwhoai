@@ -42,8 +42,8 @@ export function Hero() {
             support and funding for women and girls.
           </motion.p>
           <motion.div {...rise(0.16)} className="mt-10 flex flex-wrap items-center justify-center gap-6">
-            <PillLink href="#/join">Join us</PillLink>
-            <a href="#/programs" className="text-[15px] text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
+            <PillLink href="/join">Join us</PillLink>
+            <a href="/programs" className="text-[15px] text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
               Our programs
             </a>
           </motion.div>

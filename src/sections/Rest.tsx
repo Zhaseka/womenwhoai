@@ -2,6 +2,7 @@
 // Отделения: тёмная панель, линейный глобус (Wireframe Dotted Globe из 21st), список стран с лидерами слева;
 // клик по стране поворачивает Землю к ней, пока никто не кликал, Земля сама облетает страны по очереди.
 // Get involved: шесть вкладок как на womenwhoai.space/get-involved; ссылки вида #join-club открывают нужную вкладку.
+import { currentRoute, subscribeRoute } from "@/lib/router";
 import { PillLink } from "@/components/ui/pill-link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -88,7 +89,7 @@ const TABS: Tab[] = [
 
 // Get involved: слева шесть способов крупным текстом (выбранный белый, остальные приглушены),
 // справа подробности выбранного: что это, что получаешь, шаги на тонкой линии и переливающаяся кнопка.
-// На телефоне подробности стоят под списком. Ссылки #/join/<вкладка> со всего сайта открывают нужный способ.
+// На телефоне подробности стоят под списком. Ссылки /join/<вкладка> со всего сайта открывают нужный способ.
 const TAB_HINT: Record<TabId, string> = {
   chapter: "Lead locally",
   club: "Students",
@@ -104,13 +105,12 @@ export function Involved() {
 
   useEffect(() => {
     const open = () => {
-      const m = window.location.hash.match(/^#\/join\/(\w+)$/);
-      const tab = m && TABS.find((t) => t.id === m[1]);
+      const { page, sub } = currentRoute();
+      const tab = page === "join" && TABS.find((t) => t.id === sub);
       if (tab) setId(tab.id);
     };
     open();
-    window.addEventListener("hashchange", open);
-    return () => window.removeEventListener("hashchange", open);
+    return subscribeRoute(open);
   }, []);
 
   const tab = TABS.find((t) => t.id === id)!;
@@ -217,10 +217,10 @@ const FOOTER_GROUPS = [
   {
     title: "Explore",
     links: [
-      { label: "About", href: "#/about" },
-      { label: "Programs", href: "#/programs" },
-      { label: "Events", href: "#/events" },
-      { label: "Chapters", href: "#/chapters" },
+      { label: "About", href: "/about" },
+      { label: "Programs", href: "/programs" },
+      { label: "Events", href: "/events" },
+      { label: "Chapters", href: "/chapters" },
     ],
   },
   {

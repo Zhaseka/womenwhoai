@@ -5,6 +5,7 @@ import { PillLink } from "@/components/ui/pill-link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { List, X } from "@phosphor-icons/react";
+import { subscribeRoute } from "@/lib/router";
 import { cn } from "@/lib/utils";
 
 type Item = { label: string; href: string };
@@ -27,9 +28,7 @@ export function SiteHeader({ items, active, home, cta }: { items: Item[]; active
   }, []);
 
   useEffect(() => {
-    const close = () => setOpen(false);
-    window.addEventListener("hashchange", close);
-    return () => window.removeEventListener("hashchange", close);
+    return subscribeRoute(() => setOpen(false));
   }, []);
 
   return (

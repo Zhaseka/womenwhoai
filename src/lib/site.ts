@@ -9,4 +9,4 @@ export const SOCIALS = {
 } as const;
 
 // Ссылка открывает страницу «Get involved» на нужной вкладке (см. Involved в Rest.tsx)
-export const join = (tab: "chapter" | "club" | "mentor" | "mentee" | "partner" | "contact") => `#/join/${tab}`;
+export const join = (tab: "chapter" | "club" | "mentor" | "mentee" | "partner" | "contact") => `/join/${tab}`;
