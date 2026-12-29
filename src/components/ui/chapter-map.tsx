@@ -6,7 +6,7 @@
 // Клик по стране в списке или по точке на глобусе поворачивает Землю к ней и показывает карточку с лидером.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { EnvelopeSimple, LinkedinLogo } from "@phosphor-icons/react";
+import { EnvelopeSimple, GlobeSimple, LinkedinLogo } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { WireGlobe } from "@/components/ui/wire-globe";
 import { PillLink } from "@/components/ui/pill-link";
@@ -51,22 +51,22 @@ function LeaderCard({ c, className }: { c: Chapter | null; className?: string })
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.3 }}
-            className="flex w-max items-center gap-3 whitespace-nowrap rounded-full bg-white py-2 pl-2 pr-2 text-[#111113] shadow-[0_10px_40px_rgb(0_0_0/.35)]"
+            className="flex w-max max-w-[calc(100vw-2rem)] items-center gap-3 rounded-full bg-white py-2 pl-2 pr-2 text-[#111113] shadow-[0_10px_40px_rgb(0_0_0/.35)]"
           >
             <img src={flag(c.code)} alt="" className="size-10 shrink-0 rounded-full object-cover" />
-            <span className="pr-2 leading-tight">
+            <span className="min-w-0 pr-2 leading-tight">
               <span className="block text-xs text-[#66656C]">{c.leader ? `${c.name} chapter leader` : `${c.name} chapter`}</span>
               <span className="block text-sm font-medium">{c.leader ?? `Women Who AI ${c.name}`}</span>
             </span>
-            {c.linkedin && (
+            {(c.linkedin ?? c.site) && (
               <a
-                href={c.linkedin}
+                href={c.linkedin ?? c.site}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`${c.leader} on LinkedIn`}
+                aria-label={c.linkedin ? `${c.leader} on LinkedIn` : `${c.leader}, website`}
                 className="-mr-1.5 grid size-10 shrink-0 place-items-center rounded-full bg-pink text-white transition-transform active:scale-95"
               >
-                <LinkedinLogo size={17} weight="fill" />
+                {c.linkedin ? <LinkedinLogo size={17} weight="fill" /> : <GlobeSimple size={17} />}
               </a>
             )}
             <a
@@ -85,7 +85,7 @@ function LeaderCard({ c, className }: { c: Chapter | null; className?: string })
 
 function CountryList({ active, onPick }: { active: number | null; onPick: (i: number) => void }) {
   return (
-    <ul className="grid grid-cols-2 gap-x-2 gap-y-0.5 sm:grid-cols-3">
+    <ul className="grid grid-cols-2 gap-x-0 gap-y-0.5 sm:grid-cols-3 sm:gap-x-2">
       {ALL_CHAPTERS.map((ch, k) => (
         <li key={ch.code}>
           <button
@@ -93,7 +93,7 @@ function CountryList({ active, onPick }: { active: number | null; onPick: (i: nu
             onClick={() => onPick(k)}
             aria-pressed={k === active}
             className={cn(
-              "relative flex w-full items-center gap-2 rounded-full py-1.5 pl-1.5 pr-1 text-left text-[13px] md:py-1 transition-colors duration-200",
+              "relative flex w-full items-center gap-2 rounded-full py-1.5 pl-1.5 pr-1 text-left text-[13px] transition-colors max-sm:gap-1.5 max-sm:pr-0 max-sm:text-xs max-sm:tracking-tight md:py-1 [@media(min-width:768px)_and_(max-height:740px)]:py-0.5 duration-200",
               k === active ? "text-white" : "text-white/55 hover:text-white",
             )}
           >
@@ -117,7 +117,7 @@ function Heading() {
     <>
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">Local chapters</p>
       <h2 className="mt-4 text-balance text-4xl font-semibold leading-[0.98] tracking-[-0.045em] lg:text-6xl">One global movement</h2>
-      <p className="mt-4 max-w-sm text-lg leading-snug text-white/60">
+      <p className="mt-4 max-w-sm text-lg leading-snug text-white/60 md:max-w-none">
         {COUNTRIES} countries and counting. Pick a country to meet its chapter.
       </p>
     </>
@@ -227,10 +227,10 @@ export function ChapterScroll() {
         {!compact && (
           <motion.div
             style={{ opacity: listOpacity, x: listX }}
-            className={cn("absolute left-[max(2rem,calc(50%-36rem))] top-1/2 w-[min(36rem,46vw)] -translate-y-1/2", !listOn && "pointer-events-none")}
+            className={cn("absolute left-[max(2rem,calc(50%-36rem))] top-[calc(50%+2rem)] w-[min(36rem,46vw)] -translate-y-1/2", !listOn && "pointer-events-none")}
           >
             <Heading />
-            <div className="mt-8">
+            <div className="mt-5">
               <CountryList active={current} onPick={pick} />
             </div>
           </motion.div>

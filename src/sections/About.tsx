@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, u
 import type { MotionValue } from "framer-motion";
 import { PillLink } from "@/components/ui/pill-link";
 import { join } from "@/lib/site";
-import { LinkedinLogo } from "@phosphor-icons/react";
+import { GlobeSimple, LinkedinLogo } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { Reveal, ease } from "@/components/ui/reveal";
 import { COUNTRIES, LEADERS } from "@/lib/chapters";
@@ -264,10 +264,10 @@ function Values() {
 
 // Фото основательницы с womenwhoai.space/about лежит в public/team/zere.jpg. Лидеры без фото: флаг, имя и LinkedIn.
 // Имена и ссылки берутся из lib/chapters.ts; заместители идут сразу после своего лидера.
-type Member = { name: string; role: string; code?: string; linkedin?: string };
+type Member = { name: string; role: string; code?: string; linkedin?: string; site?: string };
 const TEAM: Member[] = [
   ...LEADERS.flatMap((c): Member[] => [
-    { name: c.leader, role: `${c.name} chapter`, code: c.code, linkedin: c.linkedin },
+    { name: c.leader, role: `${c.name} chapter`, code: c.code, linkedin: c.linkedin, site: c.site },
     ...(c.vice ? [{ name: c.vice.name, role: `${c.name}, vice leader`, code: c.code, linkedin: c.vice.linkedin }] : []),
   ]),
   { name: "Alikhan", role: "Media Leader" },
@@ -320,15 +320,15 @@ function Team() {
               <span className="block text-lg font-medium tracking-[-0.02em]">{p.name}</span>
               <span className="block text-sm text-muted-foreground">{p.role}</span>
             </span>
-            {p.linkedin && (
+            {(p.linkedin ?? p.site) && (
               <a
-                href={p.linkedin}
+                href={p.linkedin ?? p.site}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`${p.name} on LinkedIn`}
+                aria-label={p.linkedin ? `${p.name} on LinkedIn` : `${p.name}, website`}
                 className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-brand hover:text-foreground"
               >
-                <LinkedinLogo size={16} weight="fill" />
+                {p.linkedin ? <LinkedinLogo size={16} weight="fill" /> : <GlobeSimple size={16} />}
               </a>
             )}
           </motion.li>
