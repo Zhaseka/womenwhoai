@@ -85,7 +85,7 @@ function LeaderCard({ c, className }: { c: Chapter | null; className?: string })
 
 function CountryList({ active, onPick }: { active: number | null; onPick: (i: number) => void }) {
   return (
-    <ul className="grid grid-cols-2 gap-x-0 gap-y-0.5 sm:grid-cols-3 sm:gap-x-2">
+    <ul className="grid grid-cols-2 gap-x-0 gap-y-0.5 sm:grid-cols-3 sm:gap-x-2 [@media(min-width:768px)_and_(max-height:740px)]:gap-y-0">
       {ALL_CHAPTERS.map((ch, k) => (
         <li key={ch.code}>
           <button
@@ -93,7 +93,7 @@ function CountryList({ active, onPick }: { active: number | null; onPick: (i: nu
             onClick={() => onPick(k)}
             aria-pressed={k === active}
             className={cn(
-              "relative flex w-full items-center gap-2 rounded-full py-1.5 pl-1.5 pr-1 text-left text-[13px] transition-colors max-sm:gap-1.5 max-sm:pr-0 max-sm:text-xs max-sm:tracking-tight md:py-1 [@media(min-width:768px)_and_(max-height:740px)]:py-0.5 duration-200",
+              "relative flex w-full items-center gap-2 rounded-full py-1.5 pl-1.5 pr-1 text-left text-[13px] transition-colors max-sm:gap-1.5 max-sm:pr-0 max-sm:text-xs max-sm:tracking-tight md:py-1 [@media(min-width:768px)_and_(max-height:820px)]:py-0.5 duration-200",
               k === active ? "text-white" : "text-white/55 hover:text-white",
             )}
           >
