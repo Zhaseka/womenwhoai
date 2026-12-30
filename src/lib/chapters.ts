@@ -56,6 +56,7 @@ const MORE: Chapter[] = [
   { code: "ps", leader: "Claudia Alawi", iso: "275", name: "Palestine", lat: 31.9, lng: 35.2, linkedin: "https://www.linkedin.com/in/claudia-alawi/" },
   { code: "eg", leader: "Yomna Meles", iso: "818", name: "Egypt", lat: 30.04, lng: 31.24, linkedin: "https://www.linkedin.com/in/yomna-meles", vice: { name: "Amira Yassin", linkedin: "https://www.linkedin.com/in/amira-yassin-3b293517a/" } },
   { code: "au", leader: "Fathima Hilma Mohamed Azmy", iso: "036", name: "Australia", lat: -35.28, lng: 149.13, linkedin: "https://www.linkedin.com/in/hilmaazmy" },
+  { code: "ar", leader: "Micaela Di Julio", iso: "032", name: "Argentina", lat: -34.6, lng: -58.38, linkedin: "https://www.linkedin.com/in/micaela-di-julio/" },
 ];
 
 type Person = { name: string; linkedin?: string };
